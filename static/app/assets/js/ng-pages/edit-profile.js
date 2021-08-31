@@ -139,7 +139,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
 
                             //get initial data for access menus and permission parts
                             Models.request_sender($http,"get","controller_enrol_basic_info",function (data) {
-                                console.log(data);
+                                // console.log(data);
                                 if (data.status){
                                     $scope.estimate_access_menus = Models.tree_maker(data.data.access_menus);
                                     $scope.permission_parts = Models.tree_maker(data.data.access_page_components);

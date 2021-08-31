@@ -2417,26 +2417,27 @@ Models.edit_item_permission = function (part_name,$rootScope) {
     return permission;
 };
 Models.permission_of_part = function(part_name,$rootScope){
-    let permission = false;
-    let controller_type = Models.logged_user_type($rootScope);
-    if (controller_type === "system_designer"){
-        permission = true;
-    }
-    else if (controller_type === "admin") {
-        let user_permission_parts = $rootScope.basic_info.logged_user.permission_parts;
-        if (user_permission_parts !== undefined){
-            let part_id = Models.permission_part_id(part_name,$rootScope);
-            if (part_id){
-                let filter = Models.filter_in_array(user_permission_parts,{value:part_id.toString()});
-                if (filter){
-                    permission = true;
-                }
-            }
-        }
-        else{
-            Models.notify("User permission not defined");
-        }
-    }
+    let permission = true;
+    // let permission = false;
+    // let controller_type = Models.logged_user_type($rootScope);
+    // if (controller_type === "system_designer"){
+    //     permission = true;
+    // }
+    // else if (controller_type === "admin") {
+    //     let user_permission_parts = $rootScope.basic_info.logged_user.permission_parts;
+    //     if (user_permission_parts !== undefined){
+    //         let part_id = Models.permission_part_id(part_name,$rootScope);
+    //         if (part_id){
+    //             let filter = Models.filter_in_array(user_permission_parts,{value:part_id.toString()});
+    //             if (filter){
+    //                 permission = true;
+    //             }
+    //         }
+    //     }
+    //     else{
+    //         Models.notify("User permission not defined");
+    //     }
+    // }
     return permission;
 };
 Models.timeConverter = function (UNIX_timestamp){

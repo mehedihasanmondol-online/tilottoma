@@ -96,6 +96,21 @@ class Device
 
     }
 
+    public function reset_devices($user_id){
+        $sql = " where user_id = :user_id and active != :delete";
+        return $this->assistant->crud->modifier("devices",$sql,array(
+            "updates" => array(
+                "active" => 2,
+            ),
+            "condition_data" => array(
+                ":user_id" => $user_id,
+                ":delete" => 2
+            )
+        ));
+
+    }
+
+
     public function assign(){
         $result = false;
         if (!$this->assigned){

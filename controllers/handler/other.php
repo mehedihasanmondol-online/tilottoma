@@ -698,7 +698,13 @@ class other{
         }
         return $return_object;
     }
-
+    function device_reset($user_id){
+        $debugger = new Debugger();
+        (new Device())->reset_devices($user_id);
+        $debugger->status = 1;
+        $debugger->add_message('reset done');
+        return $debugger->conclusion();
+    }
     function document_type_options(){
         $debugger = new Debugger();
         $debugger->status = 1;
