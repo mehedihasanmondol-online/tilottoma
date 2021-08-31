@@ -149,7 +149,7 @@
         <div class="uk-grid" data-uk-grid-margin="">
             <div class="uk-width-medium-7-10">
                 <select class="units">
-                    <option value="">Units</option>
+                    <option value="">Size/Model</option>
                 </select>
             </div>
             <div class="uk-width-medium-3-10 uk-text-right">
@@ -171,52 +171,44 @@
                 <button class="md-btn md-btn-flat" type="button">Save</button>
             </div>
         </form>
+
         <div class="uk-grid uk-margin-top new-unit-form uk-hidden" data-uk-grid-margin="">
-            <div class="uk-width-medium-2-10">
-            1
-            {{default_unit_name}}
-            </div>
+            <div class="uk-width-1-1 uk-margin-bottom"><hr class="md-hr"> </div>
             <div class="uk-width-medium-1-10">
-                =
+                <button type="button" class="transparent-button close-button uk-margin-top"><i class="material-icons md-icon">cancel</i> </button>
             </div>
-            <div class="uk-width-medium-3-10">
-                <label>Unit amount</label>
-                <input class="md-input " type="text" name="unit_amount">
 
-            </div>
-            <div class="uk-width-medium-3-10">
-                <label>Unit name</label>
+            <div class="uk-width-medium-7-10">
+                <label>Size/Model</label>
                 <input class="md-input" type="text" name="unit_name">
 
             </div>
-            <div class="uk-width-medium-1-1 uk-margin-top uk-text-right">
-                <button type="button" class="md-btn md-btn-flat close-button">Close</button>
-                <button type="button" class="md-btn md-btn-primary save-button">Save</button>
+            <div class="uk-width-medium-2-10 uk-text-right">
+                <button type="button" class="md-btn md-btn-flat-primary save-button uk-margin-top">Save</button>
             </div>
+            <div class="uk-width-1-1"><hr class="md-hr"> </div>
         </div>
-        <form class="uk-grid uk-margin-top edit-unit-form uk-hidden" data-uk-grid-margin="">
-            <div class="uk-width-medium-2-10">
-            1
-            {{default_unit_name}}
-            </div>
-            <div class="uk-width-medium-1-10">
-                =
-            </div>
-            <div class="uk-width-medium-3-10">
-                <label>Unit amount</label>
-                <input class="md-input " type="text" name="unit_amount">
 
+        <form class="uk-grid uk-margin-top edit-unit-form uk-hidden" data-uk-grid-margin="">
+            <div class="uk-width-1-1 uk-margin-bottom"><hr class="md-hr"> </div>
+
+            <div class="uk-width-medium-1-10">
+                <button type="button" class="transparent-button close-button uk-margin-top"><i class="material-icons md-icon">cancel</i></button>
             </div>
-            <div class="uk-width-medium-3-10">
-                <label>Unit name</label>
+            <div class="uk-width-medium-7-10">
+                <label>Size/Model</label>
                 <input class="md-input" type="text" name="unit_name">
 
             </div>
-            <input type="hidden" name="unit_id">
-            <div class="uk-width-medium-1-1 uk-margin-top uk-text-right">
-                <button type="button" class="md-btn md-btn-flat close-button">Close</button>
+            <div class="uk-width-medium-2-10 uk-margin-top uk-text-right">
                 <button type="button" class="md-btn md-btn-primary save-button">Update</button>
             </div>
+
+            <input type="hidden" name="unit_id">
+            <input type="hidden" name="unit_amount"  value="1">
+            <div class="uk-width-1-1"><hr class="md-hr"> </div>
+
+
 
         </form>
 
