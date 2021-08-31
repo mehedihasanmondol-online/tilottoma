@@ -56,6 +56,7 @@ class CustomerView extends Customer {
         $this->active = "customers.active";
         $this->location = 'location_tag.tag as location';
         $this->sale_person = "sale_person_profile.name as sale_person";
+        $this->sale_person_name = "sale_person_profile.name as sale_person_name";
         $this->address_in_english = "customers.address_in_english";
 
     }

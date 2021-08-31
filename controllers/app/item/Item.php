@@ -57,6 +57,7 @@ class Item
         $this->item_units = $item_unit_instance->get_units($this->item_id);
         $this->assigned_branches = $branch_item_instance->get_assigned($this->item_id);
         $this->promotion_rules_property_update();
+        $this->selling_price = $this->assistant->number->amount($this->selling_price);
 
         return true;
 

@@ -883,7 +883,7 @@
                     {{/if}}
                     <div class="uk-width-medium-7-10 hidden-print">
 
-                        <h5 class="uk-margin-small-bottom uk-text-upper uk-margin-top  uk-margin-large">Edit log</h5>
+                        <!--<h5 class="uk-margin-small-bottom uk-text-upper uk-margin-top  uk-margin-large">Edit log</h5>-->
                         <div class="">
                             <ul class="md-list md-list-addon">
                                 {{#each activities}}
@@ -1003,25 +1003,25 @@
 
                                                 <div class="uk-width-medium-1-1">
                                                     <label for="company">Company name</label>
-                                                    <input class="md-input" type="text" name="company_name" id="company" >
+                                                    <input class="md-input" type="text" name="name" id="company" >
                                                 </div>
-                                                {{#ifCond document_type '==' '1'}}
-                                                <div class="uk-width-medium-1-1">
-                                                    <label for="bangla_company">Company name (Bangla)</label>
-                                                    <input class="md-input" type="text" name="bangla_company_name" id="bangla_company" >
-                                                </div>
-                                                {{/ifCond}}
+                                                <!--{{#ifCond document_type '==' '1'}}-->
+                                                <!--<div class="uk-width-medium-1-1">-->
+                                                    <!--<label for="bangla_company">Company name (Bangla)</label>-->
+                                                    <!--<input class="md-input" type="text" name="bangla_company_name" id="bangla_company" >-->
+                                                <!--</div>-->
+                                                <!--{{/ifCond}}-->
 
                                                 <div class="uk-width-medium-1-1 parsley-row">
                                                     <label>Contact person</label>
-                                                    <input class="md-input" type="text" name="name">
+                                                    <input class="md-input" type="text" name="contact_person">
                                                 </div>
 
                                                 <div class="uk-width-medium-1-1">
                                                     <label for="mobile">Mobile</label>
                                                     <input class="md-input" type="tel" name="mobile" id="mobile" >
                                                 </div>
-                                                {{#ifCond document_type '==' '1'}}
+                                                {{#ifCond document_type '==' 'invoice'}}
                                                 <div class="uk-width-medium-1-1">
                                                     <div class="uk-input-group tag-chooser" data-uk-tooltip="" title="Location">
                                                         <select name="area" >
@@ -1038,12 +1038,12 @@
                                                     <label>Address</label>
                                                     <input type="text" class="md-input" name="address_line_1">
                                                 </div>
-                                                <div class="uk-width-medium-1-1">
-                                                    <label>Address in english</label>
-                                                    <input type="text" class="md-input" name="english_address">
-                                                </div>
+                                                <!--<div class="uk-width-medium-1-1">-->
+                                                    <!--<label>Address in english</label>-->
+                                                    <!--<input type="text" class="md-input" name="english_address">-->
+                                                <!--</div>-->
 
-                                                {{#ifCond document_type '==' '1'}}
+                                                {{#ifCond document_type '==' 'invoice'}}
                                                 <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sales person">
                                                     <select class="sales-person-selectize" name="sales_person">
                                                         <option value="">Select sales person</option>
@@ -1264,7 +1264,7 @@
             <div class="uk-text-small">{{contact_person}}</div>
             <div class="uk-text-small">{{address_in_english}}</div>
             <p class="uk-text-small uk-margin-bottom-remove">Location: {{location}}</p>
-            <div class="uk-text-small">Sales person: {{sale_person}}</div>
+            <div class="uk-text-small">Sales person: {{sale_person_name}}</div>
             <div class="uk-text-small">Mobile: {{mobile}}</div>
         </div>
     </div>

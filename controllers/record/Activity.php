@@ -27,7 +27,7 @@ class Activity
 
     }
 
-    public function get_icon($id_type){
+    public function get_icon($id){
         $icon_list = array(
             "system_designer" => "manage_accounts",
             "admin" =>"account_circle",
@@ -37,7 +37,7 @@ class Activity
             "vendor" =>"perm_contact_calendar",
             "raw_item" =>"info",
             "batch" =>"info",
-            "document" =>"info",
+            "document" =>"receipt",
             "bank_cash" =>"info",
             "branch" =>"info",
             "customer" =>"people",
@@ -56,7 +56,13 @@ class Activity
             "warehouse" =>"info",
             "office" =>"info",
         );
-        return $icon_list[$id_type] ?? 'info';
+        $id_information_instance = new IdInformation();
+        $id_type_name = "";
+        if (strlen($id) == 66){
+            $id_type_name = $id_information_instance->id_type_name($id);
+
+        }
+        return $icon_list[$id_type_name] ?? 'info';
     }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){

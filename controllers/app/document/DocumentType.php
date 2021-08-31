@@ -33,11 +33,11 @@ class DocumentType
             }
         }
         $this->document_types[] = (new InvoiceType())->get_meta();
-        $this->document_types[] = (new ReceiptType())->get_meta();
-        $this->document_types[] = (new OpeningBalanceType())->get_meta();
-        $this->document_types[] = (new ManufactureType())->get_meta();
-        $this->document_types[] = (new RequisitionType())->get_meta();
-        $this->document_types[] = (new BillType())->get_meta();
+//        $this->document_types[] = (new ReceiptType())->get_meta();
+//        $this->document_types[] = (new OpeningBalanceType())->get_meta();
+//        $this->document_types[] = (new ManufactureType())->get_meta();
+//        $this->document_types[] = (new RequisitionType())->get_meta();
+//        $this->document_types[] = (new BillType())->get_meta();
     }
 
     public function get_type_options(){

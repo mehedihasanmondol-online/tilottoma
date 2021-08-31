@@ -2013,8 +2013,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     }
                                     e.stopImmediatePropagation();
                                     let user_form = $(".new-user-form");
-                                    let name_field = user_form.find("[name='name']");
-                                    let company_name_field = user_form.find("[name='company_name']");
+                                    let name_field = user_form.find("[name='contact_person']");
+                                    let company_name_field = user_form.find("[name='name']");
                                     let bangla_company_name_field = user_form.find("[name='bangla_company_name']");
                                     let mobile_field = user_form.find("[name='mobile']");
                                     let email_field = user_form.find("[name='email']");
@@ -2034,7 +2034,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     let bangla_company_name = bangla_company_name_field.val();
                                     let other = {
                                         data:{
-                                            name:name,
+                                            name:company_name,
+                                            contact_person:name,
                                             email:email,
                                             company_name:company_name,
                                             bangla_company_name:bangla_company_name,
@@ -2053,7 +2054,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                     $scope.rootScope = $rootScope;
                                     Models.request_sender($http,"post","add_customer_vendor",function (data) {
                                         if (data.status){
-                                            Models.insert_customer_data_by_response_in_offline(data,$rootScope);
+                                            // Models.insert_customer_data_by_response_in_offline(data,$rootScope);
                                             let member_id = data.member_id;
                                             let other = {
 
@@ -2061,7 +2062,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                             Models.request_sender($http,"get","customer_vendor_info",function (data) {
                                                 if (data.user_id !== undefined) {
                                                     let user_selectize = $(".user-selector").get(0).selectize;
-                                                    let user_name = data.company_name;
+                                                    let user_name = data.name;
                                                     data.label = user_name;
                                                     data.value = data.user_id;
                                                     user_selectize.removeOption(user_name);

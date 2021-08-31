@@ -207,7 +207,7 @@ altair_documents  = {
                     if (value !== ""){
                         let user_form = $(".new-user-form");
                         user_form.removeClass("uk-hidden");
-                        let name_field = user_form.find("[name='company_name']");
+                        let name_field = user_form.find("[name='name']");
                         name_field.val(value);
                         Models.scroll_by_document_service(user_form);
                         altair_uikit.reinitialize_grid_margin();
