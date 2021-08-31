@@ -104,6 +104,7 @@ class ItemView {
 class ItemDataTableView {
     use ItemTrait;
     public $brand = "brand_tag.tag as brand";
+    public $default_unit_name = "item_units.unit_name as default_unit_name";
     public function __construct()
     {
         $this->item_id = "items.item_id";

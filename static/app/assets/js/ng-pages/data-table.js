@@ -33,14 +33,9 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Item name"
                                 },
                                 {
-                                    label:"brand",
-                                    name:"Brand name"
+                                    label:"default_unit_name",
+                                    name:"Size/Model"
                                 },
-                                {
-                                    label:"model_number",
-                                    name:"Model number"
-                                },
-
 
                                 {
                                     label:"time",

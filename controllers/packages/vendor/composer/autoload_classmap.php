@@ -313,6 +313,7 @@ return array(
     'HOPTTest' => $baseDir . '/other/cpanel-UAPI-class/otphp/tests/HOTPTest.php',
     'IdInformation' => $baseDir . '/../assistant/idInformation.php',
     'IdMaker' => $baseDir . '/../system/IdMaker.php',
+    'ImportItem' => $baseDir . '/../app/item/ImportItem.php',
     'InitialAccountHead' => $baseDir . '/../app/chart-of-accounts/InitialAccountHead.php',
     'InvoiceType' => $baseDir . '/../app/document/InvoiceType.php',
     'Item' => $baseDir . '/../app/item/Item.php',

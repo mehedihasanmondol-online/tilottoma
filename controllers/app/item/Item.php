@@ -129,7 +129,7 @@ class Item
         $debugger = new Debugger();
         $data_table = new DataTable("items");
         try{
-            $data_table->column_update("brand","brand_tag.tag");
+            $data_table->column_update("default_unit_name","item_units.unit_name");
             $data_table->sql_generate();
 
         }catch (Exception $exception){
@@ -139,15 +139,30 @@ class Item
         $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemDataTableView());
 
         $sql = " left join tags as brand_tag on brand_tag.id = items.brand_id 
-         where  items.active != :delete and $data_table->like_sql 
-         $data_table->order_sql
+        left join item_units on item_units.id = items.default_unit_id 
+         where  items.active != :delete 
+         
          ";
+
+        if ($data_table->like_sql){
+            $sql .= " and $data_table->like_sql ";
+        }
+        $sql .= " $data_table->order_sql ";
+
         $data = array(
             ":delete" => 2,
         );
+
         $data = array_merge($data,$data_table->sql_bind_data);
         $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
-        $debugger->status = 1;
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+
+        }
+        else{
+            $this->assistant->print_array($debugger->errors);
+        }
         return $debugger;
 
     }

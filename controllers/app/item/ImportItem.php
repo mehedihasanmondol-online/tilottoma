@@ -1,0 +1,120 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 8/31/2021
+ * Time: 7:46 PM
+ */
+
+class ImportItem
+{
+    public $assistant;
+
+    public $file = "";
+    public $items = array();
+
+    public function __construct($connection = null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function form_data_validation($update_rules=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'file' => 'required|uploaded_file:0,100M,xlsx'
+        ];
+        $rules = array_merge($rules,$update_rules);
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $this->file = $_FILES['file']['tmp_name'];
+        return true;
+    }
+
+    public function file_parse(){
+        $xlsx = SimpleXLSX::parse($this->file);
+        if ($xlsx){
+            $rows = $xlsx->rows();
+
+            // first row as columns names
+            $first_row = $rows[0];
+            $columns = array_flip($first_row);
+
+            // delete first row
+            unset($rows[0]);
+
+            foreach ($rows as $row){
+                $this->items[] = array(
+                    "name" => $row[$columns['name']],
+                    "selling_price" => $row[$columns['selling_price']],
+                    "size" => $row[$columns['size']],
+                    "active" => $row[$columns['active']],
+                );
+
+            }
+
+        }
+
+    }
+
+    public function save_items(){
+        $item_instance = new Item();
+        foreach ($this->items as $index => $item){
+            $_REQUEST['item_name'] = $item['name'];
+            $_REQUEST['active'] = $item['active'];
+            $_REQUEST['item_unit'] = $item['size'];
+            $_REQUEST['selling_price'] = $item['selling_price'];
+            $item_instance->add();
+        }
+    }
+    public function add(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+            $this->file_parse();
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                $this->save_items();
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->add_message('import done');
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+}

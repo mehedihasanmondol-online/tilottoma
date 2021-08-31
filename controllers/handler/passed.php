@@ -47,6 +47,10 @@
             $request_instance->update_properties($document_type_id,$account_id);
             return $request_instance->assign()->conclusion();
         }
+        function import_items(){
+            return (new ImportItem())->add()->conclusion();
+
+        }
 
 
         function add_map_source($source_type,$check_exist=false){
