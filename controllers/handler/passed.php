@@ -70,6 +70,11 @@
 
 
         }
+
+        function add_item_to_branch_multiple(){
+            return (new ItemEnrollment())->multiple_enrollment()->conclusion();
+        }
+
         function add_item(){
             $request_instance = new Item();
             return $request_instance->add()->conclusion();

@@ -217,8 +217,15 @@
             }
             elseif ($table_name == "items"){
                 if ($data_table_request){
-                    $request_instance = new Item();
-                    $result = $request_instance->data_table_format_list()->data;
+                    if (isset($query_data['add_to_branch'])){
+                        $request_instance = new Item();
+                        $result = $request_instance->enrollment_data_table_format_list()->data;
+                    }
+                    else{
+                        $request_instance = new Item();
+                        $result = $request_instance->data_table_format_list()->data;
+                    }
+
                 }
 
 
@@ -426,9 +433,10 @@
 
 
         }
+
         function branches($columns="*",$connection_object=null){
             $branch_instance = new Branch();
-            return $branch_instance->all_type_branches()->conclusion();
+            return $branch_instance->branches()->conclusion();
 
 
         }

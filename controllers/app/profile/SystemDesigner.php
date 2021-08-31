@@ -40,6 +40,7 @@ class SystemDesigner extends Profile
             $this->$key = $value;
         }
         $this->login_schedule = json_decode($this->login_schedule,true);
+        $this->basic_salary = $this->assistant->number->amount($this->basic_salary);
         return true;
     }
 

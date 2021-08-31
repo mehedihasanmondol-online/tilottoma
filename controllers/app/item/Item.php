@@ -88,6 +88,13 @@ class Item
         ));
         return $result ? $result['default_unit_id'] : 0;
     }
+    public function get_enrollment_check_items($item_ids){
+        $join_item_ids = $this->assistant->crud->sql_in_maker($item_ids);
+        $sql = "where item_id in($join_item_ids) and branch_id = :branch_id";
+        return $this->assistant->crud->retriever("items","item_id",$sql,array(
+            ":branch_id" => $this->assistant->client->logged_branch_id()
+        ),true);
+    }
 
     public function promotion_rules_property_update(){
         $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
@@ -166,7 +173,48 @@ class Item
         return $debugger;
 
     }
+    public function enrollment_data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $data_table = new DataTable("items");
+        try{
+            $data_table->column_update("default_unit_name","item_units.unit_name");
+            $data_table->sql_generate();
 
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\EnrollItemDataTableView());
+
+        $sql = "left join branch_items on branch_items.item_id = items.item_id and branch_items.branch_id = :branch_id 
+        left join item_units on item_units.id = items.default_unit_id 
+         where  items.active != :delete 
+         
+         ";
+
+        if ($data_table->like_sql){
+            $sql .= " and $data_table->like_sql ";
+        }
+        $sql .= " $data_table->order_sql ";
+
+        $data = array(
+            ":delete" => 2,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
+        );
+
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+
+        }
+        else{
+            $this->assistant->print_array($debugger->errors);
+        }
+        return $debugger;
+
+    }
     public function add(){
         $debugger_instance = new Debugger();
         try{

@@ -46,7 +46,7 @@ class Admin extends Profile
         $this->access_menus = $access_instance->get_accesses($this->user_id,"access_menu","admin");
         $this->access_page_components = $access_instance->get_accesses($this->user_id,"permission_part","admin");
         $this->access_branches = $access_instance->get_accesses($this->user_id,"permission_branch","admin");
-
+        $this->basic_salary = $this->assistant->number->amount($this->basic_salary);
         return true;
     }
 

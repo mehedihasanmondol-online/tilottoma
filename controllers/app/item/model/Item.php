@@ -115,6 +115,21 @@ class ItemDataTableView {
     }
 }
 
+class EnrollItemDataTableView {
+    use ItemTrait;
+    public $default_unit_name = "item_units.unit_name as default_unit_name";
+    public $branch_item_id = "branch_items.branch_item_id";
+    public function __construct()
+    {
+        $this->item_id = "items.item_id";
+        $this->default_unit_id = "items.default_unit_id";
+        $this->name = "items.name";
+        $this->time = "items.time";
+        $this->model_number = "items.model_number";
+
+    }
+}
+
 class ItemConfigView {
     use ItemTrait;
     public function __construct()
