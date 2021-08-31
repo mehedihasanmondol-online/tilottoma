@@ -120,7 +120,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                             // access menu and permission parts switch on
                             if ($scope.controller_type === "admin"){
                                 $scope.access_menus_switch = 1;
-                                $scope.permission_parts_switch = 1;
+                                // $scope.permission_parts_switch = 1;
                                 $scope.permission_branches_switch = 1;
                                 if (Models.permission_of_part("reset_device_information",$rootScope)){
                                     $scope.device_permission = 1;
@@ -134,7 +134,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                             // if multiple branch switch off . the branch selector hidden
                             let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
                             if (!multiple_branch_setting){
-                                $scope.permission_parts_switch = 0;
+                                $scope.permission_branches_switch = 0;
                             }
 
                             //get initial data for access menus and permission parts

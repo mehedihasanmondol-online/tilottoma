@@ -45,7 +45,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
                         if ($scope.controller_type === "admin"){
                             $scope.access_menus_switch = 1;
-                            $scope.permission_parts_switch = 1;
+                            // $scope.permission_parts_switch = 1;
                             $scope.permission_branches_switch = 1;
                             $scope.device_permission = 1;
                         }
@@ -56,7 +56,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                         // if multiple branch switch off . the branch selector hidden
                         let multiple_branch_setting = Models.software_setting_by_key("multiple_branch",$rootScope);
                         if (!multiple_branch_setting){
-                            $scope.permission_parts_switch = 0;
+                            $scope.permission_branches_switch = 0;
                         }
 
 
