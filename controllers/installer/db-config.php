@@ -14,9 +14,9 @@
 
     class online_test_db{
 	    public $db_host = "localhost";
-	    public $db_name = "admin_royal_group_test_db";
-	    public $db_user_name = "admin_royal_tes";
-	    public $db_password = "g9Zy4zgaIE";
+	    public $db_name = "admin_tilottoma";
+	    public $db_user_name = "admin_tilottoma";
+	    public $db_password = "mXCkfUm62C";
     }
 
 
