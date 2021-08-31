@@ -22,7 +22,7 @@
 
     class local_db{
 	    public $db_host = "localhost";
-	    public $db_name = "accounting_inventory";
+	    public $db_name = "tilottoma";
 //	    public $db_name = "royal_group_online";
 	    public $db_user_name = "root";
 	    public $db_password = "";
