@@ -2,10 +2,10 @@
     class retrieve{
         function basic_info(){
             $debugger = new Debugger();
-            $request_instance = new AppRenderRequirement();
-            $request_instance->update_properties();
-            $debugger->add_property("basic_info",$request_instance->get_requirement());
-            $debugger->status = 1;
+//            $request_instance = new AppRenderRequirement();
+//            $request_instance->update_properties();
+//            $debugger->add_property("basic_info",$request_instance->get_requirement());
+//            $debugger->status = 1;
             return $debugger->conclusion();
         }
         function controller_info($user_id,$member_id = false){
