@@ -530,10 +530,10 @@ class other{
                 $dump = new IMysqldump\Mysqldump("$db_engine:host=$db_host;dbname=$db_name", $db_user_name, $db_password);
                 $backup_url = "";
                 if ($common->is_online_host()){
-                    $backup_url = PROJECT_ROOT.'initializer/accounting-inventory-production.sql';
+                    $backup_url = PROJECT_ROOT.'initializer/tilottoma-production.sql';
                 }
                 else{
-                    $backup_url = PROJECT_ROOT.'initializer/accounting-inventory.sql';
+                    $backup_url = PROJECT_ROOT.'initializer/tilottoma.sql';
                 }
 
                 if (!$common->file_deleter($backup_url)){
