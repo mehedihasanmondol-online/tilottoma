@@ -1,0 +1,352 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/17/2021
+ * Time: 1:26 PM
+ */
+
+class BranchItem
+{
+    public $model;
+    public $assistant;
+
+    use \App\BranchItem\Model\BranchItemTrait;
+
+    public $assigned = false;
+    public $increment_string = '';
+
+    public $document_id = '';
+
+    public $quantity = 0;
+    public $flat_quantity = 0;
+    public $unit_id = 0;
+    public $rate = 0;
+    public $item_name = "";
+
+    public $document_type_id = 6;
+    public $document_type_option_id = 17;
+
+    public function __construct($connection = null)
+    {
+        $this->model = new App\BranchItem\Model\BranchItem();
+        $this->assistant = new CommonAssistant($connection);
+
+    }
+
+    public function update_properties($item_id,$branch_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemView());
+        $sql = "where item_id = :item_id and branch_id = :branch_id ";
+        $data = array(
+            ":item_id" => $item_id,
+            ":branch_id" => $branch_id
+        );
+        $result = $this->assistant->crud->retriever("branch_items",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+        if ($result){
+            $this->assigned = 1;
+        }
+        else{
+
+            $this->assigned = 0;
+            $this->item_id = $item_id;
+            $this->branch_id = $branch_id;
+            $this->stock = 0;
+            $this->average_rate = 0;
+            $this->active = 1;
+            $this->time = $this->assistant->time->current_time_stamp();
+        }
+        return true;
+
+    }
+
+    public function get_branch_item(){
+        return $this->assistant->crud->object_vars_by_model(new App\BranchItem\Model\BranchItemPropertyView(),$this);
+    }
+    public function update_stock($branch_item_id,$stock){
+        $this->assistant->crud->modifier("branch_items","where branch_item_id = :branch_item_id",array(
+            "updates" => array(
+                "stock" => $stock
+            ),
+            "condition_data" => array(
+                ":branch_item_id" => $branch_item_id
+            )
+        ));
+        return true;
+    }
+    
+    public function get_stocks($branch_item_ids,$sale_stock=false){
+        $join_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
+        if ($sale_stock){
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockSaleView());
+        }
+        else{
+            $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemStockView());
+        }
+        $sql = "left join items on items.item_id = branch_items.item_id 
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        where branch_items.branch_item_id in($join_ids) ";
+        $data = array();
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+
+    }
+
+    public function estimate_branch_items($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $array_instance = new ArrayAction();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $search_keyword = trim($search_keyword);
+        $branch_item_ids = $requirement['branch_item_ids'] ?? '';
+        if (gettype($branch_item_ids) != 'array'){
+            $branch_item_ids = explode(",",$branch_item_ids);
+        }
+        $branch_item_ids = $array_instance->remove_empty_elements($branch_item_ids);
+
+        $sql = " left join items on items.item_id = branch_items.item_id  
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id 
+        left join tags as brand_tag on brand_tag.id = items.brand_id  
+        left join tags as group_tag on group_tag.id = items.group_id 
+        left join tags as category_tag on category_tag.id = items.group_id 
+         where items.active = :active and branch_items.active = :assign and 
+        (
+        items.name like :name_keyword or 
+        items.code like :code_keyword or 
+        items.barcode like :barcode_keyword or
+        brand_tag.tag like :brand_keyword or 
+        group_tag.tag like :group_keyword or 
+        category_tag.tag like :category_keyword 
+        ) and branch_items.branch_id = :branch_id 
+        ";
+
+
+        $sql_data = array(
+            ":active" => 1,
+            ":assign" => 1,
+            ":branch_id" => $this->assistant->client->logged_branch_id(),
+            ":name_keyword" => "%".$search_keyword."%",
+            ":code_keyword" => "%".$search_keyword."%",
+            ":barcode_keyword" => "%".$search_keyword."%",
+            ":brand_keyword" => "%".$search_keyword."%",
+            ":group_keyword" => "%".$search_keyword."%",
+            ":category_keyword" => "%".$search_keyword."%",
+        );
+
+        if ($branch_item_ids){
+            $join_branch_item_ids = $this->assistant->crud->sql_in_maker($branch_item_ids);
+            $sql .= " and branch_items.branch_item_id in($join_branch_item_ids) ";
+        }
+
+        $sql .= " limit $skip,$limit ";
+
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemSelectizeView());
+        $debugger->data = $this->assistant->crud->retriever("branch_items",$columns,$sql,$sql_data,true);
+        $item_ids = array();
+        foreach ($debugger->data as $item){
+            $item_ids[] = $item['item_id'];
+        }
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $items_units = $unit_instance->get_multiple_item_units($item_ids);
+        foreach ($item_ids as $index => $item_id){
+            $debugger->data[$index]['units'] = $array_instance->query_in_array($items_units,array(
+                "item_id" => $item_id
+            ),true);
+        }
+        $debugger->status = 1;
+        $debugger->add_property("limit", $limit);
+        $debugger->add_property("limit_action", $branch_item_ids ? 0 : 1);
+
+        return $debugger;
+    }
+
+    public function add(){
+        $id_maker_instance = new IdMaker($this->assistant->crud->connection);
+        $id_maker_instance->create("branch_item",$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device(),$this->item_id);
+        $this->branch_item_id = $id_maker_instance->generated_id;
+        $this->stock = 0;
+        $this->active = 1;
+        $this->time = $this->assistant->time->current_time_stamp();
+        $this->average_rate = 0;
+        return $this->assistant->crud->creator("branch_items",$this->assistant->crud->prepare_insert_data($this->model,$this));
+    }
+    public function update_average_rate($average_rate,$item_id,$branch_id){
+        $sql = "where item_id = :item_id and branch_id = :branch_id";
+        return $this->assistant->crud->modifier("branch_items",$sql,array(
+            'updates' => array(
+                "average_rate" => $average_rate
+            ),
+            "condition_data" => array(
+                ":item_id" => $item_id,
+                ":branch_id" => $branch_id,
+            )
+        ));
+    }
+
+    public function update_status($active,$item_id,$branch_id){
+        $sql = "where item_id = :item_id and branch_id = :branch_id";
+        return $this->assistant->crud->modifier("branch_items",$sql,array(
+            'updates' => array(
+                "active" => $active
+            ),
+            "condition_data" => array(
+                ":item_id" => $item_id,
+                ":branch_id" => $branch_id,
+            )
+        ));
+    }
+
+    public function deactivate_all($item_id){
+        $sql = "where item_id = :item_id ";
+        return $this->assistant->crud->modifier("branch_items",$sql,array(
+            'updates' => array(
+                "active" => 0
+            ),
+            "condition_data" => array(
+                ":item_id" => $item_id,
+            )
+        ));
+    }
+
+
+    public function get_assigned($item_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\BranchItem\Model\BranchItemView());
+        $sql = "where item_id = :item_id and active = :active ";
+        $data = array(
+            ":item_id" => $item_id,
+            ":active" => 1,
+        );
+        return $this->assistant->crud->retriever("branch_items",$columns,$sql,$data,true);
+
+    }
+
+    public function assign(){
+        if ($this->assigned){
+            $result = true;
+        }
+        else{
+            $id_maker_instance = new IdMaker($this->assistant->crud->connection);
+            $id_maker_instance->create("branch_item",$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device(),$this->item_id);
+            $this->branch_item_id = $id_maker_instance->generated_id;
+            $result = $this->add();
+        }
+        return $result;
+    }
+
+
+    public function increment_form_data_validation($update_rules=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'quantity' => 'required|numeric|positive_number',
+            'item_unit' => 'required',
+            'date' => 'required|date',
+            'price' => 'required|numeric|positive_number',
+        ];
+        $rules = array_merge($rules,$update_rules);
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function increment_form_data_collection(){
+        $this->time = $this->assistant->time->current_time_stamp();
+        $this->unit_id = $_REQUEST['item_unit'] ?? $this->unit_id;
+        $this->item_id = $_REQUEST['item_id'] ?? $this->item_id;
+        $this->branch_id = $_REQUEST['branch_id'] ?? $this->branch_id;
+        $this->rate = $_REQUEST['price'] ?? $this->rate;
+        $this->quantity = $_REQUEST['quantity'] ?? $this->quantity;
+
+        $unit_instance = new Unit($this->assistant->crud->connection);
+        $item_instance = new Item($this->assistant->crud->connection);
+        $item_instance->update_config_properties($this->item_id);
+        $this->flat_quantity = $unit_instance->item_unit_quantity($this->quantity,$this->unit_id,"default",$unit_instance->get_units($this->item_id),$item_instance->default_unit_id);
+        $this->item_name = $item_instance->name;
+        return true;
+    }
+
+    public function save_increment_data(){
+        $increment_instance = new BranchItemIncrement($this->assistant->crud->connection);
+        $increment_instance->branch_item_id = $this->branch_item_id;
+        $increment_instance->unit_id = $this->unit_id;
+        $increment_instance->rate = $this->rate;
+        $increment_instance->time = $this->time;
+        $increment_instance->quantity = $this->quantity;
+        $increment_instance->flat_quantity = $this->flat_quantity;
+        $increment_instance->create();
+    }
+
+
+
+    public function generate_accounts(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_manager_instance = new AccountsManager($this->assistant->crud->connection,$this->document_id,$setting_instance->stock_business_type_id,$this->branch_id,$this->document_type_option_id);
+        $element_map_instance = new DocumentElementsInAccounts($this->assistant->crud->connection);
+        $elements_map = $element_map_instance->get_element_maps($setting_instance->stock_business_type_id,$this->document_type_option_id);
+
+        $stock_item_account_id = $element_map_instance->get_element_account_id(59,$elements_map);
+
+        $accounts_manager_instance->add_registry($stock_item_account_id,$this->branch_item_id,$this->flat_quantity,"Stock increment ".$this->item_name,$this->branch_item_id);
+
+        return $accounts_manager_instance->execute();
+    }
+
+    public function stock_increment(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->increment_form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->increment_form_data_collection();
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            $this->update_properties($this->item_id,$this->branch_id);
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->assign();
+
+                /// for accounts entry
+                $document_instance = new Document($this->assistant->crud->connection);
+                $document_info = $document_instance->create_document($this->document_type_id,$this->document_type_option_id,$this->branch_id,'');
+                $this->document_id = $document_info->document_id;
+
+                $this->generate_accounts();
+                $this->save_increment_data();
+
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+}

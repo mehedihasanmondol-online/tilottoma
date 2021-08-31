@@ -1,0 +1,154 @@
+//add customer vendor
+app.register.controller("add_customer_vendor",['$scope','$http','$rootScope','service','$location','$route','$timeout','$routeParams',function ($scope,$http,$rootScope,service,$location,$route,$timeout,$routeParams) {
+    $scope.sub_domain_generator = false;
+    $scope.main_domain = "";
+    $scope.user_type = "vendor";
+    $scope.registration = false;
+    $scope.referrer_field = false;
+    $scope.is_main_domain = false;
+    $scope.page_title = "Add vendor";
+    let page_name = Models.page_name($location);
+    $scope.rootScope = $rootScope;
+    Models.dropify_resource(function () {
+        $scope.$applyAsync(function () {
+            Models.get_basic_info($http,$rootScope,function () {
+                if (page_name === "add-customer"){
+                    $scope.page_title = "Add customer";
+                    $scope.user_type = 'customer';
+                }
+                else if (page_name === "add-company"){
+                    $scope.page_title = "Add company";
+                    $scope.user_type = 'customer';
+                }
+
+                else if (page_name === "registration"){
+                    $scope.page_title = "Registration";
+                    $scope.user_type = 'customer';
+                    $scope.registration = true;
+                    $scope.referrer_field = true;
+                    let referral_token_from_link = $routeParams.referral_token;
+                    if(referral_token_from_link !== undefined){
+                        $scope.referrer = referral_token_from_link;
+                    }
+                }
+                $scope.is_main_domain = Models.is_main_domain($rootScope);
+
+
+                if (Models.is_main_domain($rootScope)){
+
+                }
+                else{
+                    if (page_name === "registration"){
+                        $location.path("/404");
+                    }
+                }
+
+                let vendor_other = {
+                    data:{}
+                };
+
+
+                /// let's work here for add information
+                $timeout(function () {
+                    Models.init_requirement();
+                    Models.dropify({
+                        messages: {
+                            'default': 'Upload',
+                            'replace': '',
+                            'remove':  'x',
+                            'error':   'Ooops'
+                        }
+                    },".profile-dropify");
+                    Models.dropify({});
+
+                    let options = {
+                        type:"customer_vendor_area",
+                    };
+                    Models.tag_chooser($http,$scope,function (element) {
+
+                    },options);
+
+                    options = {
+                        type:"ware_house_type",
+                        class_name:".ware-house-type",
+                    };
+                    Models.tag_chooser($http,$scope,function (element) {
+
+                    },options);
+
+                    Models.controller_finder($http,$rootScope,{
+                        element:".sales-person-selectize",
+                        controller_type:'admin'
+                    });
+                    altair_uikit.reinitialize_grid_margin();
+
+
+
+                });
+                if ($scope.sub_domain_generator){
+                    $("#page_content").on("change keyup blur input","[name='company_name']",function () {
+                        let this_value = $(this).val();
+                        this_value = this_value.toLowerCase();
+                        this_value = this_value.replace(/[^\w\s-]+/gi, '');
+                        this_value = this_value.replace(/[\s]+/gi,"-");
+                        let sub_domain_field = $("#sub_domain");
+                        sub_domain_field.val(this_value).keyup();
+                        altair_md.update_input(sub_domain_field);
+                    });
+                    $("#page_content").on("change keyup blur input","#sub_domain",function () {
+                        let value = $(this).val();
+                        Models.domain_validation(value);
+                    });
+                    $scope.domain_check = function (callback=function () {}) {
+                        let value = $("#sub_domain").val();
+                        let status = Models.domain_validation(value);
+                        if (status){
+                            Models.sub_domain_exist($http,value,function (status) {
+                                if (status){
+                                    callback(false);
+                                }
+                                else{
+                                    callback(true);
+                                }
+                            })
+                        }
+                        else{
+                            callback(false);
+                        }
+                    }
+                }
+
+
+            });
+        })
+
+    });
+
+
+    $scope.submit = function () {
+        let other_data = {
+            form_name:".add-vendor",
+            data:{
+                member_id:$scope.member_id
+            }
+        };
+        Models.request_sender($http,'post',"add_customer_vendor",function (data) {
+            // console.log(data);
+            if (data.status){
+                let url = "/"+$scope.user_type+"/"+data.data.member_id;
+                if ($scope.user_type === "customer"){
+                    url = "/customers";
+                }
+                if ($scope.user_type === "vendor"){
+                    url = "/vendors";
+                }
+
+                Models.add_action(data,$location,url);
+            }
+
+        },["'"+$scope.user_type+"'"],other_data,$scope)
+
+    };
+
+
+}]);

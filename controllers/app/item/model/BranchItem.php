@@ -1,0 +1,104 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/17/2021
+ * Time: 9:50 AM
+ */
+
+namespace App\BranchItem\Model;
+
+trait BranchItemTrait{
+    public $id = "";
+    public $branch_id = "";
+    public $item_id = "";
+    public $branch_item_id = "";
+    public $stock = "";
+    public $time = "";
+    public $active = "";
+    public $average_rate = "";
+}
+
+class BranchItem
+{
+    use BranchItemTrait;
+}
+
+class BranchItemSchema implements \ModelInterface{
+    use BranchItemTrait;
+    public function get_schema(){
+        /// to be continue when available time
+
+//        $this->type = new \ModelFieldDesigner("type","30","varchar","index","");
+//        $this->type_option = new \ModelFieldDesigner("type","30","varchar","index","");
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class BranchItemView {
+    use BranchItemTrait;
+
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->item_id = "branch_items.item_id";
+        $this->branch_id = "branch_items.branch_id";
+        $this->active = "branch_items.active";
+        $this->average_rate = "branch_items.average_rate";
+        $this->stock = "branch_items.stock";
+
+    }
+}
+
+class BranchItemStockView {
+    use BranchItemTrait;
+    public $unit_name = "default_unit_info.unit_name";
+    public $name = "items.name";
+    public $default_unit_id = "items.default_unit_id";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->stock = "branch_items.stock";
+    }
+}
+
+class BranchItemStockSaleView {
+    use BranchItemTrait;
+    public $unit_name = "default_unit_info.unit_name";
+    public $name = "items.name";
+    public $default_unit_id = "items.default_unit_id";
+    public $promotion_status = "items.promotion_status";
+    public $promotion_category = "items.promotion_category";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->stock = "branch_items.stock";
+    }
+}
+
+class BranchItemSelectizeView {
+    use BranchItemTrait;
+    public $unit_name = "default_unit_info.unit_name";
+    public $name = "items.name";
+    public $selling_price = "items.selling_price";
+    public $purchase_price = "items.purchase_price";
+    public $vat_type = "items.vat_type";
+    public $vat_amount = "items.vat_amount";
+    public $default_unit_id = "items.default_unit_id";
+    public $model_number = "items.model_number";
+    public $brand = "brand_tag.tag as brand";
+    public function __construct()
+    {
+        $this->branch_item_id = "branch_items.branch_item_id";
+        $this->item_id = "branch_items.item_id";
+        $this->stock = "branch_items.stock";
+    }
+}
+
+class BranchItemPropertyView extends BranchItemView {
+    public $increment_string = true;
+}
+

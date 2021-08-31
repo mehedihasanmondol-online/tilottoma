@@ -1,0 +1,506 @@
+<?php
+    class retrieve{
+        function basic_info(){
+            $debugger = new Debugger();
+            $request_instance = new AppRenderRequirement();
+            $request_instance->update_properties();
+            $debugger->add_property("basic_info",$request_instance->get_requirement());
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+        function controller_info($user_id,$member_id = false){
+            $request_instance = new Profile();
+            $result = array();
+            if ($member_id){
+                $request_instance->update_properties_by_member_id($user_id);
+                $result = $request_instance->user_info($request_instance->user_id);
+
+            }
+            else{
+                $result = $request_instance->user_info($user_id);
+            }
+            return $result;
+        }
+
+        function recaptcha_info(){
+            $return_object = array(
+                "status" => 1,
+                "errors" => array(),
+                "messages" => array()
+            );
+            $site_key = "6Lf9OlQUAAAAAMwvhh8jc7PGeBrm5fElUg3imcFU";
+            $secret_key = "6Lf9OlQUAAAAACTruTgS9OjT7pWgT4vrLwYlV0Yr";
+            if ($this->common->is_online_host()){
+                $site_key = "6Le4wKgZAAAAAJNbeZ4KKv9cllrrXdPDziDMMYco";
+                $secret_key = "6Le4wKgZAAAAAEYnFi0Dt-VRvFcBZQ85y3-9nfGs";
+            }
+            $return_object['site_key'] = $site_key;
+            $return_object['secret_key'] = $secret_key;
+            $recaptcha = 0;
+            if (isset($_SESSION['recaptcha'])){
+                $recaptcha = $_SESSION['recaptcha'];
+            }
+            if ($recaptcha >= 3){
+                $return_object['recaptcha_switch'] = 1;
+            }
+            else{
+                $return_object['recaptcha_switch'] = 0;
+            }
+
+            return $return_object;
+        }
+        function bank_cash_types(){
+            $debugger = new Debugger();
+            $debugger->data = (new BankCash())->bank_cash_types();
+            $debugger->status = 1;
+
+            return $debugger;
+        }
+        function bank_cashes(){
+            return (new BankCash())->get_bank_cashes()->conclusion();
+        }
+
+
+        function customer_vendor_info($user_id,$member_id = false){
+            $request_instance = new Profile();
+            $result = array();
+            if ($member_id){
+                $request_instance->update_properties_by_member_id($user_id);
+                $result = $request_instance->user_info($request_instance->user_id);
+
+            }
+            else{
+                $result = $request_instance->user_info($user_id);
+            }
+            return $result;
+        }
+
+
+        function initiate(){
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+
+            // compress css and js
+            $other = new other($this->common->connection);
+            $result = $other->compress();
+            if (!$result['status']){
+                $return_object['errors'][] = "Compress failed!";
+            }
+            if ($return_object['errors'] or $return_object['messages']){
+                $return_object['errors'][] = "Fail";
+            }
+            else{
+                $return_object['status'] = 1;
+                $return_object['messages'][] = "Done";
+            }
+
+//            $config_file = "/controllers/installer/config.txt";
+//            $new_data = "";
+//            $open_file = fopen($config_file,'r+');
+//            while (!feof($open_file)){
+//
+//            }
+            return $return_object;
+            // initiate database table schema
+        }
+
+        function main_menus(){
+            $request_instance = new Menu();
+            return $request_instance->main_menus();
+        }
+        function controller_enrol_basic_info($controller_type,$connection = null){
+            $profile_instance = new Profile();
+            return $profile_instance->enrol_requirement($controller_type)->conclusion();
+        }
+
+        function login(){
+            $request_instance = new Login();
+            return $request_instance->login()->conclusion();
+        }
+
+        function request_data_list($table_name="",$limit=0,$skip=0,$count=false){
+            $result = array();
+            $query_data = $_REQUEST['query_data'] ?? json_encode(array());
+            $query_data = json_decode($query_data,true);
+            $data_table_request = $query_data['data_table'] ?? false;
+            if ($data_table_request){
+                $table_name = $query_data['table_name'];
+            }
+            if ($table_name == "admins"){
+                $request_instance = new Admin();
+                $result = $request_instance->get_admins(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                ),$limit,$skip)->conclusion();
+            }
+            elseif ($table_name == "documents"){
+                $result = array();
+                $document_type = $query_data['document_type'] ?? '';
+                $document_type_option = $query_data['type_option'] ?? '';
+                $document_id = $query_data['document_id'] ?? '';
+                $keyword = $query_data['keyword'] ?? '';
+                if ($document_type == "invoice" and $document_type_option == "sale"){
+                    $request_instance = new Sale();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+                elseif ($document_type == "invoice" and $document_type_option == "challan"){
+                    $request_instance = new DeliveryChallan();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+                elseif ($document_type == "invoice" and $document_type_option == "cancel"){
+                    $request_instance = new UndeliveredCancel();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+                elseif ($document_type == "invoice" and $document_type_option == "undelivered"){
+                    $request_instance = new SaleUndelivered();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+                elseif ($document_type == "invoice" and $document_type_option == "draft"){
+                    $request_instance = new SaleDraft();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+                elseif ($document_type == "invoice" and $document_type_option == "return"){
+                    $request_instance = new SaleReturn();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+                elseif ($document_type == "invoice" and $document_type_option == "change"){
+                    $request_instance = new SaleChange();
+                    $result = $request_instance->get_list(array("document_id"=>$document_id,"search_keyword" => $keyword),$limit,$skip)->conclusion();
+                }
+
+
+
+            }
+
+            elseif ($table_name == "system_designers"){
+                $request_instance = new SystemDesigner();
+                $result = $request_instance->get_system_designers(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? ''
+                ),$limit,$skip)->conclusion();
+            }
+            elseif ($table_name == "branches"){
+                $request_instance = new Branch();
+                $result = $request_instance->get_branches(array(
+                    "search_keyword" => $query_data['search_keyword'] ?? '',
+                    "type" => $query_data['type'] ?? '',
+                ),$limit,$skip)->conclusion();
+            }
+
+            elseif ($table_name == "vendors"){
+                if ($data_table_request){
+                    $request_instance = new Vendor();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+            elseif ($table_name == "customers"){
+                if ($data_table_request){
+                    $request_instance = new Customer();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+            elseif ($table_name == "items"){
+                if ($data_table_request){
+                    $request_instance = new Item();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+            elseif ($table_name == "payments"){
+                if ($data_table_request){
+                    $request_instance = new Payment();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+
+            elseif ($table_name == "business_categories"){
+                if ($data_table_request){
+                    $request_instance = new BusinessType();
+                    $result = $request_instance->data_table_format_list()->data;
+                }
+
+
+            }
+
+
+            return $result;
+        }
+
+        function estimate_controllers($keyword,$skip=0,$controller_type=null){
+            $result = array();
+            if ($controller_type == "admin"){
+                $request_instance = new Admin();
+                $result = $request_instance->estimate_admins(array(
+                    "search_keyword" => $keyword,
+                    "user_ids" => $_REQUEST['controller_ids'] ?? ''
+                ),100,$skip)->conclusion();
+            }
+            return $result;
+
+        }
+
+        function estimate_customer_vendors($keyword,$skip=0,$user_type=null){
+            $result = array();
+            if ($user_type == "customer"){
+                $request_instance = new Customer();
+                $result = $request_instance->estimate_customers(array(
+                    "search_keyword" => $keyword,
+                    "user_ids" => $_REQUEST['user_ids'] ?? ''
+                ),100,$skip)->conclusion();
+            }
+            return $result;
+        }
+
+        function estimate_branches($keyword,$skip=0,$type=null){
+            $request_instance = new Branch();
+            return $request_instance->get_branches(array(
+                "search_keyword" => $keyword,
+                "type" => $type,
+                "branch_ids" => $_REQUEST['branch_ids'] ?? ''
+            ),100,$skip)->conclusion();
+
+        }
+
+
+        function estimate_branch_items($keyword,$skip){
+
+            $request_instance = new BranchItem();
+            return $request_instance->estimate_branch_items(array(
+                "search_keyword" => $keyword,
+                "branch_item_ids" => $_REQUEST['branch_item_ids'] ?? ''
+            ),100,$skip)->conclusion();
+
+        }
+
+        function tags($type){
+            $tag_instance = new Tag();
+            return $tag_instance->get_tags($type)->conclusion();
+        }
+        function initial_accounts($business_type_id){
+            $request_instance = new InitialAccountHead();
+            return $request_instance->get($business_type_id)->conclusion();
+        }
+
+        function map_sources($source_type,$exclude_map=false,$accounts_category=null,$include_advance_type=true){
+
+            $primary_account_instance = new PrimaryAccount();
+            $secondary_account_instance = new SecondaryAccount($primary_account_instance->assistant->crud->connection);
+            $primary_accounts = $primary_account_instance->get_primary_accounts($accounts_category)->data;
+            $secondary_accounts = $secondary_account_instance->get_secondary_accounts($accounts_category)->data;
+            $initial_accounts = new Debugger();
+            $initial_accounts->add_property("primary_accounts",$primary_accounts);
+            $initial_accounts->add_property("secondary_accounts",$secondary_accounts);
+            $initial_accounts->status = 1;
+            return $initial_accounts->conclusion();
+        }
+
+        function item_info($item_id,$barcode=false,$enroll_info=false){
+            $request_instance = new Item();
+            $request_instance->update_properties($item_id);
+            return $request_instance->get_item();
+        }
+
+        function stock_info($item_id,$branch_id){
+
+            $request_instance = new BranchItem();
+            $request_instance->update_properties($item_id,$branch_id);
+            return $request_instance->get_branch_item();
+        }
+
+        function get_user_documents($user_id){
+//
+            $return_object = array(
+                "status" => 0,
+                "errors" => array(),
+                "messages" => array()
+            );
+//            $sql = "left join documents on documents.id=invoice_bills.document_row_id
+//            where documents.active !=:active and invoice_bills.receiver_id=:user_id  
+//           
+//            ";
+//            $sql_data = array(
+//                ":active" => 2,
+//                ":user_id" => $user_id,
+//            );
+//
+//            $sql .= " order by documents.time desc";
+//            $columns = "documents.*";
+//            try{
+//                $find = $this->common->retriever("invoice_bills",$columns,$sql,$sql_data,true);
+//                $return_object['find_data'] = $find;
+//                $return_object['status'] = 1;
+//            }catch (Exception $exception){
+//                $return_object['errors'][] = $exception->getMessage();
+//            }
+
+            return $return_object;
+        }
+
+
+        function get_document($document_id,$document_type_option,$document_type=""){
+            $result = array();
+            if ($document_type_option == "sale" and $document_type == "invoice"){
+                $request_instance = new Sale();
+                $result = $request_instance->get_sale_document($document_id);
+            }
+            elseif ($document_type_option == "challan" and $document_type == "invoice"){
+                $request_instance = new DeliveryChallan();
+                $result = $request_instance->get_challan_document($document_id);
+            }
+
+            elseif ($document_type_option == "cancel" and $document_type == "invoice"){
+                $request_instance = new UndeliveredCancel();
+                $result = $request_instance->get_cancel_document($document_id);
+            }
+            elseif ($document_type_option == "undelivered" and $document_type == "invoice"){
+                $request_instance = new SaleUndelivered();
+                $result = $request_instance->get_undelivered_sale_document($document_id);
+            }
+            elseif ($document_type_option == "draft" and $document_type == "invoice"){
+                $request_instance = new SaleDraft();
+                $result = $request_instance->get_draft_document($document_id);
+            }
+            elseif ($document_type_option == "return" and $document_type == "invoice"){
+                $request_instance = new SaleReturn();
+                $result = $request_instance->get_return_document($document_id);
+            }
+            elseif ($document_type_option == "change" and $document_type == "invoice"){
+                $request_instance = new SaleChange();
+                $result = $request_instance->get_change_document($document_id);
+            }
+
+
+
+
+
+
+
+
+            return $result;
+        }
+
+        function returnable_items($receiver_id,$branch_item_id){
+            $debugger = new Debugger();
+            $request_instance = new DeliveryChallanItem();
+            $debugger->data = $request_instance->get_returnable_items($receiver_id,$branch_item_id);
+
+            $debugger->status = 1;
+
+            return $debugger->conclusion();
+        }
+        function changeable_items($receiver_id,$branch_item_id){
+            $debugger = new Debugger();
+            $request_instance = new DeliveryChallanItem();
+            $debugger->data = $request_instance->get_changeable_items($receiver_id,$branch_item_id);
+
+            $debugger->status = 1;
+
+            return $debugger->conclusion();
+        }
+
+        function item_units($item_id){
+            $debugger = new Debugger();
+            $request_instance = new Unit();
+            $debugger->data = $request_instance->get_multiple_item_units($item_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+
+
+        }
+        function branches($columns="*",$connection_object=null){
+            $branch_instance = new Branch();
+            return $branch_instance->all_type_branches()->conclusion();
+
+
+        }
+
+        function branch_info($branch_id,$member_id = false){
+            $request_instance = new Branch();
+            $result = array();
+            if ($member_id){
+                $request_instance->update_properties_by_member_id($branch_id);
+                $result = $request_instance->get_branch();
+
+            }
+            else{
+                $request_instance->update_properties($branch_id);
+                $result = $request_instance->get_branch();
+            }
+            return $result;
+        }
+
+
+        function account_source_childes($parent_id,$extra_type=null){
+            $request_instance = new AccountHead();
+            return $request_instance->get_accounts_heads($parent_id)->conclusion();
+        }
+        function account_source_childes_with_elements($parent_id,$document_type_id){
+            $request_instance = new AccountHead();
+            return $request_instance->get_accounts_heads_with_document_element_assign($parent_id,$document_type_id)->conclusion();
+        }
+        function primary_account_info($id){
+            $request_instance = new PrimaryAccount();
+            $request_instance->update_properties($id);
+            return $request_instance->get_primary_account();
+        }
+        function secondary_account_info($id){
+            $request_instance = new SecondaryAccount();
+            $request_instance->update_properties($id);
+            return $request_instance->get_secondary_account();
+        }
+
+
+        function get_document_element_maps($business_type_id){
+            $debugger = new Debugger();
+            $request_instance = new DocumentElementsInAccounts();
+            $debugger->data = $request_instance->get_document_element_maps($business_type_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+        function get_accounts_mask_types($business_type_id){
+            $_REQUEST['business_type_id'] = $business_type_id;
+            $debugger = new Debugger();
+            $request_instance = new AccountsMask();
+            $debugger->data = $request_instance->mask_list();
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+        function get_accounts_mask_list($business_type_id){
+            $debugger = new Debugger();
+            $request_instance = new AccountsMask();
+            $debugger->data = $request_instance->get_accounts_mask_list($business_type_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+        function accounts_types_data($business_type_id){
+            $debugger = new Debugger();
+            $debugger->data = (new AccountHead())->accounts_types_data($business_type_id);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
+
+        function accounts_head_maps($account_ids,$document_type_id){
+            return (new AccountHeadMap())->get_accounts_head_maps($account_ids,$document_type_id)->conclusion();
+        }
+
+
+        function settings_business_category($id,$document_type_option_id=null){
+            $request_instance = new BusinessType();
+            $request_instance->update_properties($id,true,array(
+                'document_type_option_id' => $document_type_option_id
+            ));
+            return $request_instance->get_business_type();
+        }
+
+
+    }

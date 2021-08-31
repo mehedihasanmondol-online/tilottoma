@@ -1,0 +1,125 @@
+<?php
+    class modify{
+
+        function edit_profile($sub_domain=null){
+            $result = array();
+            $id_information_instance = new IdInformation();
+            $user_id = $_REQUEST['user_id'] ?? '';
+            if ($user_id){
+                $controller_type = $id_information_instance->id_type_name($user_id);
+                if ($controller_type == "admin"){
+                    $request_instance = new Admin();
+                    $result = $request_instance->update()->conclusion();
+                }
+                elseif ($controller_type == "system_designer"){
+                    $request_instance = new SystemDesigner();
+                    $result =  $request_instance->update()->conclusion();
+                }
+            }
+            return $result;
+        }
+
+        function save_document_element_in_accounts($business_id){
+            $_REQUEST['business_type_id'] = $business_id;
+
+            $request_instance = new DocumentElementsInAccounts();
+            return $request_instance->update()->conclusion();
+        }
+
+        function save_accounts_mask($business_id){
+            $_REQUEST['business_type_id'] = $business_id;
+
+            $request_instance = new AccountsMask();
+            return $request_instance->update()->conclusion();
+        }
+
+
+        function edit_customer_vendor(){
+            $result = array();
+            $id_information_instance = new IdInformation();
+            $user_id = $_REQUEST['user_id'] ?? '';
+            if ($user_id){
+                $controller_type = $id_information_instance->id_type_name($user_id);
+                if ($controller_type == "customer"){
+                    $request_instance = new Customer();
+                    $result = $request_instance->update()->conclusion();
+                }
+                elseif ($controller_type == "vendor"){
+                    $request_instance = new Vendor();
+                    $result =  $request_instance->update()->conclusion();
+                }
+            }
+            return $result;
+        }
+        function edit_item(){
+            $request_instance = new Item();
+            return $request_instance->update()->conclusion();
+        }
+        function update_accounts_default_map(){
+            $request_instance = new AccountsDefaultMap();
+            $request_instance->update_properties($_REQUEST['document_type_option_id'] ?? 0,$_REQUEST['secondary_account_id'] ?? 0);
+
+            return $request_instance->assign()->conclusion();
+        }
+
+        function edit_item_unit(){
+            $request_instance = new Unit();
+            return $request_instance->update_request()->conclusion();
+        }
+        function change_payment_request_status(){
+            $request_instance = new Payment();
+            return $request_instance->edit()->conclusion();
+        }
+
+
+
+        function edit_branch(){
+            $request_instance = new Branch();
+            return $request_instance->update()->conclusion();
+        }
+
+
+        function edit_business_category(){
+            $request_instance = new BusinessType();
+            return $request_instance->update()->conclusion();
+
+        }
+
+
+
+        function edit_invoice_bill(){
+            $result = array();
+            $document_type = $_REQUEST['document_type'] ?? '';
+            $document_type_option = $_REQUEST['type_option'] ?? '';
+
+            if ($document_type_option == "sale"){
+                $request_instance = new Sale();
+                $result = $request_instance->edit()->conclusion();
+            }
+            return $result;
+        }
+        function edit_cash_sale_draft(){
+            $request_instance = new SaleDraftEdit();
+            return $request_instance->edit()->conclusion();
+        }
+        function edit_invoice_bill_return(){
+            $request_instance = new SaleReturn();
+            return $request_instance->edit()->conclusion();
+
+        }
+
+        function edit_delivery_change(){
+            $request_instance = new SaleChange();
+            return $request_instance->edit()->conclusion();
+
+        }
+
+        function edit_undelivered_cancel(){
+            $request_instance = new UndeliveredCancel();
+            return $request_instance->edit()->conclusion();
+
+        }
+
+
+
+    }

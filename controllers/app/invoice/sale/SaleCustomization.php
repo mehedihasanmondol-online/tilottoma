@@ -1,0 +1,209 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 8/8/2021
+ * Time: 7:08 AM
+ */
+
+class SaleCustomization
+{
+    public $model;
+    public $assistant;
+
+    public $document_id = "";
+    public $issue_date = "";
+    public $branch_item_ids = array();
+    public $item_ids = array();
+
+    public $delivery_items = array();
+    public $requisition_items = array();
+
+    public function __construct($connection = null)
+    {
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function invoice_customization(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+
+            ///if customization on
+            $sale_instance = new Sale($this->assistant->crud->connection);
+
+            $sale_data = $sale_instance->get_sale_document($this->document_id);
+            $customization_switch = $sale_data['customization'] ?? 0;
+            if (!$customization_switch){
+                $debugger_instance->add_message('Customization has been off');
+            }
+
+            $this->form_item_data_collection();
+            //// validate is delivery item,requisition item quantity value is valid
+            $this->validate_quantity_of_items();
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            $validate_item_quantity = $this->validate_quantity_of_items();
+            if (!$validate_item_quantity->status){
+                $debugger_instance->merge_issues_from_other($validate_item_quantity);
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance,$sale_data){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $delivery_challan_instance = new DeliveryChallan($this->assistant->crud->connection,$this->document_id,$this->delivery_items);
+                $delivered = $delivery_challan_instance->add();
+                if ($delivered->status){
+                    $debugger_instance->add_property("document_id",$this->document_id);
+                    $debugger_instance->add_property("delivery_status",$delivered->delivery_status);
+                    if (!$debugger_instance->issue_found()){
+                        $debugger_instance->add_property('stock_updates',(new BranchItem($this->assistant->crud->connection))->get_stocks($this->branch_item_ids));
+
+
+                        $debugger_instance->status = 1;
+                        $transaction->status = 1;
+                    }
+                }
+                else{
+                    $debugger_instance->merge_issues_from_other($delivered);
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+
+
+        return $debugger_instance;
+    }
+
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'document_id' => 'required',
+            'branch_item_id' => 'array|required',
+            'branch_item_id.*' => 'required',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+        $id_information_instance = new IdInformation();
+        $this->issue_date = $_REQUEST['issue_date'] ?? $this->issue_date;
+        $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
+        $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? $this->branch_item_ids;
+
+        foreach ($this->branch_item_ids as $branch_item_id){
+            $this->item_ids[] = $id_information_instance->number_to_id($id_information_instance->id_info($branch_item_id,"option"));
+        }
+        return true;
+    }
+
+
+
+    public function form_item_data_collection(){
+        $array_instance = new ArrayAction();
+        $logged_branch_id = $this->assistant->client->logged_branch_id();
+        $item_unit_instance = new Unit($this->assistant->crud->connection);
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        $sale_item_instance = new SaleItem($this->assistant->crud->connection);
+        $sale_items = $sale_item_instance->get_sale_items($this->document_id);
+        $item_stocks = $branch_item_instance->get_stocks($this->branch_item_ids);
+        $items_units = $item_unit_instance->get_multiple_item_units($this->item_ids);
+        foreach ($this->branch_item_ids as $branch_item_index => $branch_item_id){
+            $sale_item = $array_instance->query_in_array($sale_items,array(
+                "branch_item_id" => $branch_item_id
+            ));
+            $stock_process = $_REQUEST[$branch_item_id."_stock_out_select"] ?? false;
+            if ($stock_process and $sale_item){
+                $centers = $_REQUEST[$branch_item_id."_stock_out_center"] ?? array();
+                $center_quantities = $_REQUEST[$branch_item_id."_stock_out_quantity"] ?? array();
+                foreach ($centers as $index => $center_id){
+                    $quantity = $center_quantities[$index] ?? 0;
+                    if ($logged_branch_id == $center_id){
+                        $stock_item = $array_instance->query_in_array($item_stocks,array(
+                            "branch_item_id" => $branch_item_id
+                        ));
+
+                        if ($stock_item){
+                            $flat_quantity = $item_unit_instance->item_unit_quantity($quantity,$sale_item['unit_id'],"default",$array_instance->filter_in_array($items_units,array(
+                                "item_id" => $this->item_ids[$branch_item_index]
+                            )),$stock_item['default_unit_id']);
+                            $this->delivery_items[] = array(
+                                "branch_item_id" => $branch_item_id,
+                                "item_id" => $this->item_ids[$branch_item_index],
+                                "branch_id" => $center_id,
+                                "quantity" => $quantity,
+                                "unit_id" => $sale_item['unit_id'],
+                                "rate" => $sale_item['rate'],
+                                "default_unit_id" => $stock_item['default_unit_id'],
+                                "name" => $sale_item['name'],
+                                "invoice_bonus_available" => $sale_item['bonus_quantity'] ? 1 : 0,
+                                "flat_quantity" => $flat_quantity,
+                                "bonus_quantity" => 0,
+                            );
+
+                            if ($stock_item['stock'] < $flat_quantity){
+                                throw new Exception("Stock out of ".$sale_item['name']);
+                            }
+                            if ($flat_quantity > $sale_item['adjustable_quantity']){
+                                throw new Exception("Too more adjustments in ".$sale_item['name']);
+                            }
+                        }
+                        else{
+                            throw new Exception("Stock item not found of ".$sale_item['name']);
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+    public function validate_quantity_of_items(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            '*.quantity'            => 'required|numeric|positive_number',
+        ];
+
+        $validation = $validation_instance->validate($rules,array(),$this->delivery_items);
+        if (!$validation->status){
+            $debugger_instance->add_message('Delivery data error');
+            $debugger_instance->messages = $validation->messages;
+        }
+
+        if (!$debugger_instance->issue_found()){
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+}

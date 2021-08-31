@@ -1,0 +1,231 @@
+<div id="page_content_inner" data-ng-controller="chart_of_accounts">
+    <h3 class="heading_b uk-margin-bottom">
+        <a href="chart-of-accounts/settings/((data.id))" class="uk-float-right"   data-uk-tooltip="" title="Chart of accounts settings" ><i class="material-icons md-icon">settings</i> </a>
+        Chart of accounts for ((data.name))
+    </h3>
+
+    <div class="uk-grid document-tabs" data-uk-grid-margin="">
+        <div class="uk-width-medium-1-1">
+
+            <div class="md-card">
+                <div class="md-card-content">
+                    <div class='chart-of-accounts-content'></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<script type="empty-template" class="empty-type-template">
+    <button class="md-btn md-btn-primary"  id="add_type">Start setup from Type</button>
+
+</script>
+<script type="empty-template" class="empty-group-template">
+    <span class="uk-margin-top uk-display-block uk-margin-bottom">
+        You have't any group in this type.
+    </span>
+    <button class="md-btn md-btn-flat-primary"  id="add_group">Add a group</button>
+
+</script>
+
+<script type="chart-of-account-template" class="chart-of-account-template">
+
+    <ul class="uk-tab" data-uk-tab="{connect:'#chart_of_accounts_content'}" id="chart_of_accounts_tabs">
+        {{#each this}}
+        <li data-id="{{this.id}}" class=" {{#if @index}}  {{else}} uk-active {{/if}} type-tab">
+            <a href="#"> {{this.name}}</a>
+            <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'bottom-{{#if @index}}right{{else}}left{{/if}}'}">
+                <i class="material-icons md-icon">more_vert</i>
+                <div class="uk-dropdown uk-dropdown-small">
+                    <ul class="uk-nav uk-nav-dropdown">
+                        <li><a href="#" class="edit type-action"><i class="material-icons">create</i> Edit</a></li>
+
+                    </ul>
+                </div>
+            </div>
+        </li>
+        {{/each}}
+
+
+    </ul>
+
+    <ul id="chart_of_accounts_content" class="uk-switcher uk-margin">
+        {{#each this}}
+        <li data-id="{{this.id}}"></li>
+        {{/each}}
+    </ul>
+</script>
+
+<script type="sub-category-template" class="sub-category-template">
+    {{#each this}}
+    <div class="sub-category" data-sub-category-id="{{this.id}}">
+        <h4 class="heading_c full_width_in_card"><span class="sub-category-name">{{this.name}}</span> <span data-uk-tooltip="" title="{{this.comment}}"><i class="material-icons">help</i> </span>
+            <div class="uk-button-dropdown uk-float-right" style="margin-top: -5px" data-uk-dropdown="{mode:'click',pos:'bottom-{{#if @index}}right{{else}}left{{/if}}'}">
+                <i class="material-icons md-icon">more_vert</i>
+                <div class="uk-dropdown uk-dropdown-small">
+                    <ul class="uk-nav uk-nav-dropdown">
+                        <li><a href="#" class="edit group-action"><i class="material-icons">create</i> Edit</a></li>
+
+                    </ul>
+                </div>
+            </div>
+        </h4>
+        <div class="" data-id="{{this.id}}"></div>
+        <hr class="uk-grid-divider">
+        <div class="add-new-account-source">
+            <div class="uk-grid" data-uk-grid-margin="">
+                <div class="uk-width-medium-1-10">
+                </div>
+                <div class="uk-width-medium-9-10">
+                    {{#ifCond map_exist '!==' '0'}}
+                    <a href="#" class="add-new-account-button">Add new account</a>
+                    <form class="new-account-source-form uk-hidden">
+                        <div class="uk-grid" data-uk-grid-margin="">
+                            <div class="uk-width-medium-1-1">
+                                <h4>New {{this.name}} account</h4>
+                            </div>
+                            <div class="uk-width-medium-1-2">
+                                <label>Account name</label>
+                                <input type="text" class="md-input" name="name">
+                            </div>
+
+                            <div class="uk-width-medium-1-2">
+                                <label>Description</label>
+                                <input type="text" class="md-input" name="comment">
+                            </div>
+
+                            <div class="uk-width-medium-1-1">
+                                <button type="button" class="md-btn md-btn-flat cancel-button">Cancel</button>
+                                <button class="md-btn md-btn-primary">Save</button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                    {{/ifCond}}
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    {{/each}}
+</script>
+
+<script type="grand-child-template" class="grand-child-template">
+
+    {{#ifCond this.length '==' 0}}
+    <div class="uk-grid empty-message" data-uk-grid-margin="">
+        <div class="uk-width-medium-1-10">
+        </div>
+        <div class="uk-width-medium-9-10">
+                <span class="uk-margin-top uk-display-block ">
+                    You have't any account in this group.
+                </span>
+
+        </div>
+    </div>
+    {{/ifCond}}
+    {{#each this}}
+    <div class="grand-child uk-margin-top {{#if accounts_head_map_id}} default-map {{/if}}" data-grand-child-id="{{this.id}}">
+
+        <div class="uk-grid" data-uk-grid-margin="" style="min-height: 80px">
+            <div class="uk-width-medium-1-10">
+            </div>
+            <div class="uk-width-medium-9-10 account-info">
+                <div class="uk-grid" data-uk-grid-margin="">
+                    <div class="uk-width-medium-3-10">
+                        <span class="account-name">{{this.name}}</span>
+                        <br>
+                        <span class="uk-text-muted uk-text-small">{{this.last_transaction}}</span>
+
+                    </div>
+                    <div class="uk-width-medium-6-10 account-comment">
+                        {{this.description}}
+                    </div>
+                    <div class="uk-width-medium-1-10">
+                        <div class="uk-button-dropdown" data-uk-dropdown="{mode:'click',pos:'left-top'}">
+                            <i class="material-icons md-icon">more_vert</i>
+                            <div class="uk-dropdown uk-dropdown-small">
+                                <ul class="uk-nav uk-nav-dropdown">
+                                    <li><a href="#" class="edit"><i class="material-icons">create</i> Edit</a></li>
+
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="edit-content-area">
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    {{/each}}
+</script>
+
+<script type="account-edit-template" class="account-type-edit-content">
+    <hr class="uk-grid-divider">
+    <form class="edit-account-source-form">
+        <div class="uk-grid" data-uk-grid-margin="">
+            <div class="uk-width-medium-1-1">
+                <h4>Edit account</h4>
+            </div>
+            <div class="uk-width-medium-1-2">
+                <label>Account name</label>
+                <input type="text" class="md-input" name="name" value="{{name}}">
+            </div>
+            {{#ifCond this.parent_name '===' 'Bank and cash'}}
+            <div class="uk-width-medium-1-2  parsley-row" >
+                <select class="bank-cash-selectize"  name="bank_cash_type" required >
+                    <option value="" >Select bank cash type</option>
+                </select>
+            </div>
+            <div class="uk-width-medium-1-2">
+                <label>Account number</label>
+                <input class="md-input" type="text" name="account_number" value="{{bank_account_number}}">
+            </div>
+            {{/ifCond}}
+            <div class="uk-width-medium-1-2">
+                <label>Description</label>
+                <input type="text" class="md-input" name="comment" value="{{comment}}">
+            </div>
+            {{#if this.additional_field_switch}}
+            <div class="uk-width-medium-1-2">
+                <label>Vat xx.. or xx..%</label>
+                <input type="text" class="md-input" name="additional_name" value="{{additional_name}}">
+            </div>
+            {{/if}}
+            <div class="uk-width-medium-1-1">
+                <button type="button" class="md-btn md-btn-flat edit-cancel-button">Cancel</button>
+                <button class="md-btn md-btn-warning">Update</button>
+            </div>
+
+        </div>
+    </form>
+</script>
+
+<script type="account-edit-template" class="add-type-form-template">
+    <form class="add-type-form">
+        <div class="uk-grid" data-uk-grid-margin="">
+            <div class="uk-width-medium-1-1">
+                <h4>{{heading}}</h4>
+            </div>
+            <div class="uk-width-medium-1-2">
+                <label>Account name</label>
+                <input type="text" class="md-input" name="name" value="{{name}}">
+            </div>
+
+            <div class="uk-width-medium-1-2">
+                <label>Description</label>
+                <input type="text" class="md-input" name="comment" value="{{description}}">
+            </div>
+        </div>
+    </form>
+</script>
+

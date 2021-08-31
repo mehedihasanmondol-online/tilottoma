@@ -1,0 +1,562 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/16/2021
+ * Time: 11:10 AM
+ */
+
+class Item
+{
+    public $model;
+    public $assistant;
+
+    use \App\Item\Model\ItemTrait;
+
+    public $category = "";
+    public $brand = "";
+    public $group = "";
+    public $unit_name = "";
+    public $assignable_branches = array();
+    public $assigned_branches = array();
+    public $item_units = array();
+    public $promotion_rules = array();
+    public $promotion_start_date = "";
+    public $promotion_start_hour = "";
+    public $promotion_end_date = "";
+    public $promotion_end_hour = "";
+
+    public function __construct($connection = null)
+    {
+        $this->model = new App\Item\Model\Item();
+        $this->assistant = new CommonAssistant($connection);
+
+
+    }
+
+    public function update_properties($item_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemView());
+        $sql = "
+        left join tags as brand_tag on brand_tag.id = items.brand_id   
+        left join tags as group_tag on group_tag.id = items.group_id   
+        left join tags as category_tag on category_tag.id = items.category_id   
+        left join item_units as default_unit_info on default_unit_info.id = items.default_unit_id    
+        where items.item_id = :item_id";
+        $data = array(
+            ":item_id" => $item_id,
+        );
+
+//        echo $columns;
+        $result = $this->assistant->crud->retriever("items",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        $item_unit_instance = new Unit($this->assistant->crud->connection);
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        $this->item_units = $item_unit_instance->get_units($this->item_id);
+        $this->assigned_branches = $branch_item_instance->get_assigned($this->item_id);
+        $this->promotion_rules_property_update();
+
+        return true;
+
+    }
+
+    public function update_config_properties($item_id){
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemConfigView());
+        $sql = "
+        where items.item_id = :item_id";
+        $data = array(
+            ":item_id" => $item_id,
+        );
+
+        $result = $this->assistant->crud->retriever("items",$columns,$sql,$data);
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+
+    }
+
+
+    public function default_unit_id($item_id){
+
+        $result = $this->assistant->crud->retriever("items","default_unit_id","where item_id = :item_id",array(
+            ":item_id" => $item_id
+        ));
+        return $result ? $result['default_unit_id'] : 0;
+    }
+
+    public function promotion_rules_property_update(){
+        $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
+        $explode_start_time = explode(" ",$this->promotion_start_time);
+
+        $start_date = $explode_start_time[0];
+        $start_hour = $explode_start_time[1];
+        $explode_start_hour = explode(":",$start_hour);
+        $start_hour = $explode_start_hour[0].":".$explode_start_hour[1];
+        $this->promotion_start_date = $start_date;
+        $this->promotion_start_hour = $start_hour;
+
+        $explode_end_time = explode(" ",$this->promotion_end_time);
+        $end_date = $explode_end_time[0];
+        $end_hour = $explode_end_time[1];
+        $explode_end_hour = explode(":",$end_hour);
+        $end_hour = $explode_end_hour[0].":".$explode_end_hour[1];
+        $this->promotion_end_date = $end_date;
+        $this->promotion_end_hour = $end_hour;
+
+        /// promotion rules
+        $this->promotion_rules = $promotion_rule_instance->get_promotion_rules($this->item_id);
+
+        $current_time = $this->assistant->time->current_time_stamp();
+        $this->promotion_status = 0;
+        if ($this->promotion_start_time <= $current_time and $this->promotion_end_time >= $current_time ){
+            $this->promotion_status = 1;
+        }
+
+
+    }
+
+    public function get_item(){
+        return $this->assistant->crud->object_vars_by_model(new App\Item\Model\ItemPropertyView(),$this);
+
+    }
+
+    public function data_table_format_list($requirement=array()){
+        $debugger = new Debugger();
+        $data_table = new DataTable("items");
+        try{
+            $data_table->column_update("brand","brand_tag.tag");
+            $data_table->sql_generate();
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        $columns = $this->assistant->crud->columns_by_model(new App\Item\Model\ItemDataTableView());
+
+        $sql = " left join tags as brand_tag on brand_tag.id = items.brand_id 
+         where  items.active != :delete and $data_table->like_sql 
+         $data_table->order_sql
+         ";
+        $data = array(
+            ":delete" => 2,
+        );
+        $data = array_merge($data,$data_table->sql_bind_data);
+        $debugger->data = $data_table->get_formatted_data($sql,$data,$columns);
+        $debugger->status = 1;
+        return $debugger;
+
+    }
+
+    public function add(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+
+            if ($this->is_barcode_exist()){
+                $debugger_instance->add_message("Barcode exist");
+            }
+            if ($this->is_code_exist()){
+                $debugger_instance->add_message("Code exist");
+            }
+            if ($this->is_model_number_exist()){
+                $debugger_instance->add_message("Model number exist");
+            }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                $id_maker_instance = new IdMaker($this->assistant->crud->connection);
+                $member_id_maker_instance = new MemberIdMaker($this->assistant->crud->connection);
+
+                /// make item id
+                $id_maker_instance->create('item',$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device());
+                $this->item_id = $id_maker_instance->generated_id;
+
+                // make member id
+                $member_id_maker_instance->create('item',$this->assistant->client->logged_user_row_id(),$this->assistant->client->logged_user_device());
+                $this->member_id = $member_id_maker_instance->generated_id;
+
+                //save unit
+                $this->save_unit();
+                //save branch item
+                $this->add_to_branch();
+
+                //save item
+                $this->assistant->crud->creator("items",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+                $debugger_instance->data['member_id'] = $this->member_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function update(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে item_id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['item_id'] ?? $this->item_id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            if ($this->is_barcode_exist()){
+                $debugger_instance->add_message("Barcode exist");
+            }
+            if ($this->is_code_exist()){
+                $debugger_instance->add_message("Code exist");
+            }
+            if ($this->is_model_number_exist()){
+                $debugger_instance->add_message("Model number exist");
+            }
+            $image_upload = $this->save_images();
+            if (!$image_upload->status){
+                $debugger_instance->merge_issues_from_other($image_upload);
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+                /// update default unit name
+                $this->update_default_unit();
+
+                // assign branch item
+                $this->assign_to_branch();
+                //update item
+                $sql = "where item_id = :item_id ";
+                $this->assistant->crud->modifier("items",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "condition_data" => array(
+                        ":item_id" => $this->item_id
+                    )
+                ));
+
+                $debugger_instance->data['item_id'] = $this->item_id;
+                if (!$debugger_instance->issue_found()){
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function save_unit(){
+        $unit_instance =  new Unit($this->assistant->crud->connection);
+        //save unit
+        $unit_instance->unit_name = $this->unit_name;
+        $unit_instance->item_id = $this->item_id;
+        $unit_instance->unit_amount = 1;
+        $unit_instance->create();
+        $this->default_unit_id = $unit_instance->id;
+        return true;
+    }
+    public function update_default_unit(){
+        $unit_instance =  new Unit($this->assistant->crud->connection);
+        $unit_instance->id = $this->default_unit_id;
+        $unit_instance->unit_name = $this->unit_name;
+        $unit_instance->unit_amount = 1;
+        //update unit
+        $unit_instance->update();
+        return true;
+    }
+
+    public function add_to_branch(){
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        foreach ($this->assignable_branches as $branch_id){
+            $branch_item_instance->branch_id = $branch_id;
+            $branch_item_instance->item_id = $this->item_id;
+            // save branch item
+            $branch_item_instance->add();
+
+        }
+        return true;
+
+    }
+
+    public function assign_to_branch(){
+        $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+        //যেগুলো নাই সেগুলো  Add হবে।
+        foreach ($this->assignable_branches as $branch_id){
+            $branch_item_instance->update_properties($this->item_id,$branch_id);
+            $branch_item_instance->branch_id = $branch_id;
+            $branch_item_instance->item_id = $this->item_id;
+
+            // save branch item
+            $branch_item_instance->assign();
+
+        }
+        /// সবগুলো  Deactive করে দিলাম।
+        $branch_item_instance->deactivate_all($this->item_id);
+
+        //যেগুলো  Select  করা হয়েছে শুধু সেগুলোকে Active করে দিলাম
+        foreach ($this->assignable_branches as $branch_id){
+            //update status
+            $branch_item_instance->update_status(1,$this->item_id,$branch_id);
+
+        }
+        return true;
+
+    }
+
+
+
+    public function promotion_update($item_id,$status,$start_time="",$end_time="",$promotion_category=""){
+
+        return $this->assistant->crud->modifier("items","where item_id = :item_id",array(
+            "updates" => array(
+                "promotion_status" => $status,
+                "promotion_start_time" => $start_time,
+                "promotion_end_time" => $end_time,
+                "promotion_category" => $promotion_category,
+            ),
+            "condition_data" => array(
+                ":item_id" => $item_id
+
+            )
+        ));
+    }
+
+    public function form_data_validation($update_rules=array()){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'item_name' => 'required',
+            'bangla_item_name' => 'required',
+            'vat_amount' => 'required|numeric|positive_number',
+            'vat_type' => 'required',
+            'selling_price' => 'required|numeric|min:1|positive_number',
+            'item_unit' => 'required',
+            'notification_amount' => 'numeric|positive_number',
+            'purchase_price' => 'numeric|positive_number',
+            'offer_price' => 'numeric|positive_number',
+            'group_id' => 'required',
+            'brand' => 'required',
+            'model_number' => 'required',
+        ];
+        $rules = array_merge($rules,$update_rules);
+
+        $validation = $validation_instance->validate($rules,array(
+
+        ));
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function is_code_exist(){
+        if (!$this->code){
+            return false;
+        }
+        $sql = " where code = :code and active != :active ";
+
+        $sql_data = array(
+            ":code" => $this->code,
+            ":active" => 2,
+        );
+
+        /// editable is true code will be with not self item id
+        if ($this->item_id){
+            $sql .= " and item_id != :item_id";
+            $sql_data[":item_id"] = $this->item_id;
+        }
+        return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
+
+    }
+    public function is_model_number_exist(){
+        if (!$this->model_number){
+            return false;
+        }
+        $sql = " where model_number = :model_number and active != :active ";
+
+        $sql_data = array(
+            ":model_number" => $this->model_number,
+            ":active" => 2,
+        );
+
+        /// editable is true model_number will be with not self item id
+        if ($this->item_id){
+            $sql .= " and item_id != :item_id";
+            $sql_data[":item_id"] = $this->item_id;
+        }
+
+        return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
+
+    }
+    public function is_barcode_exist(){
+        if (!$this->barcode){
+            return false;
+        }
+        $sql = " where barcode = :barcode and active != :active ";
+
+        $sql_data = array(
+            ":barcode" => $this->barcode,
+            ":active" => 2,
+        );
+
+        /// editable is true barcode will be with not self item id
+        if ($this->item_id){
+            $sql .= " and item_id != :item_id";
+            $sql_data[":item_id"] = $this->item_id;
+        }
+
+        return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
+
+    }
+    
+
+    public function form_data_collection(){
+
+        $this->active = 0;
+        $this->active = $_REQUEST['active'] ?? $this->active;
+        $this->promotion_start_time = $_REQUEST['promotion_start_time'] ?? $this->promotion_start_time;
+        $this->promotion_end_time = $_REQUEST['promotion_end_time'] ?? $this->promotion_end_time;
+        $this->promotion_status = 0;
+        $this->promotion_status = $_REQUEST['promotion_status'] ?? $this->promotion_status;
+        $this->promotion_category = $_REQUEST['promotion_category'] ?? $this->promotion_category;
+        $this->name = $_REQUEST['item_name'] ?? $this->name;
+        $this->category_id = $_REQUEST['category_id'] ?? $this->category_id;
+        $this->group_id = $_REQUEST['group_id'] ?? $this->group_id;
+        $this->brand_id = $_REQUEST['brand'] ?? $this->brand_id;
+        $this->model_number = $_REQUEST['model_number'] ?? $this->model_number;
+        $this->bangla_item_name = $_REQUEST['bangla_item_name'] ?? $this->bangla_item_name;
+        $this->vat_amount = $_REQUEST['vat_amount'] ?? $this->vat_amount;
+        $this->vat_type = $_REQUEST['vat_type'] ?? $this->vat_type;
+        $this->selling_price = $_REQUEST['selling_price'] ?? $this->selling_price;
+        $this->purchase_price = $_REQUEST['purchase_price'] ?? $this->purchase_price;
+        $this->offer_price = $_REQUEST['offer_price'] ?? $this->offer_price;
+        $this->unit_name = $_REQUEST['item_unit'] ?? $this->unit_name;
+        $this->code = $_REQUEST['code'] ?? $this->code;
+        $this->barcode = $_REQUEST['barcode'] ?? $this->barcode;
+        $this->notification_switch = 0;
+        $this->notification_switch = $_REQUEST['notification_switch'] ?? $this->notification_switch;
+        $this->notification_amount = $_REQUEST['notification_amount'] ?? $this->notification_amount;
+
+        $this->assignable_branches = $_REQUEST['permission_branches'] ?? $this->assignable_branches;
+
+        if ($this->assignable_branches){
+            if ($this->assignable_branches[0] == 'all'){
+                $branch_instance = new Branch($this->assistant->crud->connection);
+                $branches = $branch_instance->all_type_branches()->data;
+                $this->assignable_branches = array();
+                foreach ($branches as $branch){
+                    $this->assignable_branches[] = $branch['branch_id'];
+                }
+            }
+
+        }
+
+        $this->time = $this->assistant->time->current_time_stamp();
+
+        return true;
+    }
+    public function save_images(){
+        $debugger = new Debugger();
+        $file_instance = new FileAction();
+
+        $default_image_switch = 1;
+        if ($this->item_id){
+            $default_image_switch = 0;
+        }
+
+        //upload logo image
+        $upload_image = $file_instance->image_uploader("logo","item image",$default_image_switch ? 'item' : '');
+        if ($upload_image->status){
+            $upload_data = $upload_image->data;
+            $this->image = $upload_data['file_path'];
+        }
+        else{
+            $debugger->merge_issues_from_other($upload_image);
+        }
+
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+
+        return $debugger;
+    }
+    public function delete($item_id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($item_id){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->assistant->crud->modifier("items","where item_id = :item_id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":item_id" => $item_id
+                    )
+                ));
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
+}

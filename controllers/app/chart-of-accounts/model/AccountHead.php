@@ -1,0 +1,95 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/20/2021
+ * Time: 8:39 AM
+ */
+
+namespace App\AccountHead\Model;
+
+trait AccountHeadTrait{
+    public $id = "";
+    public $name = "";
+    public $secondary_account_id = "";
+    public $business_type_id = "";
+    public $description = "";
+    public $icon = "";
+    public $active = "";
+    public $time = "";
+    public $bank_type = "";
+
+}
+
+class AccountHead
+{
+    use AccountHeadTrait;
+}
+
+class AccountHeadSchema implements \ModelInterface {
+    use AccountHeadTrait;
+    public function get_schema(){
+        /// to be continue when available time
+
+//        $this->type = new \ModelFieldDesigner("type","30","varchar","index","");
+//        $this->type_option = new \ModelFieldDesigner("type","30","varchar","index","");
+    }
+    public function table_name()
+    {
+        // TODO: Implement table_name() method.
+    }
+}
+
+class AccountHeadView extends AccountHead {
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
+    }
+}
+
+
+class AccountHeadListView extends AccountHead {
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
+    }
+}
+
+class AccountHeadBankCashView extends AccountHead {
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.bank_type";
+        $this->description = "accounts_heads.description";
+    }
+}
+
+class AccountHeadListMapView extends AccountHead {
+    public $document_element_assign = true;
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+        $this->secondary_account_id = "accounts_heads.secondary_account_id";
+        $this->document_element_assign = "case when document_element.id is null and group_element.id is null then 0 else 1 end as document_element_assign ";
+    }
+}
+
+class AccountTypesView extends AccountHead {
+    public $parent_name = "parent.name as parent_name";
+    public $grand_parent_name = "grand_parent.name as grand_parent_name";
+    public $parent_exist = "case when parent.id is null then 0 else 1 end as parent_exist";
+    public $grand_parent_exist = "case when grand_parent.id is null then 0 else 1 end as grand_parent_exist";
+    public function __construct()
+    {
+        $this->name = "accounts_heads.name";
+        $this->id = "accounts_heads.id";
+    }
+}
+
+

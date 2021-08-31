@@ -1,0 +1,34 @@
+<div id="page_content_inner" ng-controller="document_elements_in_accounts">
+    <div class="md-card">
+        <div class="md-card-content">
+            <h5 class="heading_c uk-margin-bottom">Document elements in accounts
+            <a class="uk-float-right" data-uk-tooltip="" title="Chart of accounts settings" href="chart-of-accounts/settings/((business_type_id))"><i class="material-icons md-icon">update</i> </a>
+            </h5>
+            <form class="document-element-form" id="form" data-ng-submit="submit()">
+                <div ng-repeat="document_type in document_types" class="uk-margin-bottom">
+                    <div class="" ng-repeat="document_type_option in document_type.options">
+                        <h4 class="heading_a uk-text-primary uk-text-italic">((document_type.name)) -> ((document_type_option.name))</h4>
+                        <div class="uk-grid" data-element-id="((element.id))"  data-uk-grid-margin="" ng-repeat="element in document_type_option.options">
+                            <div class="uk-width-medium-1-2 uk-text-right">
+                                <p class="uk-padding-top">((element.name))</p>
+                                <input type="hidden" name="document_element_ids[]" value="((element.id))">
+                            </div>
+                            <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Account head">
+                                <select class="account-head-selectize" name="account_ids[]" data-selection-type="((element.accounts_selection_type))">
+                                    <option value="">Select Account</option>
+                                </select>
+                            </div>
+                        </div>
+                        <hr class="hr" ng-if="!$last">
+                    </div>
+                </div>
+                <div class="uk-text-center">
+                    <button class="md-btn md-btn-primary">Save</button>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+
+</div>

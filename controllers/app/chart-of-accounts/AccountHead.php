@@ -1,0 +1,356 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: bizca
+ * Date: 7/20/2021
+ * Time: 8:39 AM
+ */
+
+class AccountHead
+{
+    public $model;
+    public $assistant;
+
+    use \App\AccountHead\Model\AccountHeadTrait;
+    public $auto_map = false;
+
+    public function __construct($connection=null)
+    {
+        $this->model = new App\AccountHead\Model\AccountHead();
+        $this->assistant = new CommonAssistant($connection);
+    }
+
+    public function update_properties($id){
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadView());
+        $sql = "
+        where accounts_heads.id = :id ";
+        $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,array(
+            ":id" => $id
+        ));
+
+        foreach ($result as $key => $value){
+            $this->$key = $value;
+        }
+
+        return true;
+    }
+    public function get_accounts_head(){
+        return $this->assistant->crud->object_vars_by_model(new App\AccountHead\Model\AccountHeadView(),$this);
+    }
+    public function accounts_types_data($business_type_id){
+        $sql = " left join secondary_accounts as parent on parent.id = accounts_heads.secondary_account_id and parent.active = :parent_active 
+                left join primary_accounts as grand_parent on grand_parent.id = parent.primary_account_id and grand_parent.active = :grand_parent_active 
+                where accounts_heads.business_type_id = :business_type_id and accounts_heads.active = :active  having parent_exist > 0 and grand_parent_exist > 0 
+                ";
+        $sql_data = array(
+            ":parent_active" => 1,
+            ":grand_parent_active" => 1,
+            ":active" => 1,
+            ":business_type_id" => $business_type_id,
+        );
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountTypesView());
+        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$sql_data,true);
+    }
+
+    public function get_accounts_parent_names($account_ids,$business_type_id){
+        $join_account_ids = $this->assistant->crud->sql_in_maker($account_ids);
+        $sql = " left join secondary_accounts as parent on parent.id = accounts_heads.secondary_account_id and parent.active = :parent_active 
+                left join primary_accounts as grand_parent on grand_parent.id = parent.primary_account_id and grand_parent.active = :grand_parent_active 
+                where accounts_heads.business_type_id = :business_type_id and accounts_heads.active = :active and accounts_heads.id in($join_account_ids)  
+                having parent_exist > 0 and grand_parent_exist > 0 
+                ";
+        $sql_data = array(
+            ":parent_active" => 1,
+            ":grand_parent_active" => 1,
+            ":active" => 1,
+            ":business_type_id" => $business_type_id,
+        );
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountTypesView());
+        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$sql_data,true);
+    }
+
+
+    public function get_accounts_heads($secondary_account_id){
+        $debugger = new Debugger();
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
+        $sql = " left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
+        accounts_heads.business_type_id = document_element.business_type_id 
+        left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
+        left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id 
+         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id group by accounts_heads.id ";
+        $data = array(
+            ":delete" => 2,
+            ":secondary_account_id" => $secondary_account_id,
+        );
+
+        $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        $debugger->data = $result;
+        return $debugger;
+
+    }
+
+     public function get_accounts_heads_with_document_element_assign($secondary_account_id,$document_type_option_id){
+        $debugger = new Debugger();
+
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadListMapView());
+        $sql = " left join document_elements_in_accounts as document_element on document_element.accounts_id = accounts_heads.id and 
+        document_element.document_type_option_id  = '$document_type_option_id' 
+        left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
+        left join document_elements_in_accounts as group_element on group_element.accounts_id = secondary_accounts.id and group_element.document_type_option_id = '$document_type_option_id' 
+         where  accounts_heads.active != :delete and accounts_heads.secondary_account_id = :secondary_account_id group by accounts_heads.id ";
+        $data = array(
+            ":delete" => 2,
+            ":secondary_account_id" => $secondary_account_id,
+        );
+
+        $result = $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        $debugger->data = $result;
+        return $debugger;
+
+    }
+
+    public function auto_map_assign(){
+        $account_head_map_instance = new AccountHeadMap($this->assistant->crud->connection);
+
+        $default_map_instance = new AccountsDefaultMap($this->assistant->crud->connection);
+        $default_maps = $default_map_instance->get_default_maps($this->secondary_account_id,$this->business_type_id);
+
+        if (!$default_maps){
+            throw new Exception("Default map not found");
+        }
+        foreach ($default_maps as $map){
+            $account_head_map_instance->business_type_id = $map['business_type_id'];
+            $account_head_map_instance->document_type_option_id = $map['document_type_option_id'];
+            $account_head_map_instance->account_id = $this->id;
+            $account_head_map_instance->transaction_type = $map['transaction_type'];
+            $account_head_map_instance->transaction_method = $map['transaction_method'];
+            $account_head_map_instance->adjustment_account_id = $map['adjustment_account_id'];
+            $account_head_map_instance->adjustment_transaction_type = $map['adjustment_transaction_type'];
+            $account_head_map_instance->create();
+
+        }
+
+        return true;
+    }
+
+    public function add(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// Name duplicate  কিনা চেক করে নিতে হবে। // step 3
+            if ($this->is_name_exist()){
+                $debugger_instance->add_message("Name already used");
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                //save accounts head
+                $this->assistant->crud->creator("accounts_heads",$this->assistant->crud->prepare_insert_data($this->model,$this));
+
+                $this->id = $this->assistant->crud->last_insert_id();
+                $debugger_instance->add_property("id",$this->id);
+                if ($this->auto_map){
+                    $this->auto_map_assign();
+                }
+
+                if (!$debugger_instance->issue_found()){
+
+                    $debugger_instance->data = $this->get_accounts_head();
+
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+    public function update(){
+        $debugger_instance = new Debugger();
+        try{
+            //প্রথমে  validation করতে হবে। step 1
+            $validation_result = $this->form_data_validation();
+            if (!$validation_result->status){
+                $debugger_instance->merge_issues_from_other($validation_result);
+                return $debugger_instance;
+            }
+
+            // যেহেতু edit request তাই Form data এর মধ্যে id field আছে
+            // Default value দিয়ে দিলাম
+            $this->update_properties($_REQUEST['id'] ?? $this->id);
+
+            /// এরপর ফর্ম এর ডাটা কালেক্ট করে নিতে হবে। step 2
+            $this->form_data_collection();
+
+            /// Name duplicate  কিনা চেক করে নিতে হবে। // step 3
+
+            if ($this->is_name_exist()){
+                $debugger_instance->add_message("Name already used");
+            }
+
+            if ($debugger_instance->issue_found()){
+                return $debugger_instance;
+            }
+
+            new MysqlTransaction(function ($transaction) use(&$debugger_instance){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                //update business category
+                $sql = "where id = :id ";
+                $this->assistant->crud->modifier("accounts_heads",$sql,array(
+                    "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),
+                    "condition_data" => array(
+                        ":id" => $this->id
+                    )
+                ));
+
+                $debugger_instance->add_property("id",$this->id);
+                if (!$debugger_instance->issue_found()){
+
+                    $debugger_instance->data = $this->get_accounts_head();
+
+                    $debugger_instance->status = 1;
+                    $transaction->status = 1;
+
+                    $debugger_instance->add_message("Updated");
+                }
+
+            },function ($transaction) use(&$debugger_instance){/// on error call back
+                $debugger_instance->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+
+        }catch (Exception $exception){
+            $debugger_instance->add_error($exception->getMessage());
+        }
+
+        return $debugger_instance;
+    }
+
+
+    public function is_name_exist(){
+        $sql = " where name = :name and secondary_account_id = :secondary_account_id and active != :active ";
+
+        $sql_data = array(
+            ":name" => $this->name,
+            ":secondary_account_id" => $this->secondary_account_id,
+            ":active" => 2,
+        );
+
+        /// editable is true name will be with not self id
+        if ($this->id){
+            $sql .= " and id != :id";
+            $sql_data[":id"] = $this->id;
+        }
+        return $this->assistant->crud->retriever("accounts_heads","id",$sql,$sql_data);
+
+    }
+
+    public function form_data_validation(){
+        $debugger_instance = new Debugger();
+        $validation_instance = new DataValidator();
+        $rules = [
+            'name' => 'required',
+            'business_type_id' => 'required',
+            'secondary_account_id' => 'required',
+        ];
+        $validation = $validation_instance->validate($rules);
+        if (!$validation->status){
+            $debugger_instance->messages = $validation->messages;
+        }
+        else{
+            $debugger_instance->status = 1;
+        }
+
+        return $debugger_instance;
+    }
+
+    public function form_data_collection(){
+
+        $this->name = $_REQUEST['name'] ?? $this->name;
+        $this->id = $_REQUEST['id'] ?? $this->id;
+        $this->business_type_id = $_REQUEST['business_type_id'] ?? $this->business_type_id;
+        $this->secondary_account_id = $_REQUEST['secondary_account_id'] ?? $this->secondary_account_id;
+        $this->bank_type = $_REQUEST['bank_type'] ?? $this->bank_type;
+        $this->auto_map = $_REQUEST['auto_map'] ?? $this->auto_map;
+        $this->active = 1;
+        $this->time = $this->assistant->time->current_time_stamp();
+
+        return true;
+    }
+
+
+
+    public function delete($id){
+        $debugger = new Debugger();
+        try{
+            new MysqlTransaction(function ($transaction) use($id){
+                $this->assistant->crud->connection = $transaction->connection;
+
+                $this->assistant->crud->modifier("accounts_heads","where id = :id",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                        ":id" => $id
+                    )
+                ));
+                $transaction->status = 1;
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
+    public function bank_type_heads(){
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
+        $accounts_mask_instance = new AccountsMask($this->assistant->crud->connection);
+        $get_mask_list = $accounts_mask_instance->get_accounts_mask_list($setting_instance->business_type_id);
+        $bank_cash_account = $accounts_mask_instance->get_mask_account_id("bank_cash",$get_mask_list);
+
+        $columns = $this->assistant->crud->columns_by_model(new App\AccountHead\Model\AccountHeadBankCashView());
+        $sql = " left join secondary_accounts on secondary_accounts.id = accounts_heads.secondary_account_id 
+          where  accounts_heads.active != :delete and secondary_accounts.active != :secondary_delete and 
+          accounts_heads.secondary_account_id = :secondary_account_id 
+        group by accounts_heads.id ";
+        $data = array(
+            ":delete" => 2,
+            ":secondary_delete" => 2,
+            ":secondary_account_id" => $bank_cash_account,
+        );
+
+        return $this->assistant->crud->retriever("accounts_heads",$columns,$sql,$data,true);
+    }
+}
