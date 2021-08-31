@@ -18,6 +18,9 @@
             }
             return $result;
         }
+        function software_info_update(){
+            return (new Setting())->update_from_request()->conclusion();
+        }
 
         function save_document_element_in_accounts($business_id){
             $_REQUEST['business_type_id'] = $business_id;

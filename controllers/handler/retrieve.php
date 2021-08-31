@@ -74,7 +74,18 @@
             }
             return $result;
         }
+        public function  software_info(){
+            $setting_instance = new Setting();
+            $setting_instance->update_property();
+            return $setting_instance->get_setting();
+        }
 
+        public function get_business_types($stock_type=0){
+            $debugger = new Debugger();
+            $debugger->data = (new BusinessType())->get_business_types($stock_type);
+            $debugger->status = 1;
+            return $debugger->conclusion();
+        }
 
         function initiate(){
             $return_object = array(
