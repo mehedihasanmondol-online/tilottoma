@@ -79,11 +79,11 @@ class AppRenderRequirement
 
         $this->logged_user = $profile_instance->user_info($this->logged_user_id);
 
-        $last_update_instance->update_properties("activate_branch","",$this->logged_user_id,$this->assistant->client->logged_user_device());
-
-        if ($last_update_instance->value){
-            $this->assistant->client->set_logged_branch($last_update_instance->value);
-        }
+//        $last_update_instance->update_properties("activate_branch","",$this->logged_user_id,$this->assistant->client->logged_user_device());
+//
+//        if ($last_update_instance->value){
+//            $this->assistant->client->set_logged_branch($last_update_instance->value);
+//        }
 
         if (!$this->logged_user){
             $this->assistant->client->unset_logged_branch();
