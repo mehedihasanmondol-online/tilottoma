@@ -544,7 +544,7 @@ class Admin extends Profile
         if (isset($_REQUEST['permission_branches'])){
             $part_ids = $_REQUEST['permission_branches'];
             $data_for_entry = array();
-            $estimate_ids = $branch_instance->branches("branch")->data;
+            $estimate_ids = $branch_instance->branches("delivery_center")->data;
             $user_id = "";
             $type = "permission_branch";
             $type_option = "admin";
