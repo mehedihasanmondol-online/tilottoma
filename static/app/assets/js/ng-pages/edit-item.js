@@ -46,45 +46,45 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                                                     // Display list of selected nodes
                                                     let selected_nodes = data.tree.getSelectedNodes();
                                                     let stock_customization_elem = $(".stock-customization");
-                                                    if (selected_nodes.length === 1){
-                                                        let tree_info = selected_nodes[0];
-                                                        let branch_id = tree_info.key;
-
-                                                        Models.request_sender($http,"get","stock_info",function (response) {
-                                                            let stock_info = {
-                                                                average_rate: 0,
-                                                                item_id: item_id,
-                                                                branch_id: branch_id,
-                                                                stock: 0,
-                                                                assign: 0,
-                                                                branch_item_id: "",
-                                                                increment_string: "",
-                                                            };
-
-                                                            if (response.item_id !== undefined){
-                                                                response.assign = 1;
-                                                                Object.assign(stock_info,response);
-                                                            }
-                                                            $(".stock-customization [name='rate']").val(stock_info.average_rate);
-                                                            $(".stock-customization [name='quantity']").val(0);
-                                                            $(".stock-customization [name='item_id']").val(stock_info.item_id);
-                                                            $(".stock-customization [name='branch_id']").val(stock_info.branch_id);
-                                                            $(".stock-customization [name='assign']").val(stock_info.assign);
-                                                            $(".stock-customization [name='branch_item_id']").val(stock_info.branch_item_id);
-                                                            $(".stock-customization .stock").text(stock_info.stock+" "+$scope.item.default_unit_name);
-                                                            $(".stock-customization .increment-string").html(stock_info.increment_string);
-                                                            Models.init_requirement();
-                                                            setTimeout(function() {
-                                                                // reinitialize uikit margin
-                                                                altair_uikit.reinitialize_grid_margin();
-                                                            },290);
-
-                                                        },["'"+item_id+"'","'"+branch_id+"'"]);
-                                                        stock_customization_elem.removeClass("uk-hidden");
-                                                    }
-                                                    else{
-                                                        stock_customization_elem.addClass("uk-hidden");
-                                                    }
+                                                    // if (selected_nodes.length === 1){
+                                                    //     let tree_info = selected_nodes[0];
+                                                    //     let branch_id = tree_info.key;
+                                                    //
+                                                    //     Models.request_sender($http,"get","stock_info",function (response) {
+                                                    //         let stock_info = {
+                                                    //             average_rate: 0,
+                                                    //             item_id: item_id,
+                                                    //             branch_id: branch_id,
+                                                    //             stock: 0,
+                                                    //             assign: 0,
+                                                    //             branch_item_id: "",
+                                                    //             increment_string: "",
+                                                    //         };
+                                                    //
+                                                    //         if (response.item_id !== undefined){
+                                                    //             response.assign = 1;
+                                                    //             Object.assign(stock_info,response);
+                                                    //         }
+                                                    //         $(".stock-customization [name='rate']").val(stock_info.average_rate);
+                                                    //         $(".stock-customization [name='quantity']").val(0);
+                                                    //         $(".stock-customization [name='item_id']").val(stock_info.item_id);
+                                                    //         $(".stock-customization [name='branch_id']").val(stock_info.branch_id);
+                                                    //         $(".stock-customization [name='assign']").val(stock_info.assign);
+                                                    //         $(".stock-customization [name='branch_item_id']").val(stock_info.branch_item_id);
+                                                    //         $(".stock-customization .stock").text(stock_info.stock+" "+$scope.item.default_unit_name);
+                                                    //         $(".stock-customization .increment-string").html(stock_info.increment_string);
+                                                    //         Models.init_requirement();
+                                                    //         setTimeout(function() {
+                                                    //             // reinitialize uikit margin
+                                                    //             altair_uikit.reinitialize_grid_margin();
+                                                    //         },290);
+                                                    //
+                                                    //     },["'"+item_id+"'","'"+branch_id+"'"]);
+                                                    //     stock_customization_elem.removeClass("uk-hidden");
+                                                    // }
+                                                    // else{
+                                                    //     stock_customization_elem.addClass("uk-hidden");
+                                                    // }
 
 
                                                 }

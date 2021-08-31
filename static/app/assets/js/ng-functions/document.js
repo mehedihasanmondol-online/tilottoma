@@ -256,21 +256,21 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                 option: function(data, escape) {
                     let model_number_string = "";
                     if (data.model_number !== ""){
-                        model_number_string = " - ("+escape(data.model_number)+")";
+                        // model_number_string = " - ("+escape(data.model_number)+")";
                     }
                     return  '<div class="option">' +
                         '' + escape(data.name) +
-                        '<span class="uk-display-block item-brand-name">(' + escape(data.brand) + ')'+model_number_string+'</span>' +
+                        // '<span class="uk-display-block item-brand-name">(' + escape(data.brand) + ')'+model_number_string+'</span>' +
                         '</div>';
                 },
                 item: function(data, escape) {
                     let model_number_string = "";
                     if (data.model_number !== ""){
-                        model_number_string = " - ("+escape(data.model_number)+")";
+                        // model_number_string = " - ("+escape(data.model_number)+")";
                     }
                     return '<div class="item">' +
                         '' + escape(data.name) +
-                        '<span class="uk-display-block item-brand-name">(' + escape(data.brand) + ')'+model_number_string+'</span>' +
+                        // '<span class="uk-display-block item-brand-name">(' + escape(data.brand) + ')'+model_number_string+'</span>' +
                         '</div>';
                 }
             },
@@ -652,6 +652,7 @@ Models.item_unit_quantity = function(quantity,input_unit_id,item_info,output_uni
 
 Models.item_unit_price = function(price,input_unit_id,item_info,output_unit_id="default",unit_name=false,bangla=false){
     let result = false;
+
     let item_units = item_info.units;
     let default_unit_id = item_info.default_unit_id;
     let output_unit_name = "";
@@ -697,7 +698,9 @@ Models.item_unit_price = function(price,input_unit_id,item_info,output_unit_id="
     }
     else{
         Models.notify("Input unit info not found");
+
     }
+
 
     let item_unit_qnt=(default_unit_amount/output_unit_amount)*price*input_unit_amount;
 //            item_unit_qnt = this->amount(item_unit_qnt);

@@ -15,75 +15,22 @@
                                     <label>Item name</label>
                                     <input class="md-input item-name-field" type="text" name="item_name" required  value="((item.name))">
                                 </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Item name (Bangla)</label>
-                                    <input class="md-input" type="text" name="bangla_item_name" value="((item.bangla_item_name))">
-                                </div>
 
-                                <div class="uk-width-medium-1-1 parsley-row">
-                                    <div class="uk-input-group group-chooser" data-uk-tooltip="" title="Group">
-                                        <select name="group_id">
-                                            <option value="">Select group</option>
-                                        </select>
-                                        <span class="uk-input-group-addon">
-                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
-                                    <div class="uk-input-group category-chooser" data-uk-tooltip="" title="Category">
-                                        <select name="category_id">
-                                            <option value="">Select category</option>
-                                        </select>
-                                        <span class="uk-input-group-addon">
-                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="uk-width-medium-1-1 parsley-row">
-                                    <div class="uk-input-group brand-chooser" data-uk-tooltip="" title="Brand name">
-                                        <select name="brand">
-                                            <option value="">Select brand name</option>
-                                        </select>
-                                        <span class="uk-input-group-addon">
-                                            <i class="material-icons md-icon uk-hidden delete" data-uk-tooltip="" title="Delete" data-ng-click="delete_tag()">delete_forever</i>
-                                            <i class="material-icons md-icon uk-hidden add" data-uk-tooltip="" title="Save" data-ng-click="add_tag()">save</i>
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Model number</label>
-                                    <input class="md-input" type="text" name="model_number" value="((item.model_number))">
-                                </div>
+
                                 <div class="uk-width-large-1-1 parsley-row">
                                     <div class="uk-input-group">
-                                        <label>Unit</label>
+                                        <label>Size/Model</label>
                                         <input class="md-input" type="text" name="item_unit" required value="((item.default_unit_name))">
                                         <span class="uk-input-group-addon">
-                                            <i class="material-icons md-icon " data-uk-tooltip="" title="Manage unit" item-unit-manager >more_vert</i>
+                                            <i class="material-icons md-icon " data-uk-tooltip="" title="Manage Size/Model" item-unit-manager >more_vert</i>
                                         </span>
                                     </div>
                                 </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Item code</label>
-                                    <input class="md-input" type="text" name="code" value="((item.code))">
-                                </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Barcode</label>
-                                    <input class="md-input" type="text" name="barcode" value="((item.barcode))">
-                                </div>
 
                                 <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Selling price</label>
+                                    <label>Rate</label>
                                     <input class="md-input item-price-field" type="tel" name="selling_price" value="((item.selling_price))" required>
                                 </div>
-                                <div class="uk-width-large-1-1 parsley-row">
-                                    <label>Purchase price</label>
-                                    <input class="md-input item-price-field" type="tel" name="purchase_price" value="((item.purchase_price))">
-                                </div>
-
 
                                 <div class="uk-width-medium-1-1">
                                     <input type="hidden" value="0" name="notification_amount">
@@ -171,130 +118,6 @@
 
                                     </div>
 
-                                    <div class="promotion uk-margin-top ">
-                                        <h3 class="uk-accordion-title">Promotion
-                                            <div class="uk-display-inline-block">
-                                                <input type="checkbox" ng-if="item.promotion_status" checked data-switchery id="promotion_active" name="promotion" value="1">
-                                                <input type="checkbox" ng-if="!item.promotion_status" data-switchery id="promotion_active" name="promotion" value="0">
-                                                <label for="promotion_active" class="inline-label">Active</label>
-                                            </div>
-                                        </h3>
-                                        <div class="md-card uk-hidden">
-                                            <div class="md-card-content">
-
-
-                                                <input type="hidden" name="item_id" value="((item.item_id))">
-                                                <input type="hidden" name="assign" value="0">
-                                                <div class="uk-grid" data-uk-grid-margin="">
-                                                    <div class="uk-width-medium-1-2">
-                                                        <p>Start</p>
-                                                        <div class="uk-grid" data-uk-grid-margin="">
-                                                            <div class="uk-width-medium-1-2">
-                                                                <label>Date</label>
-                                                                <input type="tel" name="start_date" class="md-input" value="((item.promotion_start_date))" data-uk-datepicker="{format:'YYYY-MM-DD'}">
-                                                            </div>
-                                                            <div class="uk-width-medium-1-2">
-                                                                <label>Time</label>
-                                                                <input type="tel" name="start_time" class="md-input" value="((item.promotion_start_hour))" data-uk-timepicker="">
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="uk-width-medium-1-2">
-                                                        <p>End</p>
-                                                        <div class="uk-grid" data-uk-grid-margin="">
-                                                            <div class="uk-width-medium-1-2">
-                                                                <label>Date</label>
-                                                                <input type="tel" name="end_date" class="md-input" value="((item.promotion_end_date))" data-uk-datepicker="{format:'YYYY-MM-DD'}">
-                                                            </div>
-                                                            <div class="uk-width-medium-1-2">
-                                                                <label>Time</label>
-                                                                <input type="tel" name="end_time" class="md-input" value="((item.promotion_end_hour))" data-uk-timepicker="">
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <hr class="md-hr">
-                                                <ul class="uk-tab" data-uk-tab="{connect:'#promotion_form'}" id="promotion_tabs">
-                                                    <li><a href="#" data-name="ratio">As ratio</a></li>
-                                                    <li><a href="#" data-name="manual">Manual</a></li>
-
-                                                </ul>
-                                                <ul id="promotion_form" class="uk-switcher">
-                                                    <!--As ratio form-->
-                                                    <li data-name="ratio" class="uk-margin-top uk-margin-bottom">
-                                                        <div class="uk-grid" data-uk-grid-margin="">
-                                                            <div class="uk-width-medium-1-2">
-                                                                <label>Sale QTY</label>
-                                                                <input type="tel" name="sale_quantity" class="md-input" value="">
-                                                            </div>
-                                                            <div class="uk-width-medium-1-2">
-                                                                <div class="uk-input-group">
-                                                                    <span class="uk-input-group-addon">
-                                                                        <input type="radio" checked name="bonus_type" id="bonus_type" data-md-icheck />
-                                                                    </span>
-                                                                    <label>Bonus QTY</label>
-                                                                    <input type="tel" name="bonus_quantity" class="md-input" value="">
-                                                                </div>
-                                                                <div class="uk-input-group uk-margin-top">
-                                                                    <span class="uk-input-group-addon">
-                                                                        <input type="radio" name="bonus_type" id="bonus_type2" data-md-icheck />
-                                                                    </span>
-                                                                    <label>Discount amount</label>
-                                                                    <input type="tel" name="promotion_discount" class="md-input" value="">
-                                                                </div>
-
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <!--Manual form-->
-                                                    <li data-name="manual" class="uk-margin-top uk-margin-bottom">
-                                                        <div class="uk-grid form_section" id="d_form_row">
-                                                            <div class="uk-width-medium-1-1">
-                                                                <div class="uk-input-group">
-                                                                    <div class="uk-grid" data-uk-grid-margin="">
-                                                                        <div class="uk-width-medium-1-2">
-                                                                            <label>Min.Sale QTY</label>
-                                                                            <input class="md-input" type="text" name="minimum_sale_quantity" value="" >
-                                                                        </div>
-                                                                        <div class="uk-width-medium-1-2">
-                                                                            <div class="uk-input-group">
-                                                                                <span class="uk-input-group-addon">
-                                                                                    <input type="radio" name="bonus_type" checked id="bonus_type" data-md-icheck />
-                                                                                </span>
-                                                                                <label>Bonus QTY</label>
-                                                                                <input type="tel" name="bonus_quantity" class="md-input" value="">
-                                                                            </div>
-                                                                            <div class="uk-input-group uk-margin-top">
-                                                                                <span class="uk-input-group-addon">
-                                                                                    <input type="radio" name="bonus_type" id="bonus_type2" data-md-icheck />
-                                                                                </span>
-                                                                                <label>Discount amount</label>
-                                                                                <input type="tel" name="promotion_discount" class="md-input" value="">
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <span class="uk-input-group-addon">
-                                                                        <a href="#" class="btnSectionClone" data-section-clone="#d_form_row"><i class="material-icons md-24">&#xE146;</i></a>
-                                                                    </span>
-                                                                </div>
-                                                                <hr class="md-hr">
-                                                            </div>
-
-
-                                                        </div>
-                                                    </li>
-                                                </ul>
-
-                                                <div class="uk-text-center uk-margin-top">
-                                                    <button type="button" class="md-btn md-btn-small md-btn-flat promotion-update-button">Update promotion</button>
-
-                                                </div>
-                                            </div>
-
-                                        </div>
-
-
-                                    </div>
 
 
                                 </div>
@@ -321,7 +144,7 @@
 <script type="unit-template" class="unit-manager-template">
     <div class="unit-manager uk-margin-top">
         <div class="heading uk-margin-medium-bottom">
-            <h3>Manage unit <!--<i class="material-icons md-icon container-close uk-float-right">close</i>--> </h3>
+            <h3>Manage Size/Model <!--<i class="material-icons md-icon container-close uk-float-right">close</i>--> </h3>
         </div>
         <div class="uk-grid" data-uk-grid-margin="">
             <div class="uk-width-medium-7-10">

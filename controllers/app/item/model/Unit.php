@@ -44,6 +44,7 @@ class UnitView {
 
     public function __construct()
     {
+        $this->item_id = "item_units.item_id";
         $this->id = "item_units.id";
         $this->unit_name = "item_units.unit_name";
         $this->unit_amount = "item_units.unit_amount";

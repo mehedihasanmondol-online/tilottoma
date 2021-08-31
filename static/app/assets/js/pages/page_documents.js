@@ -1116,6 +1116,7 @@ altair_documents  = {
             multiple:true
         });
 
+
         let item_value_set = false;
         // append services to invoice form
         let append_service = function() {
@@ -1157,31 +1158,92 @@ altair_documents  = {
                 Models.custom_selectize("#form_document_services .document-service-unit",{
                     dropDownAnimation:dropDownAnimation,
                     onChange:function (value) {
-                        /// item rate convert by unit
+                        let instance = this;
                         let service_item = $(this.$input).closest(".service-item");
+
+                        let item_id = service_item.find("select.branch-item-finder").val();
+                        let unit_ready = function (item_info,unit_id,instance,call_back) {
+                            let options = Models.get_list_from_selectize(instance);
+                            let current_info = Models.filter_in_array(options,{value:unit_id});
+
+                            if (current_info){
+                                if (current_info.created !== undefined && item_id !== ""){
+                                    Models.request_sender($http,"post","add_item_unit",function (unit_response) {
+                                        if (unit_response.status){
+                                            item_info.units.push(unit_response.data);
+                                            unit_response.data.label = unit_response.data.unit_name;
+                                            unit_response.data.value = unit_response.data.id;
+                                            instance.updateOption(unit_id,unit_response.data);
+                                            value = unit_response.data.id;
+                                            instance.setValue(value);
+                                            call_back();
+
+                                        }
+                                        else{
+                                            instance.removeOption(value);
+                                            instance.focus();
+                                            instance.blur();
+                                        }
+                                    },[],{
+                                        data:{
+                                            item_id:item_info.item_id,
+                                            unit_amount:1,
+                                            unit_name:unit_id,
+                                        }
+                                    });
+                                }
+
+                                else if (current_info.created !== undefined && item_id === ""){
+                                    instance.removeOption(value);
+                                    instance.focus();
+                                    instance.blur();
+                                }
+
+
+                                else{
+                                    call_back();
+                                }
+                            }
+                        };
+
+                        /// item rate convert by unit
+
                         let item_info = service_item.data();
                         let rate = service_item.find("[name='rate[]']").val();
                         rate = Models.number_conversion(rate,"b2e");
-                        let unit_id = value;
-                        if (unit_id !== ""){
-                            let input_unit = Models.filter_in_array(item_info.units,{id:unit_id});
-                            let item_name = item_info.name;
-                            if (input_unit){
-                                rate = Models.item_unit_price(rate,item_info.default_unit_id,item_info,input_unit.id);
-                            }
-                            else{
-                                Models.notify("Input unit info not found of "+item_name);
-                            }
+                        if (value !== ""){
+                            unit_ready(item_info,value,instance,function () {
+                                let input_unit = Models.filter_in_array(item_info.units,{id:value});
+                                let item_name = item_info.name;
+                                if (input_unit){
+                                    rate = Models.item_unit_price(rate,item_info.default_unit_id,item_info,value);
+                                }
+                                else{
+                                    Models.notify("Input unit info not found of "+item_name);
+                                }
+                                invoice_calculation.calculation();
+
+                            });
+
                         }
                         service_item.find("[name='rate[]']").val(Models.number_conversion(rate,"e2b"));
-                        if (unit_id !== ""){
-                            invoice_calculation.calculation();
-                        }
+
+
+
 
 
 
                     },
 
+                    create: function(input) {
+                        return {
+                            value: input,
+                            label: input,
+                            unit_name: input,
+                            unit_amount: 1,
+                            created: 1,
+                        }
+                    },
                 });
 
 
@@ -1203,7 +1265,6 @@ altair_documents  = {
                         let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                         if (this_unit_selecter){
                             if (item_info !== undefined){
-                                let units = item_info.units;
                                 Models.item_units($http,item_info,function (units) {
                                     //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
                                     this_unit_selecter.clearOptions();
@@ -1220,27 +1281,35 @@ altair_documents  = {
                                         i++;
                                     }
 
-                                    Models.put_data_in_service($scope,item_info,this_service,function () {
-                                        setTimeout(function () {
-                                            if (value !== ""){
-                                                this_service.find("[name='quantity[]']").focus().select();
-                                            }
 
-                                            if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
-                                                if (true){
-                                                    setTimeout(function () {
-                                                        invoice_calculation.calculation();
-                                                    },500);
-                                                }
-
-                                            }
-
-                                        },200);
-
-                                    });
                                 });
 
                             }
+                            else{
+                                this_unit_selecter.clearOptions();
+                                this_unit_selecter.clearOptions();
+                                item_info = Models.demo_item();
+
+                            }
+
+                            Models.put_data_in_service($scope,item_info,this_service,function () {
+                                setTimeout(function () {
+                                    if (value !== ""){
+                                        this_service.find("[name='quantity[]']").focus().select();
+                                    }
+
+                                    if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
+                                        if (true){
+                                            setTimeout(function () {
+                                                invoice_calculation.calculation();
+                                            },500);
+                                        }
+
+                                    }
+
+                                },200);
+
+                            });
                         }
 
                     }

@@ -131,16 +131,16 @@ class Sale
             if ($sale_document_custom_property_view->support_images){
                 $sale_document_custom_property_view->support_image_available = 1;
             }
-            if ($array_instance->query_in_array($sale_document_custom_property_view->items,array("adjustable_quantity" => 0),false,">")){
-                $sale_document_custom_property_view->stock_customization = 1;
-            }
-
-            if ($array_instance->query_in_array($this->items,array("return_possibility" => 0))){
-                $sale_document_custom_property_view->return_adjustment = 1;
-            }
-            if ($sale_document_custom_property_view->stock_customization or $sale_document_custom_property_view->return_adjustment){
-                $sale_document_custom_property_view->customization = 1;
-            }
+//            if ($array_instance->query_in_array($sale_document_custom_property_view->items,array("adjustable_quantity" => 0),false,">")){
+//                $sale_document_custom_property_view->stock_customization = 1;
+//            }
+//
+//            if ($array_instance->query_in_array($this->items,array("return_possibility" => 0))){
+//                $sale_document_custom_property_view->return_adjustment = 1;
+//            }
+//            if ($sale_document_custom_property_view->stock_customization or $sale_document_custom_property_view->return_adjustment){
+//                $sale_document_custom_property_view->customization = 1;
+//            }
             $sale_document_custom_property_view->activities = $this->get_activities($document_id);
             $sale_document_custom_property_view->payment_amount = $this->assistant->number->amount($sale_document->net_payable_amount - ($sale_document->total_paid_amount + $sale_document->total_return_amount + $sale_document->total_cancel_amount));
             $sale_document_custom_property_view->payment_switch = 1;
@@ -237,14 +237,14 @@ class Sale
         if ($multiple_result){
             foreach ($debugger->data as $index => $item){
                 $debugger->data[$index]['doc_time'] = $this->assistant->time->text_date_time("d M",$item['time']);
-                $debugger->data[$index]['delivery_status_switch'] = 1;
+//                $debugger->data[$index]['delivery_status_switch'] = 1;
                 $debugger->data[$index]['payment_status_switch'] = 1;
                 $debugger->data[$index]['document_check_switch'] = 1;
             }
         }
         elseif($debugger->data){
             $debugger->data['doc_time'] = $this->assistant->time->text_date_time("d M",$debugger->data['time']);
-            $debugger->data['delivery_status_switch'] = 1;
+//            $debugger->data['delivery_status_switch'] = 1;
             $debugger->data['document_check_switch'] = 1;
             $debugger->data['payment_status_switch'] = 1;
         }
@@ -261,24 +261,24 @@ class Sale
 
         $change_view = new SaleChangeViewMeta();
 
-        $delivery_challan_instance = new DeliveryChallanItem($this->assistant->crud->connection);
-        $undelivered_sale_instance = new SaleUndelivered($this->assistant->crud->connection);
-        $return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
-        $change_in_item_instance = new SaleChangeInItem($this->assistant->crud->connection);
-        $change_out_item_instance = new SaleChangeOutItem($this->assistant->crud->connection);
-        $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
-        $change_view->delivered_items = $delivery_challan_instance->get_sale_delivery_challan_items($document_id);
-        $change_view->undelivered_items = $undelivered_sale_instance->get_undelivered_sale_items($document_id);
-        $change_view->return_items = $return_item_instance->get_sale_return_items($document_id);
-        $change_view->change_in_items = $change_in_item_instance->get_sale_change_in_items($document_id);
-        $change_view->change_out_items = $change_out_item_instance->get_sale_change_out_items($document_id);
-        $change_view->cancel_items = $cancel_item_instance->get_sale_cancel_items($document_id);
-        if ($change_view->undelivered_items){
-            $change_view->undelivered_available = 1;
-        }
-        if ($change_view->delivered_items or $change_view->undelivered_items or $change_view->return_items or $change_view->change_in_items or $change_view->change_out_items or $change_view->cancel_items){
-            $change_view->all_change_available = 1;
-        }
+//        $delivery_challan_instance = new DeliveryChallanItem($this->assistant->crud->connection);
+//        $undelivered_sale_instance = new SaleUndelivered($this->assistant->crud->connection);
+//        $return_item_instance = new SaleReturnItem($this->assistant->crud->connection);
+//        $change_in_item_instance = new SaleChangeInItem($this->assistant->crud->connection);
+//        $change_out_item_instance = new SaleChangeOutItem($this->assistant->crud->connection);
+//        $cancel_item_instance = new UndeliveredCancelItem($this->assistant->crud->connection);
+//        $change_view->delivered_items = $delivery_challan_instance->get_sale_delivery_challan_items($document_id);
+//        $change_view->undelivered_items = $undelivered_sale_instance->get_undelivered_sale_items($document_id);
+//        $change_view->return_items = $return_item_instance->get_sale_return_items($document_id);
+//        $change_view->change_in_items = $change_in_item_instance->get_sale_change_in_items($document_id);
+//        $change_view->change_out_items = $change_out_item_instance->get_sale_change_out_items($document_id);
+//        $change_view->cancel_items = $cancel_item_instance->get_sale_cancel_items($document_id);
+//        if ($change_view->undelivered_items){
+//            $change_view->undelivered_available = 1;
+//        }
+//        if ($change_view->delivered_items or $change_view->undelivered_items or $change_view->return_items or $change_view->change_in_items or $change_view->change_out_items or $change_view->cancel_items){
+//            $change_view->all_change_available = 1;
+//        }
 
         return get_object_vars($change_view);
     }
@@ -713,10 +713,10 @@ class Sale
 
 
                 /// save accounts entries
-                $generate_accounts = $this->generate_accounts();
-                if (!$generate_accounts->status){
-                    $debugger_instance->merge_issues_from_other($generate_accounts);
-                }
+//                $generate_accounts = $this->generate_accounts();
+//                if (!$generate_accounts->status){
+//                    $debugger_instance->merge_issues_from_other($generate_accounts);
+//                }
 
                 $this->save_activity($this->document_id,"add");
 

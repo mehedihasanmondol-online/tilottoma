@@ -369,17 +369,17 @@ class Item
         $validation_instance = new DataValidator();
         $rules = [
             'item_name' => 'required',
-            'bangla_item_name' => 'required',
-            'vat_amount' => 'required|numeric|positive_number',
-            'vat_type' => 'required',
+//            'bangla_item_name' => 'required',
+//            'vat_amount' => 'required|numeric|positive_number',
+//            'vat_type' => 'required',
             'selling_price' => 'required|numeric|min:1|positive_number',
             'item_unit' => 'required',
-            'notification_amount' => 'numeric|positive_number',
-            'purchase_price' => 'numeric|positive_number',
-            'offer_price' => 'numeric|positive_number',
-            'group_id' => 'required',
-            'brand' => 'required',
-            'model_number' => 'required',
+//            'notification_amount' => 'numeric|positive_number',
+//            'purchase_price' => 'numeric|positive_number',
+//            'offer_price' => 'numeric|positive_number',
+//            'group_id' => 'required',
+//            'brand' => 'required',
+//            'model_number' => 'required',
         ];
         $rules = array_merge($rules,$update_rules);
 

@@ -293,13 +293,13 @@
 
                 </div>
                 <div class="uk-width-medium-1-3">
-                    <div class="">
-                        <div class="uk-input-group">
-                            <span class="uk-input-group-addon"><i class="uk-input-group-icon uk-icon-calendar"></i></span>
-                            <label>Due days</label>
-                            <input class="md-input" name="due_day" type="tel"  value="{{due_day}}">
-                        </div>
-                    </div>
+                    <!--<div class="">-->
+                        <!--<div class="uk-input-group">-->
+                            <!--<span class="uk-input-group-addon"><i class="uk-input-group-icon uk-icon-calendar"></i></span>-->
+                            <!--<label>Due days</label>-->
+                            <!--<input class="md-input" name="due_day" type="tel"  value="{{due_day}}">-->
+                        <!--</div>-->
+                    <!--</div>-->
 
                 </div>
                 <div class="uk-width-medium-1-3">
@@ -457,14 +457,19 @@
                             </div>
                             <div class="uk-width-medium-9-10">
                                 <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                                    <div class="uk-width-medium-3-10" >
+                                    <div class="uk-width-medium-3-10" data-uk-tooltip="" title="Product">
                                         <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" data-default-value="{{branch_item_id}}">
-                                            <option value="">Item</option>
+                                            <option value="">Product</option>
 
                                         </select>
                                     </div>
 
-                                    <div class="uk-width-medium-2-10">
+                                    <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Size/Model">
+                                        <select type="text" class="document-service-unit" name="item_unit[]" >
+                                            <option value="">Size/Model</option>
+                                        </select>
+                                    </div>
+                                    <div class="uk-width-medium-1-10">
                                         <label>Quantity</label>
                                         <input type="tel" class="md-input" name="quantity[]" value="{{quantity}}" />
                                     </div>
@@ -473,11 +478,7 @@
                                         <input type="tel" class="md-input" name="rate[]" value="{{rate}}">
                                     </div>
 
-                                    <div class="uk-width-medium-1-10" data-uk-tooltip="" title="Item unit">
-                                        <select type="text" class="document-service-unit" name="item_unit[]" >
-                                            <option value="">Unit</option>
-                                        </select>
-                                    </div>
+
 
                                     {{#ifCond ../software_info.invoice_bill_options.vat '==' 1}}
                                     <div class="uk-width-medium-2-10">
@@ -550,7 +551,7 @@
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-3">
-                    <label>Memo number</label>
+                    <label>Serial number</label>
                     <input name="memo_number" class="md-input" value="{{memo_number}}">
                 </div>
                 <div class="uk-width-medium-1-3">
