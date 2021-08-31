@@ -60,7 +60,7 @@
 ?>
 
 <!doctype html>
-<html lang=" en" data-ng-app="heeshab">
+<html lang=" en" data-ng-app="heeshab" class="app_theme_h">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="initial-scale=1.0,maximum-scale=2.0">
