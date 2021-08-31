@@ -70,16 +70,16 @@ class AppRenderRequirement
         $this->member_id_prefix = $id_generate_instance->member_id_prefix();
 
         $setting_instance->update_property();
-        $this->software_info = $setting_instance->get_setting();
-        $this->document_types = $document_instance->document_types;
-        $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
-        $this->logged_user_id = $client_instance->logged_user_id();
-
-        $this->branches = $branch_instance->branches("delivery_center")->data;
-
-        $this->logged_user = $profile_instance->user_info($this->logged_user_id);
-
-        $last_update_instance->update_properties("activate_branch","",$this->logged_user_id,$this->assistant->client->logged_user_device());
+//        $this->software_info = $setting_instance->get_setting();
+//        $this->document_types = $document_instance->document_types;
+//        $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
+//        $this->logged_user_id = $client_instance->logged_user_id();
+//
+//        $this->branches = $branch_instance->branches("delivery_center")->data;
+//
+//        $this->logged_user = $profile_instance->user_info($this->logged_user_id);
+//
+//        $last_update_instance->update_properties("activate_branch","",$this->logged_user_id,$this->assistant->client->logged_user_device());
 
 //        if ($last_update_instance->value){
 //            $this->assistant->client->set_logged_branch($last_update_instance->value);
