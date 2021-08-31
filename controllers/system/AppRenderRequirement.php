@@ -46,7 +46,6 @@ class AppRenderRequirement
     {
         $this->model = new System\AppRenderRequirement\Model\AppRenderRequirement();
         $this->assistant = new CommonAssistant($connection);
-
     }
 
     function get_requirement(){
