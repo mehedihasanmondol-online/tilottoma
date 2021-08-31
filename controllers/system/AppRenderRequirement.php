@@ -75,9 +75,9 @@ class AppRenderRequirement
         $this->bank_cash_types = $bank_cash_instance->bank_cash_types();
         $this->logged_user_id = $client_instance->logged_user_id();
 
-//        $this->branches = $branch_instance->branches("delivery_center")->data;
-//
-//        $this->logged_user = $profile_instance->user_info($this->logged_user_id);
+        $this->branches = $branch_instance->branches("delivery_center")->data;
+
+        $this->logged_user = $profile_instance->user_info($this->logged_user_id);
 
         $last_update_instance->update_properties("activate_branch","",$this->logged_user_id,$this->assistant->client->logged_user_device());
 
