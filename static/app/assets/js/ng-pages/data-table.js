@@ -12,7 +12,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                         if (page_name === "items"){
                             $scope.query_data = {
                             };
-                            $scope.page_title = "Items";
+                            $scope.page_title = "Products";
                             $scope.collection_name = "items";
                             $scope.columnDefs = [
                                 {
@@ -30,7 +30,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                             $scope.table_columns_format = [
                                 {
                                     label:"name",
-                                    name:"Item name"
+                                    name:"Product name"
                                 },
                                 {
                                     label:"default_unit_name",

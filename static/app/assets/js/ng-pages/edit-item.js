@@ -28,7 +28,7 @@ app.register.controller("edit_item",['$scope','$http','$rootScope','service','$l
                             Models.request_sender($http,"get","item_info",function (data) {
                                 data.promotion_status = Number(data.promotion_status);
                                 $scope.item = data;
-                                console.log(data);
+                                // console.log(data);
                                 let current_date = moment().format("YYYY-MM-DD");
                                 if (data.promotion_start_date === "0000-00-00"){
                                     $scope.item.promotion_start_date = current_date;

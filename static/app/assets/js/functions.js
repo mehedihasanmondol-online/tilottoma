@@ -3997,12 +3997,12 @@ Models.list_of_add_buttons = function () {
     let data = [
         {
             link:"add-item",
-            name:"Add item",
+            name:"Add product",
             label:"items"
         },
         {
             link:"add-item",
-            name:"Add item",
+            name:"Add product",
             label:"branch-items"
         },
         // {
