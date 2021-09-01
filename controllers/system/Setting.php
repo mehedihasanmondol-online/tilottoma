@@ -30,6 +30,7 @@ class Setting
     public $stock_business_type_id = 11;
     public $assigned = 0;
     public $is_main_domain = 1;
+    public $invoice_delete_hour = 1;
 
 
     public $file = "";

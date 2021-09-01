@@ -565,10 +565,8 @@ class other{
 
         $db_schema = $common->get_db_tables_schema($common->connection);
         $truncate_tables = array();
-        $exclude_tables = array("accounts_maps","bank_cashes","branches","controllers","devices","features",
-            "last_updates","mapping","map_sources","qna","settings","teams","business_categories",
-            "price_plans","accounts_categories","branch_bank_cashes","show_rooms","show_room_users",
-            "tags"
+        $exclude_tables = array("accounts_default_map","accounts_heads","accounts_head_map","accounts_maps","accounts_mask","business_categories",
+            "last_updates","primary_accounts","profiles","secondary_accounts","settings","system_designers","document_elements_in_accounts"
             );
         foreach ($db_schema as $table){
             $table_name = $table['table_name'];
@@ -586,43 +584,8 @@ class other{
             if (!$bank_balance_empty){
                 $return_object['errors'][] = "Bank balance not update";
             }
-            /// delete items accounts dependency data from map sources
-            $join_advance_type = $common->sql_in_maker(array("branch_item","customer_vendor_item"));
-            $deletable_sql = "where 
-            ( (additional_name REGEXP '[0-9]'  and advance_type = :advance_type ) or advance_type in($join_advance_type)) and 
-            category_id > :initial and source_type = :source_type
-            ";
-            $deletable_data = $common->retriever("map_sources","id",$deletable_sql,array(
-                ":advance_type" => "out",
-                ":initial" => 0,
-                ":source_type" => "account"
-            ),true);
-            $deletable_ids = array();
-            foreach ($deletable_data as $item){
-                $deletable_ids[] = $item['id'];
-            }
-            try{
-                $join_deletable_ids = $common->sql_in_maker($deletable_ids);
-                $delete_sql = "where id in($join_deletable_ids)";
-                $delete = $common->deleter("map_sources",$delete_sql,array());
-                if (!$delete){
-                    $return_object['errors'][] = "Map sources data not delete";
-                }
-            }catch (Exception $exception){
-
-            }
 
 
-            try{
-                $join_deletable_ids = $common->sql_in_maker($deletable_ids);
-                $delete_sql = "where account_source in($join_deletable_ids)";
-                $delete = $common->deleter("mapping",$delete_sql,array());
-                if (!$delete){
-                    $return_object['errors'][] = "Mapping data not delete";
-                }
-            }catch (Exception $exception){
-
-            }
 
             /// delete tags without designation,blood group
             $exclude_tag_types = array("designation","blood_group");
@@ -650,24 +613,13 @@ class other{
 
             /// delete controllers without system designer and devices
             try{
-                $delete = $common->deleter("controllers","where user_id not like :user_id",array(
-                    ":user_id" => $common->id_type("system_designer")."%"
+                $delete = $common->deleter("profiles","where type != :type",array(
+                    ":type" => "system_designer"
                 ));
                 if (!$delete){
-                    $return_object['errors'][] = "controllers data not delete";
+                    $return_object['errors'][] = "profiles data not delete";
                 }
-                else{
-                    $net_controllers = $common->retriever("controllers","user_id","",array(),true);
-                    $controller_ids = array();
-                    foreach ($net_controllers as $controller){
-                        $controller_ids[] = $controller['user_id'];
-                    }
-                    $join_ids = $common->sql_in_maker($controller_ids);
-                    $delete = $common->deleter("devices","where user_id in($join_ids)",array(
 
-                    ));
-
-                }
             }catch (Exception $exception){
 
             }
@@ -726,15 +678,10 @@ class other{
         );
         $common = $this->common;
         $truncate_tables = array();
-        $clear_tables = array("authorized_documents","branch_item_increments","checked_documents","damage_outs","damage_out_items",
-            "deleted_invoice_bills","delivery_challans","delivery_challan_items","delivery_changes","delivery_change_items","delivery_change_new_items",
-            "distribute_bills","distribute_bill_items","documents","document_base_stocks","document_coordinators","gdns",
-            "gdn_items","invoice_bill_item_adjustments","invoice_bill_returns",
-            "invoice_bill_return_items","invoice_bill_transports","manufactures","manufacture_items","payments","payment_requests",
-            "receipts","receipt_items","recognition_slips","recognition_slip_items","recognition_slip_item_adjustments",
-            "services","service_items","sms_recharges","support_images","transfer_bills","transfer_bill_items","transfer_bill_transports",
-            "user_sales_records","accounts","accounts_ending_balances","draft_invoice_bills","draft_invoice_bill_items","accounts_last_updates",
-            "invoice_sales","invoice_sale_items"
+        $clear_tables = array("accounts","accounts_last_updates","activities","branch_item_increments","checked_documents","documents",
+            "document_coordinators","invoice_draft_sales","invoice_draft_sale_items","invoice_sales","invoice_sale_items","invoice_bill_item_adjustments",
+            "invoice_delivery_challans","invoice_delivery_challan_items","invoice_delivery_changes","invoice_delivery_change_in_items","invoice_delivery_change_out_items",
+            "invoice_sale_returns","invoice_sale_return_items","invoice_undelivered_cancel_items","invoice_undelivered_cancel_records","payments","user_sales_records",
             );
         foreach ($clear_tables as $table_name){
             $truncate_tables[] = "TRUNCATE `".$table_name."`";

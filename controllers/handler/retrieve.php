@@ -132,6 +132,12 @@
             $request_instance = new Login();
             return $request_instance->login()->conclusion();
         }
+        function initiative_info(){
+            $info = array(
+                "database_update" => "Any update request not found"
+            );
+            return $info;
+        }
 
         function request_data_list($table_name="",$limit=0,$skip=0,$count=false){
             $result = array();

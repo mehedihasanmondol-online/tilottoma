@@ -26,6 +26,7 @@ let urls = {
     item:{"url":"/item/:item_id","page":"item"},
     edit_item:{"url":"/edit-item/:item_id","page":"edit-item"},
     settings:{"url":"/settings","page":"settings"},
+    invoice_settings:{"url":"/invoice-settings","page":"invoice-settings"},
     items:{"url":"/items","page":"data-table"},
     vendors:{"url":"/vendors","page":"data-table"},
     customers:{"url":"/customers","page":"data-table"},

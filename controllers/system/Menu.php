@@ -646,7 +646,7 @@ class Menu
         }
 
 
-        //next 157
+        //next 158
         $array_instance->aasort($list,"menu_name");
 
         $branches_param = $client_instance->logged_user_type() == 'seller' ? "/".$client_instance->logged_user_id() : '';
@@ -1489,7 +1489,23 @@ class Menu
                 "teacher" => 1,
                 "student" => 1,
 
+            ),
+            array(
+                "id" => 157,
+                "menu_name" => "Setting",
+                "parent_id" => 0,
+                "link" => "invoice-settings",
+                "icon" => "<i class='material-icons'>settings_applications</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "system_designer" => 1,
+                "system_admin" => 1,
+                "admin" => 1,
+                "teacher" => 1,
+                "student" => 1,
+
             )
+
 
         );
 

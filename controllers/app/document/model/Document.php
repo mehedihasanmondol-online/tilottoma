@@ -59,6 +59,14 @@ class DocumentView extends Document {
     }
 }
 
+class DocumentAutoDeleteView extends Document {
+    public function __construct()
+    {
+        $this->time = "documents.time";
+        $this->document_id = "documents.document_id";
+    }
+}
+
 class DocumentActionSwitch{
     public $delete = 0;
     public $edit = 0;

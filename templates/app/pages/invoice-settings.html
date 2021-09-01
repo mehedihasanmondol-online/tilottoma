@@ -1,0 +1,33 @@
+<div id="page_content_inner" ng-controller="invoice_settings">
+    <h3 class="heading_a">Invoice Settings </h3>
+    <div class="uk-grid uk-grid-width-medium-1-3" data-uk-grid="{gutter: 20}" data-show-delay="280" >
+        <!--- Title settings -->
+        <div>
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Invoice delete after specific hour
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Time
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-title" data-type="invoice_delete_hour">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <label>Hour</label>
+                                    <input class="md-input" type="text" name="invoice_delete_hour" required value="((software.invoice_delete_hour))">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

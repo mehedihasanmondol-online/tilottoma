@@ -1267,7 +1267,7 @@ altair_documents  = {
                             if (value !== ""){
                                 this_service.find("[name='quantity[]']").focus().select();
                             }
-                            
+
                             if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
                                 setTimeout(function () {
                                     invoice_calculation.calculation();
@@ -1351,7 +1351,7 @@ altair_documents  = {
 
                             if (!new_created){
                                 put_data($scope,item_info,this_service,value);
-                                console.log('put');
+
                             }
 
 

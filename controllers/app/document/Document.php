@@ -34,6 +34,30 @@ class Document
         return true;
 
     }
+    public function get_documents($requirement=array(),$limit=0,$skip=0){
+        $debugger = new Debugger();
+        $search_keyword = $requirement['search_keyword'] ?? '';
+        $type = $requirement['type'] ?? '';
+        $type_option = $requirement['type_option'] ?? '';
+        $columns = $this->assistant->crud->columns_by_model(new App\Document\Model\DocumentAutoDeleteView());
+        $sql = " 
+         where documents.type = :type and documents.type_option = :type_option and documents.active != :delete";
+        $data = array(
+            ":type" => $type,
+            ":type_option" => $type_option,
+            ":delete" => 2,
+        );
+
+        if ($limit){
+            $sql .= " limit $skip,$limit ";
+        }
+        $result = $this->assistant->crud->retriever("documents",$columns,$sql,$data,true);
+        $debugger->status = 1;
+        $debugger->data = $result;
+        return $debugger;
+
+    }
+
 
     public function create(){
         //save document
