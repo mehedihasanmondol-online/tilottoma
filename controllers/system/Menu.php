@@ -967,19 +967,19 @@ class Menu
                 "worker" => 0,
                 "system_designer" => 1
             ),
-            array(
-                "id" => 36,
-                "menu_name" => "Delivery center",
-                "parent_id" => 100,
-                "link" => "branches/delivery_center",
-                "icon" => "",
-                "active" => 1,
-                "menu_type" => "single",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 0,
-                "system_designer" => 1
-            ),
+//            array(
+//                "id" => 36,
+//                "menu_name" => "Delivery center",
+//                "parent_id" => 100,
+//                "link" => "branches/delivery_center",
+//                "icon" => "",
+//                "active" => 1,
+//                "menu_type" => "single",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 0,
+//                "system_designer" => 1
+//            ),
 //            array(
 //                "id" => 152,
 //                "menu_name" => "Office",
@@ -1006,19 +1006,19 @@ class Menu
 //                "worker" => 0,
 //                "system_designer" => 1
 //            ),
-//            array(
-//                "id" => 154,
-//                "menu_name" => "Showroom",
-//                "parent_id" => 100,
-//                "link" => "branches/showroom",
-//                "icon" => "",
-//                "active" => 1,
-//                "menu_type" => "single",
-//                "admin" => 1,
-//                "promoter" => 0,
-//                "worker" => 0,
-//                "system_designer" => 1
-//            ),
+            array(
+                "id" => 154,
+                "menu_name" => "Showroom",
+                "parent_id" => 100,
+                "link" => "branches/showroom",
+                "icon" => "",
+                "active" => 1,
+                "menu_type" => "single",
+                "admin" => 1,
+                "promoter" => 0,
+                "worker" => 0,
+                "system_designer" => 1
+            ),
 //            array(
 //                "id" => 155,
 //                "menu_name" => "Warehouse",

@@ -553,7 +553,7 @@ class Item
         if ($this->assignable_branches){
             if ($this->assignable_branches[0] == 'all'){
                 $branch_instance = new Branch($this->assistant->crud->connection);
-                $branches = $branch_instance->all_type_branches()->data;
+                $branches = $branch_instance->branches()->data;
                 $this->assignable_branches = array();
                 foreach ($branches as $branch){
                     $this->assignable_branches[] = $branch['branch_id'];

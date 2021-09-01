@@ -64,7 +64,7 @@ class Branch
         return $this->assistant->crud->object_vars_by_model(new App\Branch\Model\BranchView(),$this);
     }
 
-    function branches($type="delivery_center"){
+    function branches($type="showroom"){
         $debugger_instance = new Debugger();
         $client_instance = new Client();
 
