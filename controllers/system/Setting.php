@@ -228,7 +228,10 @@ class Setting
                     $cron_command = 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/auto-invoice-delete.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"';
                     $cron_manager = new CronManager();
                     $cron_manager->cron_delete($cron_command);
-                    $cron_manager->cron_add($cron_command,array("hour" => $this->value));
+                    if ($this->value){
+                        $cron_manager->cron_add($cron_command,array("hour" => $this->value));
+                    }
+
                 }
                 if ($this->file){
                     $debugger_instance->add_property("file",$this->file);
