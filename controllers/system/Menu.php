@@ -801,19 +801,19 @@ class Menu
 //                "worker" => 1,
 //                "system_designer" => 1
 //            ),
-            array(
-                "id" => 156,
-                "menu_name" => "Request",
-                "parent_id" => 0,
-                "link" => "#",
-                "icon" => "<i class='material-icons'>library_books</i>",
-                "active" => 1,
-                "menu_type" => "multiple",
-                "admin" => 1,
-                "promoter" => 0,
-                "worker" => 1,
-                "system_designer" => 1
-            ),
+//            array(
+//                "id" => 156,
+//                "menu_name" => "Request",
+//                "parent_id" => 0,
+//                "link" => "#",
+//                "icon" => "<i class='material-icons'>library_books</i>",
+//                "active" => 1,
+//                "menu_type" => "multiple",
+//                "admin" => 1,
+//                "promoter" => 0,
+//                "worker" => 1,
+//                "system_designer" => 1
+//            ),
 
 
 //            array(

@@ -33,7 +33,7 @@ class Activity
             "edit" => "create",
             "delete" => "delete",
             "payment" => "credit_card",
-            "check" => "rule",
+            "check" => "check",
         );
 
         return $icon_list[$action] ?? 'info';

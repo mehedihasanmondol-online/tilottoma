@@ -12,6 +12,11 @@ class CheckDocument
     public $assistant;
 
     use \App\CheckDocument\Model\CheckDocumentTrait;
+    use ActivityActionTrait;
+
+    public $document_type_option_id = 0;
+    public $document_type_id = 0;
+    public $table_name = "checked_documents";
 
     public $status_type = "";
     public $other_status = 0;
@@ -110,6 +115,7 @@ class CheckDocument
                 $this->set_document_check_status();
 
                 $debugger->add_property('check_status',$this->status == 'verified' ? 'Verified' : 'Doubtful');
+                $this->save_activity($this->document_id,"check");
                 if (!$debugger->issue_found()){
 
                     $debugger->add_message('checked');

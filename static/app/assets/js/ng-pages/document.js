@@ -100,36 +100,13 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
                                 ];
                                 $scope.document_add_permission = 0;
-                                if (logged_user_type === "system_designer"){
-                                    $scope.default_document_sub_type = "cash_sale";
-                                    if ($scope.doc_type === "bill"){
-                                        $scope.default_document_sub_type = "cash_bill";
-                                    }
-                                    else if ($scope.doc_type === "receipt"){
-                                        $scope.default_document_sub_type = "payment";
-                                    }
-                                    else if ($scope.doc_type === "service"){
-                                        $scope.default_document_sub_type = "one_time_service";
-                                    }
-                                    else if ($scope.doc_type === "sms"){
-                                        $scope.default_document_sub_type = "sms_recharge";
-                                    }
-                                    else if ($scope.doc_type === "manufacture"){
-                                        $scope.default_document_sub_type = "materials_and_finished_goods";
-                                    }
-                                    else if ($scope.doc_type === "recognition"){
-                                        // $scope.default_document_sub_type = "sale_recognition";
-                                        $scope.default_document_sub_type = "stock_out_recognition";
-                                    }
-
-
-                                }
-
+                                $scope.default_document_sub_type = "sale";
 
                                 if ($scope.customer_payments){
                                     $scope.default_document_sub_type = "one_time_service";
                                 }
-                                let url_document_sub_type = $routeParams.document_sub_type;
+
+                                let url_document_sub_type = $routeParams.document_sub_type || $scope.default_document_sub_type;
                                 if (url_document_sub_type !== undefined){
                                     if (logged_user_type !== "system_designer"){
 
