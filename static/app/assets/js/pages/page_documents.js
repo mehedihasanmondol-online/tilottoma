@@ -1289,6 +1289,13 @@ altair_documents  = {
                                         }
                                         i++;
                                     }
+                                    /// if default value available
+                                    if (instance.getValue() === $(instance.$input).attr("data-default-value")){
+                                        let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
+                                        if (default_unit_id !== undefined){
+                                            this_unit_selecter.setValue(default_unit_id,"silent");
+                                        }
+                                    }
 
 
                                 });
