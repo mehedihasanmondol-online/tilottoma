@@ -1260,45 +1260,86 @@ altair_documents  = {
                 let key_name = "branch_item";
 
                 $scope.http = $http;
+                let put_data = function($scope,item_info,this_service,value){
+                    Models.put_data_in_service($scope,item_info,this_service,function () {
+                        setTimeout(function () {
+
+                            if (value !== ""){
+                                this_service.find("[name='quantity[]']").focus().select();
+                            }
+                            
+                            if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
+                                setTimeout(function () {
+                                    invoice_calculation.calculation();
+                                },500);
+
+                            }
+
+                        },200);
+
+                    });
+                };
                 Models.branch_item_finder($http,$scope.root,{
                     key_name:key_name,
                     document_type:$scope.doc_type,
                     dropDownAnimation:dropDownAnimation,
                     stock_required:stock_required,
                     shortcut_tooltip:false,
+                    create:true,
                     onChange:function (value,instance) {
+                        let this_service = $(instance.$input).closest(".service-item");
+                        let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                         let list = Models.get_list_from_selectize(instance);
                         // filter this item info
                         let item_info = Models.custom_filter(list,"branch_item_id",value);
-                        let this_service = $(instance.$input).closest(".service-item");
-                        let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
+
+                        let new_created = false;
                         if (this_unit_selecter){
                             if (item_info !== undefined){
-                                Models.item_units($http,item_info,function (units) {
-                                    //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
-                                    this_unit_selecter.clearOptions();
-                                    this_unit_selecter.clearOptions();
+                                if (item_info.created){
+                                    new_created = true;
+                                    Models.request_sender($http,"post","add_item_from_document",function (new_item_response) {
+                                        if (new_item_response.status){
+                                            new_item_response.data.label = new_item_response.data.name;
+                                            new_item_response.data.value = new_item_response.data.branch_item_id;
+                                            $rootScope['branch_item'].items.push(new_item_response.data);
+                                            instance.updateOption(value,new_item_response.data);
+                                            instance.setValue(new_item_response.data.branch_item_id);
 
-                                    let i=0;
-                                    for (let item of units){
-                                        item.label = item.unit_name;
-                                        item.value = item.id;
-                                        this_unit_selecter.addOption(item);
-                                        if (i===0){
-                                            this_unit_selecter.setValue(item.id,"silent");
                                         }
-                                        i++;
-                                    }
-                                    /// if default value available
-                                    if (instance.getValue() === $(instance.$input).attr("data-default-value")){
-                                        let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
-                                        if (default_unit_id !== undefined){
-                                            this_unit_selecter.setValue(default_unit_id,"silent");
+                                        else{
+                                            instance.removeOption(value);
                                         }
-                                    }
+                                    },["'"+value+"'"]);
+                                }
+                                else{
+                                    Models.item_units($http,item_info,function (units) {
+                                        //কোন একটা অজানা কারনে একবার clear করলে হয়না । তাই দুইবার  clear করা হয়েছে।
+                                        this_unit_selecter.clearOptions();
+                                        this_unit_selecter.clearOptions();
+
+                                        let i=0;
+                                        for (let item of units){
+                                            item.label = item.unit_name;
+                                            item.value = item.id;
+                                            this_unit_selecter.addOption(item);
+                                            if (i===0){
+                                                this_unit_selecter.setValue(item.id,"silent");
+                                            }
+                                            i++;
+                                        }
+                                        /// if default value available
+                                        if (instance.getValue() === $(instance.$input).attr("data-default-value")){
+                                            let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
+                                            if (default_unit_id !== undefined){
+                                                this_unit_selecter.setValue(default_unit_id,"silent");
+                                            }
+                                        }
 
 
-                                });
+                                    });
+                                }
+
 
                             }
                             else{
@@ -1308,25 +1349,14 @@ altair_documents  = {
 
                             }
 
-                            Models.put_data_in_service($scope,item_info,this_service,function () {
-                                setTimeout(function () {
-                                    if (value !== ""){
-                                        this_service.find("[name='quantity[]']").focus().select();
-                                    }
+                            if (!new_created){
+                                put_data($scope,item_info,this_service,value);
+                                console.log('put');
+                            }
 
-                                    if ($scope.document_sub_type === "sale" || $scope.document_sub_type === "cash_bill" || $scope.document_sub_type === "cash_sale_draft"){
-                                        if (true){
-                                            setTimeout(function () {
-                                                invoice_calculation.calculation();
-                                            },500);
-                                        }
 
-                                    }
-
-                                },200);
-
-                            });
                         }
+
 
                     }
                 },$scope);

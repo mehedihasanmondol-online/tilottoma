@@ -5,6 +5,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         parent_ids:[],
         element:".branch-item-finder",
         set_first:false,
+        create:false,
         find_user_id:true,
         stock_required:false,
         initial_load:true,
@@ -25,6 +26,19 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
             items:[],
             skip:[]
         };
+    }
+
+    let create = false;
+    if (default_options.create){
+        create = function(input) {
+            let new_item = Models.demo_item();
+            new_item.name = input;
+            new_item.label = input;
+            new_item.value = input;
+            new_item.created = true;
+            new_item.branch_item_id = input;
+            return new_item;
+        }
     }
 
     function search(that,keyword,call_back=function () {},default_item_id=null,refresh=true){
@@ -135,6 +149,7 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
             searchField: default_options.searchField,
             defaultSearchField:default_options.defaultSearchField,
             dropDownAnimation:default_options.dropDownAnimation,
+            create,
             onChange:function(value){
                 if (value === ""){
                     if (Models.get_list_from_selectize(this).length <= 1){

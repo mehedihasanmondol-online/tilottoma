@@ -79,6 +79,34 @@
             $request_instance = new Item();
             return $request_instance->add()->conclusion();
         }
+
+        function add_item_from_document($item_name){
+            $request_instance = new Item();
+            $_REQUEST['active'] = 1;
+            $_REQUEST['item_name'] = $item_name;
+            $_REQUEST['selling_price'] = 1;
+            $_REQUEST['item_unit'] = 'Pcs';
+            $_REQUEST['permission_branches'] = array($request_instance->assistant->client->logged_branch_id());
+            $result = $request_instance->add()->conclusion();
+            if ($result['status']){
+                $branch_item_instance = new BranchItem($request_instance->assistant->crud->connection);
+                $branch_item_instance->update_properties($result['item_id'],$request_instance->assistant->client->logged_branch_id());
+                if (!$branch_item_instance->branch_item_id){
+                    $result['status'] = 0;
+                }
+                else{
+                    $branch_items = $branch_item_instance->estimate_branch_items(array("branch_item_ids"=>array($branch_item_instance->branch_item_id)),1);
+                    if ($branch_items->data){
+                        $result['data'] = $branch_items->data[0];
+                        $result['status'] = 1;
+                    }
+                    else{
+                        $result['status'] = 0;
+                    }
+                }
+            }
+            return $result;
+        }
         public function payment(){
             return (new Payment())->add()->conclusion();
         }
