@@ -28,6 +28,7 @@ class Sale
     public $receiver_id = "";
     public $sales_coordinator_ids = array();
     public $edit_sale_info;
+    public $sale_person = "";
 
     public function __construct($connection = null)
     {
@@ -302,6 +303,7 @@ class Sale
         $rules = [
             'issue_date' => 'required|date',
             'receiver_id' => 'required',
+            'sale_person' => 'required',
             'type_option' => 'required',
             'document_type' => 'required',
             'due_day' => 'integer|positive_number',
@@ -592,6 +594,7 @@ class Sale
         $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
+        $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
@@ -607,14 +610,16 @@ class Sale
 
         return true;
     }
+
     public function sale_person_record(){
-        $customer_instance = new Customer($this->assistant->crud->connection);
-        $customer_instance->update_config_properties($this->receiver_id);
-        if ($customer_instance->sale_person){
+        if ($this->sale_person){
             $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
-            $sale_record_instance->user_id = $customer_instance->sale_person;
+            $sale_record_instance->user_id = $this->sale_person;
             $sale_record_instance->document_id = $this->document_id;
             $sale_record_instance->create();
+        }
+        else{
+            throw new Exception("Sale person undefined");
         }
         return true;
     }
@@ -748,11 +753,13 @@ class Sale
 
         return $debugger_instance;
     }
+
     public function edit_form_data_validation(){
         $debugger_instance = new Debugger();
         $validation_instance = new DataValidator();
         $rules = [
             'document_id' => 'required',
+            'sale_person' => 'required',
             'labor_cost' => 'numeric|positive_number',
             'transport_cost' => 'numeric|positive_number',
         ];
@@ -774,6 +781,7 @@ class Sale
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
+        $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
         $this->total_labor_cost = $_REQUEST['labor_cost'] ?? $this->total_labor_cost;
         $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
@@ -827,6 +835,12 @@ class Sale
 
         return $accounts_manager_instance->execute();
     }
+    public function edit_sale_person(){
+        $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
+        $sale_record_instance->user_id = $this->sale_person;
+        $sale_record_instance->document_id = $this->document_id;
+        $sale_record_instance->update();
+    }
 
     public function edit_basic(){
         return $this->assistant->crud->modifier("invoice_sales","where document_id = :document_id",array(
@@ -870,7 +884,7 @@ class Sale
 
                 $this->assistant->crud->connection = $transaction->connection;
 
-
+                $this->edit_sale_person();
                 /// update invoice sale information
                 $this->edit_basic();
 

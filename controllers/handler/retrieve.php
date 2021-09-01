@@ -259,7 +259,8 @@
                 $request_instance = new Admin();
                 $result = $request_instance->estimate_admins(array(
                     "search_keyword" => $keyword,
-                    "user_ids" => $_REQUEST['controller_ids'] ?? ''
+                    "user_ids" => $_REQUEST['controller_ids'] ?? '',
+                    "designation" => $_REQUEST['designation'] ?? '',
                 ),100,$skip)->conclusion();
             }
             return $result;

@@ -507,7 +507,7 @@
                     <div class="uk-width-medium-1-2 uk-margin-top">
                         <table class="uk-table">
                             <tr>
-                                <td>Item value:</td>
+                                <td>Product value:</td>
                                 <td class="uk-text-right">{{actual_total_price}} {{currency}}</td>
                             </tr>
                             {{#ifCond software_info.invoice_bill_options.vat '==' 1}}
@@ -554,7 +554,7 @@
                             {{#ifCond discount '>' 0}}
                             <tr>
                                 <td>Discount:</td>
-                                <td class="uk-text-right">{{discount}} {{currency}}</td>
+                                <td class="uk-text-right">{{flat_discount}} {{currency}}</td>
                             </tr>
                             {{/ifCond}}
 
@@ -1124,7 +1124,7 @@
             <hr class="md-hr">
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-3">
-                    <label>Serial number</label>
+                    <label>Invoice serial no.</label>
                     <input name="memo_number" class="md-input">
                 </div>
                 <div class="uk-width-medium-1-3">
@@ -1158,11 +1158,25 @@
                 <div class="uk-width-medium-1-2">
                     <input type="file" class="multiple-file-uploader" name="image[]" accept="image/*" multiple>
                 </div>
-                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator">
-                    <select class="sales-person-selectize" name="coordinator[]" multiple>
-                        <option value="">Coordinator</option>
-                    </select>
+                <div class="uk-width-medium-1-2">
+                    <div class="uk-grid" data-uk-grid-margin="">
+                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Sale person">
+                            <select class="sales-person-selectize" name="sale_person">
+                                <option value="">Sale person</option>
+                            </select>
+                        </div>
+
+                        <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
+                            <select class="coordinator-selectize" name="coordinator[]" multiple>
+                                <option value="">Coordinator</option>
+                            </select>
+                        </div>
+
+
+                    </div>
                 </div>
+
+
 
 
             </div>
@@ -1193,7 +1207,7 @@
         <div class="md-card-content large-padding" id="invoice-edit-form-content">
             <div class="uk-grid" data-uk-grid-margin>
                 <div class="uk-width-medium-1-3">
-                    <label>Serial number</label>
+                    <label>Invoice serial no.</label>
                     <input name="memo_number" class="md-input" value="{{memo_number}}">
                 </div>
                 <div class="uk-width-medium-1-3">
@@ -1205,8 +1219,13 @@
                     <label>Labor cost</label>
                     <input name="labor_cost" class="md-input" value="{{total_labor_cost}}">
                 </div>
-                <div class="uk-width-medium-1-1" data-uk-tooltip="" title="Coordinator">
-                    <select class="sales-person-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
+                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator">
+                    <select class="sales-person-selectize" name="sale_person"  data-default-value="{{sale_person_id}}">
+                        <option value="">Sale person</option>
+                    </select>
+                </div>
+                <div class="uk-width-medium-1-2" data-uk-tooltip="" title="Coordinator">
+                    <select class="coordinator-selectize" name="coordinator[]" multiple data-default-value="{{coordinator_ids}}">
                         <option value="">Coordinator</option>
                     </select>
                 </div>
@@ -1283,9 +1302,9 @@
         </div>
         <div class="uk-width-medium-9-10">
             <div class="uk-grid uk-grid-small" data-uk-grid-margin>
-                <div class="uk-width-medium-3-10" >
+                <div class="uk-width-medium-4-10" data-uk-tooltip="" title="Producct">
                     <select type="text" class="document-service-name branch-item-finder" name="branch_item_id[]" >
-                        <option value="">Item</option>
+                        <option value="">Product</option>
 
                     </select>
                 </div>
@@ -1299,7 +1318,7 @@
                     <label>Quantity</label>
                     <input type="tel" class="md-input" name="quantity[]" />
                 </div>
-                <div class="uk-width-medium-2-10">
+                <div class="uk-width-medium-1-10">
                     <label>Rate</label>
                     <input type="tel" class="md-input" name="rate[]" >
                 </div>

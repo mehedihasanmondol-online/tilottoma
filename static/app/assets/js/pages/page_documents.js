@@ -1109,12 +1109,21 @@ altair_documents  = {
                 'default': 'Support document image',
             }
         });
+
         let $rootScope = $scope.root;
+        Models.controller_finder($http,$rootScope,{
+            element:".coordinator-selectize",
+            controller_type:'admin',
+            designation:'coordinator',
+            multiple:true
+        });
+
         Models.controller_finder($http,$rootScope,{
             element:".sales-person-selectize",
             controller_type:'admin',
-            multiple:true
+            designation:'sale person',
         });
+
 
 
         let item_value_set = false;
@@ -1956,9 +1965,16 @@ altair_documents  = {
                         if ($scope.document_sub_type == 'sale'){
                             let $rootScope = $scope.root;
                             Models.controller_finder($http,$rootScope,{
+                                element:".coordinator-selectize",
+                                controller_type:'admin',
+                                designation:'coordinator',
+                                multiple:true
+                            });
+
+                            Models.controller_finder($http,$rootScope,{
                                 element:".sales-person-selectize",
                                 controller_type:'admin',
-                                multiple:true
+                                designation:'sale person',
                             });
                         }
                         if ($scope.document_sub_type === 'delivery_challan'){

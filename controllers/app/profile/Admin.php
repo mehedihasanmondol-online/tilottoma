@@ -79,6 +79,7 @@ class Admin extends Profile
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
         $search_keyword = $requirement['search_keyword'] ?? '';
+        $designation = $requirement['designation'] ?? '';
         $search_keyword = trim($search_keyword);
         $user_ids = $requirement['user_ids'] ?? '';
         if (gettype($user_ids) != 'array'){
@@ -87,13 +88,14 @@ class Admin extends Profile
         $user_ids = $array_instance->remove_empty_elements($user_ids);
 
         $sql = " left join profiles on profiles.user_id = admins.user_id  
-                 where profiles.active = :active and 
-                (
-                profiles.name like :name_keyword or 
-                profiles.mobile like :mobile_keyword or 
-                profiles.member_id like :member_keyword 
-                ) 
-                ";
+        left join tags as designation_tag on designation_tag.id = admins.designation 
+         where profiles.active = :active and 
+        (
+        profiles.name like :name_keyword or 
+        profiles.mobile like :mobile_keyword or 
+        profiles.member_id like :member_keyword 
+        ) 
+        ";
 
 
         $sql_data = array(
@@ -107,6 +109,12 @@ class Admin extends Profile
             $join_user_ids = $this->assistant->crud->sql_in_maker($user_ids);
             $sql .= " and admins.user_id in($join_user_ids) ";
         }
+
+        if ($designation){
+            $sql .= " and designation_tag.tag like :designation ";
+            $sql_data[':designation'] = $designation;
+        }
+
 
         $sql .= " limit $skip,$limit ";
 
