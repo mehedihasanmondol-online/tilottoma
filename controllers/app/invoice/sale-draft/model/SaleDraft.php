@@ -44,6 +44,7 @@ class SaleDraftView extends SaleDraft {
         $this->grand_total = "invoice_draft_sales.grand_total";
         $this->issue_date = "invoice_draft_sales.issue_date";
         $this->memo_number = "invoice_draft_sales.memo_number";
+        $this->challan_number = "invoice_draft_sales.challan_number";
         $this->net_payable_amount = "invoice_draft_sales.net_payable_amount";
         $this->note = "invoice_draft_sales.note";
         $this->round_amount = "invoice_draft_sales.round_amount";
