@@ -26,6 +26,7 @@ class SaleDraftEdit
     public $item_units = array();
     public $promotion_rules = array();
     public $receiver_id = "";
+    public $sale_person = "";
     public $sales_coordinator_ids = array();
     public $edit_sale_info;
 
@@ -43,6 +44,7 @@ class SaleDraftEdit
         $rules = [
             'issue_date' => 'required|date',
             'receiver_id' => 'required',
+            'sale_person' => 'required',
             'document_id' => 'required',
             'type_option' => 'required',
             'document_type' => 'required',
@@ -335,6 +337,7 @@ class SaleDraftEdit
         $this->due_day = $_REQUEST['due_day'] ?? $this->due_day;
         $this->due_day = empty($this->due_day) ? 0 : $this->due_day;
         $this->receiver_id = $_REQUEST['receiver_id'] ?? $this->receiver_id;
+        $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
         $this->discount = $_REQUEST['discount'] ?? $this->discount;
         $this->discount = empty($this->discount) ? 0 : $this->discount;
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
@@ -380,6 +383,12 @@ class SaleDraftEdit
         }
     }
 
+    public function edit_sale_person(){
+        $sale_record_instance = new SaleRecord($this->assistant->crud->connection);
+        $sale_record_instance->user_id = $this->sale_person;
+        $sale_record_instance->document_id = $this->document_id;
+        $sale_record_instance->update();
+    }
     public function edit_self(){
         return $this->assistant->crud->modifier("invoice_draft_sales","where document_id = :document_id",array(
             "updates" => $this->assistant->crud->prepare_insert_data($this->model,$this),

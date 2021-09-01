@@ -98,6 +98,7 @@ class SaleDraft extends Sale
 
         $columns = $this->assistant->crud->columns_by_model(new App\SaleDraft\Model\SaleDraftDocumentView());
         $sql = " left join documents on documents.document_id = invoice_draft_sales.document_id 
+        left join user_sales_records on user_sales_records.document_id = invoice_draft_sales.document_id 
         where invoice_draft_sales.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,
@@ -203,7 +204,7 @@ class SaleDraft extends Sale
                 //save draft items information
                 $this->save_draft_items();
 
-
+                $this->sale_person_record();
                 // save document profs
                 $image_upload = $this->save_images();
                 if (!$image_upload->status){
