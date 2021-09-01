@@ -128,16 +128,12 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
 
                             $scope.table_columns_format = [
                                 {
-                                    label:"name",
-                                    name:"Company name"
-                                },
-                                {
                                     label:"contact_person",
                                     name:"Contact person"
                                 },
                                 {
-                                    label:"sale_person",
-                                    name:"Sales person"
+                                    label:"name",
+                                    name:"Company name"
                                 },
 
                                 {
@@ -147,10 +143,6 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 {
                                     label:"mobile",
                                     name:"Mobile"
-                                },
-                                {
-                                    label:"location",
-                                    name:"Location"
                                 },
 
 
