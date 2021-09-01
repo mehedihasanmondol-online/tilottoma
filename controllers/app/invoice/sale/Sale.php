@@ -600,6 +600,7 @@ class Sale
         $this->discount_type = $_REQUEST['discount_type'] ?? $this->discount_type;
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+        $this->challan_number = $_REQUEST['challan_number'] ?? $this->challan_number;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
         $this->total_labor_cost = $_REQUEST['labor_cost'] ?? $this->total_labor_cost;
         $this->total_labor_cost = empty($this->total_labor_cost) ? 0 : $this->total_labor_cost;
@@ -780,6 +781,7 @@ class Sale
     public function edit_form_data_collection(){
         $this->note = $_REQUEST['note'] ?? $this->note;
         $this->memo_number = $_REQUEST['memo_number'] ?? $this->memo_number;
+        $this->challan_number = $_REQUEST['challan_number'] ?? $this->challan_number;
         $this->document_id = $_REQUEST['document_id'] ?? $this->document_id;
         $this->sale_person = $_REQUEST['sale_person'] ?? $this->sale_person;
         $this->sales_coordinator_ids = $_REQUEST['coordinator'] ?? $this->sales_coordinator_ids;
@@ -850,7 +852,8 @@ class Sale
                 "total_labor_cost" => $this->total_labor_cost,
                 "total_transport_cost" => $this->total_transport_cost,
                 "note" => $this->note,
-                "memo_number" => $this->memo_number
+                "memo_number" => $this->memo_number,
+                "challan_number" => $this->challan_number,
             ),
             "condition_data" => array(
                 ":document_id" => $this->document_id

@@ -42,6 +42,7 @@ trait SaleTrait{
     public $total_cancel_amount = "";
     public $deliverable = "";
     public $bonus_total = "";
+    public $challan_number = "";
 }
 class Sale
 {
@@ -75,6 +76,7 @@ class SaleView extends Sale {
         $this->grand_total = "invoice_sales.grand_total";
         $this->issue_date = "invoice_sales.issue_date";
         $this->memo_number = "invoice_sales.memo_number";
+        $this->challan_number = "invoice_sales.challan_number";
         $this->net_payable_amount = "invoice_sales.net_payable_amount";
         $this->note = "invoice_sales.note";
         $this->round_amount = "invoice_sales.round_amount";
