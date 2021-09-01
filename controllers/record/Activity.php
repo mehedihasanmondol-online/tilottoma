@@ -27,42 +27,16 @@ class Activity
 
     }
 
-    public function get_icon($id){
+    public function get_icon($action){
         $icon_list = array(
-            "system_designer" => "manage_accounts",
-            "admin" =>"account_circle",
-            "worker" =>"account_circle",
-            "seller" =>"account_circle",
-            "item" =>"info",
-            "vendor" =>"perm_contact_calendar",
-            "raw_item" =>"info",
-            "batch" =>"info",
-            "document" =>"receipt",
-            "bank_cash" =>"info",
-            "branch" =>"info",
-            "customer" =>"people",
-            "transport" =>"info",
-            "special_item" =>"info",
-            "branch_item" =>"info",
-            "map_source" =>"info",
-            "customer_vendor_item" =>"info",
-            "recognition_slip" =>"info",
-            "customer_controller" =>"info",
-            "courier" =>"info",
-            "drug" =>"info",
-            "delivery_center" =>"info",
-            "showroom" =>"info",
-            "factory" =>"info",
-            "warehouse" =>"info",
-            "office" =>"info",
+            "add" => "add_circle_outline",
+            "edit" => "create",
+            "delete" => "delete",
+            "payment" => "credit_card",
+            "check" => "rule",
         );
-        $id_information_instance = new IdInformation();
-        $id_type_name = "";
-        if (strlen($id) == 66){
-            $id_type_name = $id_information_instance->id_type_name($id);
 
-        }
-        return $icon_list[$id_type_name] ?? 'info';
+        return $icon_list[$action] ?? 'info';
     }
 
     public function get_list($requirement=array(),$limit=0,$skip=0){
@@ -91,7 +65,7 @@ class Activity
 
         foreach ($debugger->data as $index => $item){
             $debugger->data[$index]['time'] = $this->assistant->time->text_date_time("d, F, Y H:i A",$item['time']);
-            $debugger->data[$index]['icon'] = $this->get_icon($item['affected_id']);
+            $debugger->data[$index]['icon'] = $this->get_icon($item['action']);
         }
 
         $debugger->status = 1;

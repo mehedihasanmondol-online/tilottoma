@@ -13,7 +13,7 @@ class InvoiceType implements DocumentTypeMeta
     {
         $this->set_document_meta("Invoice",1,"invoice");
 
-        $this->add_document_option("Invoice",1,"sale",( new SaleInvoiceOption())->options);
+        $this->add_document_option("Sale",1,"sale",( new SaleInvoiceOption())->options);
 //        $this->add_document_option("Sales return",2,"return",(new SaleReturnOption())->options);
 //        $this->add_document_option("Delivery challan",3,"challan",(new DelivleryChallanOption())->options);
 //        $this->add_document_option("Change",4,"change",(new DeliveryChangeOption())->options);

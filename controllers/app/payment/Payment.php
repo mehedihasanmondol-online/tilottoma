@@ -278,10 +278,10 @@ class Payment
 
 
                 if ($this->reconciliation_payment){
-                    $this->save_activity($this->document_id,"request");
+                    $this->save_activity($this->document_id,"payment_request");
                 }
                 else{
-                    $this->save_activity($this->document_id,"add");
+                    $this->save_activity($this->document_id,"payment");
                 }
 
 
@@ -399,10 +399,10 @@ class Payment
 
 
                 if ($this->edit_status == 3){
-                    $this->save_activity($this->document_id,"cancel");
+                    $this->save_activity($this->document_id,"payment_cancel");
                 }
                 else{
-                    $this->save_activity($this->document_id,"add");
+                    $this->save_activity($this->document_id,"payment");
                 }
 
 
