@@ -137,7 +137,12 @@ class Setting
             'type'                  => 'required',
             'value'                 => 'required',
         ];
+        if (($_REQUEST['type'] ?? '') == "software_invoice_delete_hour"){
+            $rules['value'] = 'required|integer|positive_number';
+        }
+
         $rules = array_merge($rules,$update_rules);
+
 
         $validation = $validation_instance->validate($rules);
         if (!$validation->status){
@@ -217,6 +222,14 @@ class Setting
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
                 $this->assign();
+
+                /// cron delete and add for invoice auto delete
+                if ($this->type == "software_invoice_delete_hour" and (new Server())->is_online_host()){
+                    $cron_command = 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/auto-invoice-delete.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"';
+                    $cron_manager = new CronManager();
+                    $cron_manager->cron_delete($cron_command);
+                    $cron_manager->cron_add($cron_command,array("hour" => $this->value));
+                }
                 if ($this->file){
                     $debugger_instance->add_property("file",$this->file);
                 }
