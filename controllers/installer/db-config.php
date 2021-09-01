@@ -14,8 +14,8 @@
 
     class online_test_db{
 	    public $db_host = "localhost";
-	    public $db_name = "admin_tilottoma";
-	    public $db_user_name = "admin_tilottoma";
+	    public $db_name = "dsd";
+	    public $db_user_name = "dfdf";
 	    public $db_password = "mXCkfUm62C";
     }
 
@@ -27,11 +27,12 @@
 	    public $db_user_name = "root";
 	    public $db_password = "";
     }
+
     class latest_db_for_schema_update{
 	    public $db_host = "localhost";
-	    public $db_name = "admin_royal_group_ltd_schema_updater";
-	    public $db_user_name = "admin_royal_sch";
-	    public $db_password = "kbOJTwt7oS";
+	    public $db_name = "admin_tilottoma_schema_updater";
+	    public $db_user_name = "admin_tilott_scp";
+	    public $db_password = "62pO7KPmAE";
     }
 
     class format_db{
