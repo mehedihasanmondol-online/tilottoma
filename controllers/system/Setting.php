@@ -135,7 +135,7 @@ class Setting
         $validation_instance = new DataValidator();
         $rules = [
             'type'                  => 'required',
-            'value'                 => 'required',
+//            'value'                 => 'required',
         ];
         if (($_REQUEST['type'] ?? '') == "software_invoice_delete_hour"){
             $rules['value'] = 'required|integer|positive_number';

@@ -65,7 +65,7 @@ class Sale
     public function get_sale_document($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\Sale\Model\SaleDocumentView());
         $sql = " left join documents on documents.document_id = invoice_sales.document_id 
-        
+        left join branches on branches.branch_id = documents.branch_id 
         left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
         
         left join checked_documents on checked_documents.document_id = invoice_sales.document_id 

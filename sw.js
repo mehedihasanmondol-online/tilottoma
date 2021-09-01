@@ -1,4 +1,4 @@
-let AppVersion = 'tilottoma-0.1';
+let AppVersion = 'tilottoma-0.2';
 let assets = [
     "templates/app/pages/offline.html",
     "static/app/assets/img/default/no-image.png",
