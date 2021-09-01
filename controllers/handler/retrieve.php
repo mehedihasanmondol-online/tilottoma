@@ -96,7 +96,7 @@
             );
 
             // compress css and js
-            $other = new other($this->common->connection);
+            $other = new other();
             $result = $other->compress();
             if (!$result['status']){
                 $return_object['errors'][] = "Compress failed!";

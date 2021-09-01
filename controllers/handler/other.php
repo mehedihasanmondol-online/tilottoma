@@ -77,26 +77,26 @@ class other{
         );
 
         $css_source_list = array(
-            project_root."static/app/bower_components/uikit/css/uikit.almost-flat.min.css",
-            project_root."static/app/assets/css/main.css",
-            project_root."static/app/assets/css/themes/themes_combined.min.css",
-            project_root."static/app/assets/css/login_page.min.css",
-            project_root."static/app/assets/css/print.css",
-            project_root."static/app/assets/css/style.css"
+            PROJECT_ROOT."static/app/bower_components/uikit/css/uikit.almost-flat.min.css",
+            PROJECT_ROOT."static/app/assets/css/main.css",
+            PROJECT_ROOT."static/app/assets/css/themes/themes_combined.min.css",
+            PROJECT_ROOT."static/app/assets/css/login_page.min.css",
+            PROJECT_ROOT."static/app/assets/css/print.css",
+            PROJECT_ROOT."static/app/assets/css/style.css"
         );
         $js_source_list = array(
-            project_root."static/app/assets/js/angular.min.js",
-            project_root."static/app/assets/js/angular-route.min.js",
-            project_root."static/app/assets/js/angular-sanitize.min.js",
-            project_root."static/app/assets/js/common.min.js",
-            project_root."static/app/assets/js/js_jquery.scrollTo-min.js",
-            project_root."static/app/assets/js/uikit_custom.js",
-            project_root."static/app/assets/js/altair_admin_common.js",
-            project_root."static/app/assets/js/custom/uikit_fileinput.min.js",
-            project_root."static/app/bower_components/jquery-ui/jquery-ui.min.js",
-            project_root."static/app/assets/js/functions.js",
-            project_root."static/app/assets/js/custom.js",
-            project_root."static/app/assets/js/app.js",
+            PROJECT_ROOT."static/app/assets/js/angular.min.js",
+            PROJECT_ROOT."static/app/assets/js/angular-route.min.js",
+            PROJECT_ROOT."static/app/assets/js/angular-sanitize.min.js",
+            PROJECT_ROOT."static/app/assets/js/common.min.js",
+            PROJECT_ROOT."static/app/assets/js/js_jquery.scrollTo-min.js",
+            PROJECT_ROOT."static/app/assets/js/uikit_custom.js",
+            PROJECT_ROOT."static/app/assets/js/altair_admin_common.js",
+            PROJECT_ROOT."static/app/assets/js/custom/uikit_fileinput.min.js",
+            PROJECT_ROOT."static/app/bower_components/jquery-ui/jquery-ui.min.js",
+            PROJECT_ROOT."static/app/assets/js/functions.js",
+            PROJECT_ROOT."static/app/assets/js/custom.js",
+            PROJECT_ROOT."static/app/assets/js/app.js",
         );
         // Css compress
         // Start with first css element
@@ -106,7 +106,7 @@ class other{
         foreach ($css_source_list as $item){
             $css_minifier->add($item);
         }
-        $css_save_path = project_root."static/app/assets/css/compress.min.css";
+        $css_save_path = PROJECT_ROOT."static/app/assets/css/compress.min.css";
         $status = $css_minifier->minify($css_save_path);
         if ($status){
             $return_object['messages'][] = "Css compress done";
@@ -123,7 +123,7 @@ class other{
         foreach ($js_source_list as $item){
             $js_minifier->add($item);
         }
-        $js_save_path = project_root."static/app/assets/js/compress.min.js";
+        $js_save_path = PROJECT_ROOT."static/app/assets/js/compress.min.js";
         $status = $js_minifier->minify($js_save_path);
         if ($status){
             $return_object['messages'][] = "Js compress done";
