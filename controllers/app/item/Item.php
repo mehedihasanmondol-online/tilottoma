@@ -625,4 +625,12 @@ class Item
         }
         return $debugger;
     }
+
+    public function item_selling_price_update($amount,$item_id){
+        return $this->assistant->crud->modifier("items","selling_price = :amount where item_id = :item_id",array(
+            ":amount" => $amount,
+            ":item_id" => $item_id,
+        ));
+
+    }
 }

@@ -85,7 +85,7 @@
             $_REQUEST['active'] = 1;
             $_REQUEST['item_name'] = $item_name;
             $_REQUEST['selling_price'] = 1;
-            $_REQUEST['item_unit'] = 'Pcs';
+            $_REQUEST['item_unit'] = 'PCS';
             $_REQUEST['permission_branches'] = array($request_instance->assistant->client->logged_branch_id());
             $result = $request_instance->add()->conclusion();
             if ($result['status']){

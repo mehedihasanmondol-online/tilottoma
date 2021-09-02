@@ -676,6 +676,13 @@ class Sale
         }
         return true;
     }
+    public function update_items_selling_price(){
+        $item_instance = new Item($this->assistant->crud->connection);
+        foreach ($this->items as $item){
+            $item_instance->item_selling_price_update($item['rate'],$item['item_id']);
+        }
+        return true;
+    }
     public function save_coordinators(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         foreach ($this->sales_coordinator_ids as $coordinator_id){
@@ -718,6 +725,9 @@ class Sale
                 //save invoice items information
                 $this->save_sale_items();
 
+                //update selling price
+                $this->update_items_selling_price();
+
                 /// sale person  record
                 $this->sale_person_record();
 
@@ -755,6 +765,15 @@ class Sale
         if ($debugger_instance->status){
 
             $debugger_instance->data = $this->get_basic($this->document_id);
+            $price_updates = array();
+            foreach ($this->items as $item){
+                $price_updates[] = array(
+                    "selling_price" => $item['rate'],
+                    "branch_item_id" => $item['branch_item_id']
+                );
+            }
+
+            $debugger_instance->add_property('price_updates',$price_updates);
         }
 
         return $debugger_instance;

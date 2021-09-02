@@ -4631,6 +4631,34 @@ Models.update_stocks = function($rootScope,stock_updates){
     }
 
 };
+Models.update_price = function($rootScope,price_updates){
+    /// update price by last price updates from response data
+    let key_data = $rootScope['branch_item'];
+    if (key_data !== undefined){
+        let items = key_data.items;
+        if (price_updates === undefined){
+            Models.notify("Price updates data undefined");
+        }
+        if (items !== undefined){
+            if (price_updates !== undefined){
+                for (let price of price_updates){
+                    let branch_item_id = price.branch_item_id;
+                    let update_amount = price.selling_price;
+                    let item_index = Models.find_index(items,"branch_item_id",branch_item_id);
+                    if (item_index !== -1){
+                        items[item_index].selling_price = update_amount;
+                    }
+                    else{
+                        // Models.notify("Item  not found of ");
+                    }
+                }
+            }
+
+
+        }
+    }
+
+};
 
 Models.date_type_selectize = function(){
     Models.custom_selectize(".date-type-selectize",{

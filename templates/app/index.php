@@ -45,7 +45,7 @@
     $browser_name = $client_instance->getBrowser()['name'];
     $compress = 1;
     $local_servers = array(
-        "accounting-inventory.com",
+        "tilottoma-localhost.com",
         "localhost",
     );
 //    if (strlen($common->index_number_in_list($local_servers,$server_name)) and $browser_name == "Mozilla Firefox"){
