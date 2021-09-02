@@ -21,7 +21,7 @@
     </div>
     <div class="md-list-outside-inner">
         <ul class="md-list md-list-outside documents_list">
-            <li ng-repeat="document in rows" data-uk-tooltip="" title="((document.memo_number | if : 'Memo:'+document.memo_number : undefined : '')) ((document.issue_time | if : 'IDate:'+document.issue_time : undefined : ''))">
+            <li ng-repeat="document in rows">
                 <a href="#" class="md-list-content ((document.type_option | if : 'document-edit' : '21' : '')) ((document.type_option | if : 'document-edit' : 'stock_recognition_draft' : ''))" data-document-id="((document.document_id))" data-id="((document.document_id))" data-document-row-id="((document.id))">
 
                     <span class="md-list-heading uk-text-truncate">((document.member_id))
