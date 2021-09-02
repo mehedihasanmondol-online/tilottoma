@@ -71,14 +71,22 @@ class ImportItem
     }
 
     public function save_items(){
-        $item_instance = new Item();
+        $debugger = new Debugger();
+        $item_instance = new Item($this->assistant->crud->connection);
         foreach ($this->items as $index => $item){
             $_REQUEST['item_name'] = $item['name'];
             $_REQUEST['active'] = $item['active'];
             $_REQUEST['item_unit'] = $item['size'];
             $_REQUEST['selling_price'] = $item['selling_price'];
-            $item_instance->add();
+            $save_item = $item_instance->add();
+            if (!$save_item->status){
+                $debugger->merge_issues_from_other($save_item);
+            }
         }
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+        }
+        return $debugger;
     }
     public function add(){
         $debugger_instance = new Debugger();
@@ -99,7 +107,11 @@ class ImportItem
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
-                $this->save_items();
+                $save = $this->save_items();
+                if (!$save->status){
+                    $debugger_instance->merge_issues_from_other($save);
+                }
+
                 if (!$debugger_instance->issue_found()){
                     $debugger_instance->add_message('import done');
                     $debugger_instance->status = 1;

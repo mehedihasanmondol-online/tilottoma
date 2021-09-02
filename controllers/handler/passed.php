@@ -52,6 +52,11 @@
 
         }
 
+        function import_customers(){
+            return (new ImportCustomer())->add()->conclusion();
+
+        }
+
 
         function add_map_source($source_type,$check_exist=false){
 
