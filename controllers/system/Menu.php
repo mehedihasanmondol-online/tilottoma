@@ -1474,6 +1474,21 @@ class Menu
 
 
 
+            array(
+                "id" => 157,
+                "menu_name" => "Setting",
+                "parent_id" => 0,
+                "link" => "invoice-settings",
+                "icon" => "<i class='material-icons'>settings</i>",
+                "active" => 1,
+                "menu_type" => "single",
+                "system_designer" => 1,
+                "system_admin" => 1,
+                "admin" => 1,
+                "teacher" => 1,
+                "student" => 1,
+
+            ),
 
             array(
                 "id" => 1,
@@ -1490,21 +1505,7 @@ class Menu
                 "student" => 1,
 
             ),
-            array(
-                "id" => 157,
-                "menu_name" => "Setting",
-                "parent_id" => 0,
-                "link" => "invoice-settings",
-                "icon" => "<i class='material-icons'>settings_applications</i>",
-                "active" => 1,
-                "menu_type" => "single",
-                "system_designer" => 1,
-                "system_admin" => 1,
-                "admin" => 1,
-                "teacher" => 1,
-                "student" => 1,
 
-            )
 
 
         );
