@@ -149,6 +149,11 @@ class Sale
                 $sale_document_custom_property_view->payment_switch = 0;
             }
 
+            /// net payable calculation
+            $sale_document->net_payable_amount -= $sale_document->total_paid_amount;
+            if ($sale_document->total_paid_amount > 0){
+                $sale_document_custom_property_view->payment_available = 1;
+            }
         }
 
 
