@@ -178,7 +178,7 @@ class Customer extends Profile
 
             $mobile_exist = parent::is_mobile_exist();
             if ($mobile_exist){
-                $debugger_instance->add_message("Mobile number already used");
+                $debugger_instance->add_message($this->mobile." Mobile number already used");
             }
             $image_upload = $this->save_images();
             if (!$image_upload->status){
@@ -243,7 +243,7 @@ class Customer extends Profile
 
             $mobile_exist = parent::is_mobile_exist();
             if ($mobile_exist){
-                $debugger_instance->add_message("Mobile number already used");
+                $debugger_instance->add_message($this->mobile." Mobile number already used");
             }
             $image_upload = $this->save_images();
             if (!$image_upload->status){

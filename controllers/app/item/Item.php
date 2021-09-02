@@ -228,14 +228,20 @@ class Item
             $this->form_data_collection();
 
 
+
             if ($this->is_barcode_exist()){
-                $debugger_instance->add_message("Barcode exist");
+                $debugger_instance->add_message($this->barcode." Barcode exist");
             }
+
+            if ($this->is_name_exist()){
+                $debugger_instance->add_message($this->name." Name exist");
+            }
+
             if ($this->is_code_exist()){
-                $debugger_instance->add_message("Code exist");
+                $debugger_instance->add_message($this->code." Code exist");
             }
             if ($this->is_model_number_exist()){
-                $debugger_instance->add_message("Model number exist");
+                $debugger_instance->add_message($this->model_number." Model number exist");
             }
             $image_upload = $this->save_images();
             if (!$image_upload->status){
@@ -481,6 +487,26 @@ class Item
         return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
 
     }
+    public function is_name_exist(){
+        if (!$this->name){
+            return false;
+        }
+        $sql = " where name = :name and active != :active ";
+
+        $sql_data = array(
+            ":name" => $this->name,
+            ":active" => 2,
+        );
+
+        /// editable is true name will be with not self item id
+        if ($this->item_id){
+            $sql .= " and item_id != :item_id";
+            $sql_data[":item_id"] = $this->item_id;
+        }
+        return $this->assistant->crud->retriever("items","id",$sql,$sql_data,false);
+
+    }
+    
     public function is_model_number_exist(){
         if (!$this->model_number){
             return false;

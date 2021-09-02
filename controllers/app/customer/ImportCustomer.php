@@ -125,11 +125,11 @@ class ImportCustomer
                 return $debugger_instance;
             }
             $this->file_parse();
-            $mobile_validation = $this->mobile_number_validation();
-            if (!$mobile_validation->status){
-                $debugger_instance->merge_issues_from_other($mobile_validation);
-                return $debugger_instance;
-            }
+//            $mobile_validation = $this->mobile_number_validation();
+//            if (!$mobile_validation->status){
+//                $debugger_instance->merge_issues_from_other($mobile_validation);
+//                return $debugger_instance;
+//            }
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){
                 $this->assistant->crud->connection = $transaction->connection;
