@@ -161,6 +161,7 @@ class Sale
         $document_action_instance->delete = 1;
         $document_action_instance->edit = 1;
         $document_action_instance->check = 1;
+        $document_action_instance->clone = 1;
         $maintainer_info = (new Document($this->assistant->crud->connection))->document_maintainer_info($sale_document->receiver_id,$sale_document->creator_id,$sale_document->check_user_id,$sale_document->sale_person_id);
         return array_merge($this->assistant->crud->object_vars_by_model(new \App\Sale\Model\SaleDocumentView(),$sale_document),
             get_object_vars($sale_document_custom_property_view),

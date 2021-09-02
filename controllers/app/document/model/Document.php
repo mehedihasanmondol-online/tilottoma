@@ -69,6 +69,7 @@ class DocumentAutoDeleteView extends Document {
 
 class DocumentActionSwitch{
     public $delete = 0;
+    public $clone = 0;
     public $edit = 0;
     public $cancel = 0;
     public $return = 0;
