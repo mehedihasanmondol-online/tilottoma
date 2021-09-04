@@ -2184,6 +2184,7 @@ Models.payment_form = function (payment_form_element,$http,$scope) {
         form_parent.addClass("uk-hidden");
     });
 
+
     $("#page_content").on("submit",".payment-form form",function (e) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -2203,7 +2204,7 @@ Models.payment_form = function (payment_form_element,$http,$scope) {
             return;
         }
 
-        Models.confirm(function () {
+        let form_action = function(){
             let other = {
                 form_name: this_form,
                 data: {
@@ -2251,6 +2252,17 @@ Models.payment_form = function (payment_form_element,$http,$scope) {
                 }
 
             },[],other,$scope);
-        })
+        };
+
+        let dialog_switch = Models.software_setting_by_key("invoice_collection_dialog",$scope.root);
+        if (dialog_switch){
+            Models.confirm(function () {
+                form_action();
+            })
+        }
+        else{
+            form_action();
+        }
+
     });
 };

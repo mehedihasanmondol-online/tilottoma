@@ -7,6 +7,7 @@ let $document_card,
     $invoice_add_btn,
     $invoice_edit_btn,
     $rootScope;
+
 altair_documents  = {
     init: function($http,$scope,copy_list_side_bar=function () {}) {
         $rootScope = $scope.root;
@@ -3316,14 +3317,26 @@ altair_documents  = {
                 }, 300);
             }
             else{
-                Models.confirm(function () {
+                let print_fn = function () {
                     // hide sidebar
                     altair_main_sidebar.hide_sidebar();
                     // wait for dialog to fully hide
                     setTimeout(function () {
                         window.print();
                     }, 300)
-                },"Do you want to print this?")
+                };
+
+                let dialog_switch = Models.software_setting_by_key("invoice_print_dialog",$scope.root);
+                if (dialog_switch){
+                    Models.confirm(function () {
+                        print_fn();
+                    },"Do you want to print this?")
+                }
+                else{
+                    print_fn();
+                }
+
+
             }
 
         })
