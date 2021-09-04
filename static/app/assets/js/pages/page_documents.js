@@ -159,6 +159,10 @@ altair_documents  = {
                     let template = $(".user-template").html();
                     let compile = Handlebars.compile(template)(user_info);
                     $(".user-info").html(compile);
+                    let sale_person_instance = Models.get_selectize_instance(".sales-person-selectize");
+                    if (sale_person_instance){
+                        sale_person_instance.setValue(user_info.sale_person_id)
+                    }
                     if (value === ""){
                         $(".user-info").html("");
                         $(".add-new-vendor-button").removeClass("uk-hidden");

@@ -4659,6 +4659,30 @@ Models.update_item = function($rootScope,item_updates){
     }
 
 };
+Models.update_customer = function($rootScope,update){
+    /// update item by last item updates from response data
+    let key_data = $rootScope['customer'];
+    if (key_data !== undefined){
+        let items = key_data.items;
+        if (update === undefined){
+            Models.notify("customer updates data undefined");
+            return ;
+        }
+        if (items !== undefined){
+            let user_id = update.customer_id;
+            let item_index = Models.find_index(items,"user_id",user_id);
+            if (item_index !== -1){
+                items[item_index].sale_person_id = update.sale_person_id;
+            }
+            else{
+                // Models.notify("user  not found of ");
+            }
+
+
+        }
+    }
+
+};
 
 Models.date_type_selectize = function(){
     Models.custom_selectize(".date-type-selectize",{

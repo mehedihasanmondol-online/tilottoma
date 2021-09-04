@@ -752,6 +752,10 @@ class Sale
                 // save coordinators record
                 $this->save_coordinators();
 
+                //update sale person of customer
+                $customer_instance = new Customer($this->assistant->crud->connection);
+                $customer_instance->sale_person_update($this->sale_person,$this->receiver_id);
+
 
                 /// save accounts entries
 //                $generate_accounts = $this->generate_accounts();
@@ -788,6 +792,10 @@ class Sale
             }
 
             $debugger_instance->add_property('item_updates',$item_updates);
+            $debugger_instance->add_property("customer_update",array(
+                "sale_person_id" => $this->sale_person,
+                "customer_id" => $this->receiver_id
+            ));
         }
 
         return $debugger_instance;

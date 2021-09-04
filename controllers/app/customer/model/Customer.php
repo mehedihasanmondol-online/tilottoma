@@ -76,6 +76,7 @@ class CustomerListSelectizeView extends Customer {
     public $member_id = "profiles.member_id";
     public $name = "profiles.name";
     public $mobile = "profiles.mobile";
+    public $sale_person_id = "customers.sale_person as sale_person_id";
 
     public function __construct()
     {
