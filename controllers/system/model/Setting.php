@@ -58,5 +58,7 @@ class SettingPropertyView{
     public $business_type_id = true;
     public $stock_business_type_id = true;
     public $is_main_domain = true;
-    public $invoice_delete_hour = true;
+    public $invoice_delete_time = true;
+    public $invoice_collection_dialog = true;
+    public $invoice_print_dialog = true;
 }

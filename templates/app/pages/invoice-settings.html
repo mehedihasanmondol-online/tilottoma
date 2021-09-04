@@ -15,11 +15,80 @@
                         </h3>
                     </div>
                     <div class="truncate-text">
-                        <form class="software-title" data-type="invoice_delete_hour">
+                        <form class="software-title" data-type="invoice_delete_time">
+                            <div class="uk-grid" data-uk-grid-margin style="min-height: 200px">
+                                <div class="uk-width-medium-5-10 parsley-row" data-uk-tooltip="" title="Day">
+                                    <select class="day-selectize" name="day" data-default-value="((software.invoice_delete_time.day))">
+                                        <option value="">Day</option>
+                                    </select>
+                                </div>
+                                <div class="uk-width-medium-5-10 parsley-row" data-uk-tooltip="" title="Hour" >
+                                    <select class="hour-selectize" name="hour" data-default-value="((software.invoice_delete_time.hour))">
+                                        <option value="">Hour</option>
+                                    </select>
+                                </div>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--- print confirmation dialog -->
+        <div>
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Invoice print confirmation dialog box
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Invoice print dialog
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-company-name" data-type="invoice_print_dialog">
                             <div class="uk-grid" data-uk-grid-margin>
                                 <div class="uk-width-medium-10-10 parsley-row">
-                                    <label>Hour</label>
-                                    <input class="md-input" type="text" name="invoice_delete_hour" required value="((software.invoice_delete_hour))">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_print_dialog" checked data-switchery id="invoice_print_dialog_active" name="active" value="1">
+                                        <input type="checkbox" ng-if="!software.invoice_print_dialog" data-switchery id="invoice_print_dialog_active" name="active" value="1">
+                                        <label for="invoice_print_dialog_active" class="inline-label">Active</label>
+                                    </div>
+                                    <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--- collection confirmation dialog -->
+        <div>
+            <div class="md-card md-card-hover md-card-overlay">
+                <div class="md-card-content truncate-text">
+                    Invoice collection confirmation dialog box
+                </div>
+                <div class="md-card-overlay-content">
+                    <div class="uk-clearfix md-card-overlay-header">
+                        <i class="md-icon md-icon material-icons md-card-overlay-toggler">&#xE5D4;</i>
+                        <h3>
+                            Invoice collection dialog
+                        </h3>
+                    </div>
+                    <div class="truncate-text">
+                        <form class="software-company-name" data-type="invoice_collection_dialog">
+                            <div class="uk-grid" data-uk-grid-margin>
+                                <div class="uk-width-medium-10-10 parsley-row">
+                                    <div class="uk-form-row">
+                                        <input type="checkbox" ng-if="software.invoice_collection_dialog" checked data-switchery id="invoice_collection_dialog_active" name="active" value="1">
+                                        <input type="checkbox" ng-if="!software.invoice_collection_dialog" data-switchery id="invoice_collection_dialog_active" name="active" value="1">
+                                        <label for="invoice_collection_dialog_active" class="inline-label">Active</label>
+                                    </div>
                                     <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
                                 </div>
                             </div>
@@ -30,4 +99,6 @@
         </div>
 
     </div>
+
+
 </div>

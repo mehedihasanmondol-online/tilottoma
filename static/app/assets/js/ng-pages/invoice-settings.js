@@ -7,6 +7,22 @@ app.register.controller("invoice_settings",['$scope','$http','$rootScope','servi
         if (!$scope.is_main_domain){
             $scope.is_sub_domain = true;
         }
+        $scope.days = [];
+        $scope.hours = [];
+        for (let day = 0 ; day <= 31 ; day++){
+            $scope.days.push({
+                label:day,
+                value:day
+            });
+        }
+
+        for (let hour = 0 ; hour <= 23 ; hour++){
+            $scope.hours.push({
+                label:hour,
+                value:hour
+            });
+        }
+
         Models.request_sender($http,"get","software_info",function (data) {
             $scope.software = data;
             // console.log(data);
@@ -19,6 +35,23 @@ app.register.controller("invoice_settings",['$scope','$http','$rootScope','servi
                 },function () {
                     overlay.rearrange();
                 });
+
+                Models.custom_selectize(".day-selectize",{
+                    options:$scope.days,
+                    onInitialize:function () {
+                        this.setValue($(this.$input).attr('data-default-value') || 0);
+                    },
+                    onFocus:function () {
+                        // overlay.rearrange();
+                    }
+                });
+                Models.custom_selectize(".hour-selectize",{
+                    options:$scope.hours,
+                    onInitialize:function () {
+                        this.setValue($(this.$input).attr('data-default-value') || 0);
+                    }
+                });
+
 
             });
         });
@@ -34,6 +67,35 @@ app.register.controller("invoice_settings",['$scope','$http','$rootScope','servi
             let common_types = ["invoice_delete_hour"];
             let common_index = common_types.indexOf(form_type);
             if(common_index === -1){
+                let checkbox_available = this_form.find("[type='checkbox']").length;
+                if (checkbox_available){
+                    other.form_name = this_form;
+                    let active = 0;
+                    let status = this_form.find("[name='active']").prop("checked");
+                    if (status){
+                        active = 1;
+                    }
+                    let data = {
+                        type: "software_"+form_type,
+                        value: active,
+                    };
+                    other.data = data;
+                }
+                else if (form_type === 'invoice_delete_time'){
+                    other.form_name = this_form;
+                    let day = this_form.find("select[name='day']").val();
+                    let hour = this_form.find("select[name='hour']").val();
+                    let obj = {
+                        day,
+                        hour
+                    };
+                    let value = JSON.stringify(obj);
+                    let data = {
+                        type: "software_"+form_type,
+                        value: value,
+                    };
+                    other.data = data;
+                }
             }
             else{
                 let value = this_form.find("[name='"+form_type+"']").val();

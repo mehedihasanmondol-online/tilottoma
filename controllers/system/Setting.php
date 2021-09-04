@@ -30,7 +30,9 @@ class Setting
     public $stock_business_type_id = 11;
     public $assigned = 0;
     public $is_main_domain = 1;
-    public $invoice_delete_hour = 1;
+    public $invoice_delete_time;
+    public $invoice_print_dialog = 1;
+    public $invoice_collection_dialog = 1;
 
 
     public $file = "";
@@ -39,6 +41,17 @@ class Setting
     {
         $this->model = new System\Setting\Model\Setting();
         $this->assistant = new CommonAssistant($connection);
+
+        $this->construction_mode = array(
+            "active" => 0,
+            "date" => date("Y-m-d"),
+            "time" => date("H:i"),
+        );
+        $this->invoice_delete_time = array(
+            "day" => 0,
+            "hour" => 0
+        );
+
     }
 
     function update_property(){
@@ -137,9 +150,6 @@ class Setting
             'type'                  => 'required',
 //            'value'                 => 'required',
         ];
-        if (($_REQUEST['type'] ?? '') == "software_invoice_delete_hour"){
-            $rules['value'] = 'required|integer|positive_number';
-        }
 
         $rules = array_merge($rules,$update_rules);
 
@@ -224,12 +234,40 @@ class Setting
                 $this->assign();
 
                 /// cron delete and add for invoice auto delete
-                if ($this->type == "software_invoice_delete_hour" and (new Server())->is_online_host()){
+                if ($this->type == "software_invoice_delete_time" and (new Server())->is_online_host()){
                     $cron_command = 'curl -X GET https://'.$this->assistant->client->main_domain().'./controllers/cron/auto-invoice-delete.php -H "Cache-Control: no-cache, no-store, must-revalidate" -H "Pragma: no-cache" -H "Expires: 0"';
                     $cron_manager = new CronManager();
                     $cron_manager->cron_delete($cron_command);
                     if ($this->value){
-                        $cron_manager->cron_add($cron_command,array("minute" => $this->value));
+
+                        $value_decode = json_decode($this->value,true);
+                        $value_decode['day'] = empty($value_decode['day']) ? 0 : $value_decode['day'];
+                        $value_decode['hour'] = empty($value_decode['hour']) ? 0 : $value_decode['hour'];
+                        if ($value_decode['day'] or $value_decode['hour']){
+                            if ($value_decode['day'] == 1 ){
+                                $value_decode['day'] = "*";
+                            }
+                            elseif ($value_decode['day'] > 1){
+                                $value_decode['day'] = "*/".$value_decode['day'];
+                            }
+                            elseif ($value_decode['day'] < 1){
+                                if ($value_decode['hour'] == 1){
+                                    $value_decode['day'] = "*";
+                                    $value_decode['hour'] = "*";
+                                }
+                                elseif ($value_decode['hour'] > 1){
+                                    $value_decode['day'] = "*";
+                                    $value_decode['hour'] = "*/".$value_decode['hour'];
+                                }
+                            }
+
+                            $cron_manager->cron_add($cron_command,array(
+                                "hour" => $value_decode['hour'],
+                                "day" => $value_decode['day'],
+                                "minute" => 0,
+                            ));
+                        }
+
                     }
 
                 }

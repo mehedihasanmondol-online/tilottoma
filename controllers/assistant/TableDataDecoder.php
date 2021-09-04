@@ -20,10 +20,13 @@ class TableDataDecoder
             "multiple_branch",
             "pos",
             "invoice_delete_hour",
+            "invoice_collection_dialog",
+            "invoice_print_dialog",
             "about_page_default_price_plan",
         );
         $json_params = array(
             "construction_mode",
+            "invoice_delete_time",
             "referral_bonus",
             "sms",
             "invoice_bill_options",
