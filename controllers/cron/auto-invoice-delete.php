@@ -43,4 +43,9 @@
         $debugger->status = 1;
     }
 
-    print_r($debugger->conclusion());
+    $setting_instance->assistant->crud->creator("cron_reports",array(
+        "cron_type" => "invoice delete",
+        "time" => $setting_instance->assistant->time->current_time_stamp(),
+        "short_message" => json_encode($debugger->conclusion())
+    ));
+
