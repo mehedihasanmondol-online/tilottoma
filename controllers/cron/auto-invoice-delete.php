@@ -49,3 +49,4 @@
         "short_message" => json_encode($debugger->conclusion())
     ));
 
+    print_r($debugger->conclusion());

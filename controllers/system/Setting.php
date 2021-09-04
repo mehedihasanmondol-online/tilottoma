@@ -229,7 +229,7 @@ class Setting
                     $cron_manager = new CronManager();
                     $cron_manager->cron_delete($cron_command);
                     if ($this->value){
-                        $cron_manager->cron_add($cron_command,array("hour" => $this->value));
+                        $cron_manager->cron_add($cron_command,array("minute" => $this->value));
                     }
 
                 }
