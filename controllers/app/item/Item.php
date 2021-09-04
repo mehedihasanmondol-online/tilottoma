@@ -368,6 +368,7 @@ class Item
         $unit_instance->unit_amount = 1;
         $unit_instance->create();
         $this->default_unit_id = $unit_instance->id;
+        $this->sale_unit_id = $unit_instance->id;
         return true;
     }
     public function update_default_unit(){
@@ -659,4 +660,12 @@ class Item
         ));
 
     }
+    public function item_sale_unit_update($unit_id,$item_id){
+        return $this->assistant->crud->modifier("items","sale_unit_id = :unit_id where item_id = :item_id",array(
+            ":unit_id" => $unit_id,
+            ":item_id" => $item_id,
+        ));
+
+    }
+
 }

@@ -42,6 +42,7 @@ trait ItemTrait
     public $promotion_end_time = "";
     public $promotion_category = "";
     public $member_id = "";
+    public $sale_unit_id = "";
 
 }
 

@@ -4631,22 +4631,22 @@ Models.update_stocks = function($rootScope,stock_updates){
     }
 
 };
-Models.update_price = function($rootScope,price_updates){
-    /// update price by last price updates from response data
+Models.update_item = function($rootScope,item_updates){
+    /// update item by last item updates from response data
     let key_data = $rootScope['branch_item'];
     if (key_data !== undefined){
         let items = key_data.items;
-        if (price_updates === undefined){
-            Models.notify("Price updates data undefined");
+        if (item_updates === undefined){
+            Models.notify("item updates data undefined");
         }
         if (items !== undefined){
-            if (price_updates !== undefined){
-                for (let price of price_updates){
-                    let branch_item_id = price.branch_item_id;
-                    let update_amount = price.selling_price;
+            if (item_updates !== undefined){
+                for (let item of item_updates){
+                    let branch_item_id = item.branch_item_id;
                     let item_index = Models.find_index(items,"branch_item_id",branch_item_id);
                     if (item_index !== -1){
-                        items[item_index].selling_price = update_amount;
+                        items[item_index].selling_price = item.selling_price;
+                        items[item_index].sale_unit_id = item.sale_unit_id;
                     }
                     else{
                         // Models.notify("Item  not found of ");

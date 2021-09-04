@@ -91,7 +91,7 @@
             $_REQUEST['item_name'] = $item_name;
             $_REQUEST['selling_price'] = 1;
             $_REQUEST['item_unit'] = 'PCS';
-            $_REQUEST['permission_branches'] = array($request_instance->assistant->client->logged_branch_id());
+            $_REQUEST['permission_branches'] = array('all');
             $result = $request_instance->add()->conclusion();
             if ($result['status']){
                 $branch_item_instance = new BranchItem($request_instance->assistant->crud->connection);

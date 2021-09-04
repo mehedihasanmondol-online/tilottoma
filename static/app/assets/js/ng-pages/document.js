@@ -917,7 +917,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                             }
                                                             if ($scope.document_sub_type === "sale"){
                                                                 /// update price by last price updates from response data
-                                                                Models.update_price($rootScope,data.price_updates);
+                                                                Models.update_item($rootScope,data.item_updates);
                                                             }
 
 

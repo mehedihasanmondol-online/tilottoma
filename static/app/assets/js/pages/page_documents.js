@@ -1324,11 +1324,12 @@ altair_documents  = {
                                             item.label = item.unit_name;
                                             item.value = item.id;
                                             this_unit_selecter.addOption(item);
-                                            if (i===0){
-                                                this_unit_selecter.setValue(item.id,"silent");
-                                            }
                                             i++;
                                         }
+
+                                        item_info.sale_unit_id = item_info.sale_unit_id > 0 ? item_info.sale_unit_id : item_info.default_unit_id;
+                                        this_unit_selecter.setValue(item_info.sale_unit_id,"silent");
+
                                         /// if default value available
                                         if (instance.getValue() === $(instance.$input).attr("data-default-value")){
                                             let default_unit_id = $(this_unit_selecter.$input).attr("data-default-value");
