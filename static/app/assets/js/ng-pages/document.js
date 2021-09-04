@@ -1738,7 +1738,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                     let logged_user_type = Models.logged_user_type($rootScope);
-                                    if (logged_user_type !== "system_designer"){
+                                    // if (logged_user_type !== "system_designer"){
+                                    if (false){
                                         Models.delete_confirm(function () {
                                             let form_content = $(".modal-with-delete-reason");
                                             let password = form_content.find("[name='password']").val();

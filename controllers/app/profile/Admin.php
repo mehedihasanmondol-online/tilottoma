@@ -247,12 +247,15 @@ class Admin extends Profile
             $this->form_data_branches_collection();
             $this->form_data_access_page_components();
 
-            if (!$this->access_menus){
-                $debugger_instance->add_message("At least 1 menu required");
+            if ($this->user_id != $this->assistant->client->logged_user_id()){
+                if (!$this->access_menus){
+                    $debugger_instance->add_message("At least 1 menu required");
+                }
+                if (!$this->access_branches){
+                    $debugger_instance->add_message("At least 1 Institute required");
+                }
             }
-            if (!$this->access_branches){
-                $debugger_instance->add_message("At least 1 Institute required");
-            }
+
 
 
             /// মোবাইল নাম্বার  এবং ইমেইল duplicate  কিনা চেক করে নিতে হবে। // step 3
