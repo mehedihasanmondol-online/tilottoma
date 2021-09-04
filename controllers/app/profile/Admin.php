@@ -34,6 +34,7 @@ class Admin extends Profile
         $sql = "left join profiles on admins.user_id = profiles.user_id 
         left join tags as designation_tag on designation_tag.id = admins.designation 
         left join tags as blood_group_tag on blood_group_tag.id = admins.blood_group 
+        left join tags as admin_tag on admin_tag.id = admins.tag 
         where profiles.user_id = :user_id ";
         $result = $this->assistant->crud->retriever("admins",$columns,$sql,array(
             ":user_id" => $user_id
@@ -80,6 +81,7 @@ class Admin extends Profile
         $array_instance = new ArrayAction();
         $search_keyword = $requirement['search_keyword'] ?? '';
         $designation = $requirement['designation'] ?? '';
+        $tag = $requirement['tag'] ?? '';
         $search_keyword = trim($search_keyword);
         $user_ids = $requirement['user_ids'] ?? '';
         if (gettype($user_ids) != 'array'){
@@ -89,6 +91,7 @@ class Admin extends Profile
 
         $sql = " left join profiles on profiles.user_id = admins.user_id  
         left join tags as designation_tag on designation_tag.id = admins.designation 
+        left join tags as admin_tag on admin_tag.id = admins.tag 
          where profiles.active = :active and 
         (
         profiles.name like :name_keyword or 
@@ -114,6 +117,11 @@ class Admin extends Profile
             $sql .= " and designation_tag.tag like :designation ";
             $sql_data[':designation'] = $designation;
         }
+        if ($tag){
+            $sql .= " and admin_tag.tag like :tag ";
+            $sql_data[':tag'] = $tag;
+        }
+
 
 
         $sql .= " limit $skip,$limit ";
@@ -453,6 +461,7 @@ class Admin extends Profile
         $this->active = $_REQUEST['active'] ?? $this->active;
         $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->active;
         $this->designation = $_REQUEST['designation'] ?? $this->designation;
+        $this->tag = $_REQUEST['tag'] ?? $this->tag;
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->mobile = $_REQUEST['mobile'] ?? $this->mobile;
         $this->email = $_REQUEST['email'] ?? $this->email;

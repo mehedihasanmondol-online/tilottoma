@@ -267,6 +267,7 @@
                     "search_keyword" => $keyword,
                     "user_ids" => $_REQUEST['controller_ids'] ?? '',
                     "designation" => $_REQUEST['designation'] ?? '',
+                    "tag" => $_REQUEST['tag'] ?? '',
                 ),100,$skip)->conclusion();
             }
             return $result;

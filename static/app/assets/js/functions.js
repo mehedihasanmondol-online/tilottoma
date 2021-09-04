@@ -4791,6 +4791,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         element:".controller-finder",
         controller_type:null,
         designation:null,
+        tag:null,
         set_first:false,
         multiple:false,
         onChange:function () {
@@ -4847,6 +4848,10 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
         if (default_options.designation){
             other.data.designation = default_options.designation;
         }
+        if (default_options.tag){
+            other.data.tag = default_options.tag;
+        }
+
 
 
 

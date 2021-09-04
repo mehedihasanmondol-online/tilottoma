@@ -48,9 +48,25 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                                 type:"designation",
                                 default_value:data.designation_id,
                             };
+
                             Models.tag_chooser($http,$scope,function (element) {
 
                             },options);
+
+                            let tag_editable = false;
+                            if (Models.logged_user_type($rootScope) === "system_designer"){
+                                tag_editable = true;
+                            }
+                            options = {
+                                type:"tag",
+                                default_value:data.tag_id,
+                                class_name:".admin-tag-chooser",
+                                editable:tag_editable
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+
 
                             // assign blood group selector
                             options = {
@@ -77,7 +93,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                             // if (data.designation === "MPO"){
                             //     $scope.mpo_switch = 1;
                             // }
-                            console.log($scope.user);
+                            // console.log($scope.user);
                             let weekly_calender = null;
                             let weekly_calender_init = null;
                             if (Number($scope.user.login_schedule_switch)){
