@@ -207,7 +207,10 @@ app.config(['$interpolateProvider','$routeProvider','$locationProvider','$httpPr
                             }
 
                             Models.multiple_script_loader(list_of_script,function () {
-                                resolve();
+                                setTimeout(function () {
+                                    resolve();
+                                },200);
+
                             });
                         })
                     }
