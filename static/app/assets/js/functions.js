@@ -893,6 +893,7 @@ Models.get_main_menus = function($http,$rootScope,call_back){
         },{},true);
     }
 };
+
 Models.user_menu_init = function($http,$rootScope,call_back){
     Models.get_basic_info($http,$rootScope,function () {
         Models.get_main_menus($http,$rootScope,function (data) {
@@ -906,8 +907,9 @@ Models.user_menu_init = function($http,$rootScope,call_back){
                 }
                 include = access_keys;
             }
-            let main_menus = data;
-            if (main_menus !== undefined && $rootScope.basic_info.logged_user_id !==undefined){
+
+            let main_menus = data || [];
+            if (main_menus.length && $rootScope.basic_info.logged_user_id.length){
                 let parent_menus = Models.custom_filter(main_menus,"parent_id",0,true);
                 let menu_list = [];
                 for (let x in parent_menus){

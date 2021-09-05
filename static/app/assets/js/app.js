@@ -178,9 +178,9 @@ app.config(['$interpolateProvider','$routeProvider','$locationProvider','$httpPr
     $httpProvider.defaults.xsrfCookieName = 'csrftoken';
     $httpProvider.defaults.xsrfHeaderName = 'X-CSRFToken';
 
-    $httpProvider.defaults.headers.common['Cache-Control'] = 'no-cache, no-store, must-revalidate';
-    $httpProvider.defaults.headers.common['Pragma'] = 'no-cache';
-    $httpProvider.defaults.headers.common['Expires'] = '0';
+    // $httpProvider.defaults.headers.common['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+    // $httpProvider.defaults.headers.common['Pragma'] = 'no-cache';
+    // $httpProvider.defaults.headers.common['Expires'] = '0';
 
     app.register =
     {
@@ -774,7 +774,7 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
 
             let basic_info = data;
             let logged_user_id = basic_info.logged_user_id;
-            if (logged_user_id !== undefined){
+            if (logged_user_id.length){
                 $(".sidebar_actions").removeClass("uk-hidden");
             }
             // branch selectize for switch branch for admin/system designer/employee
@@ -814,14 +814,15 @@ app.controller("basic",['$scope','$http','$rootScope','service','$location','$ro
                     });
 
                     let logged_branch_id = basic_info.logged_branch_id;
-                    if (logged_branch_id !== undefined){
+                    if (logged_branch_id.length){
                         instance.setValue(logged_branch_id,"silent");
                         $timeout(function () {
-                            if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch !== undefined){
+                            if ($rootScope.basic_info !== undefined && $rootScope.basic_info.logged_branch.branch_id.length){
                                 $(".sidebar_logo img").attr("src",$rootScope.basic_info.logged_branch.logo);
                             }
 
                         });
+
                         if (offline_settings){
                             if (Models.logged_user_id($rootScope) && Number(offline_settings.active)){
                                 Models.offline_init(function () {

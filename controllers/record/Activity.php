@@ -58,9 +58,12 @@ class Activity
             $sql .= " and activities.affected_id in($join_affected_ids) ";
         }
 
+        $sql .= " order by activities.time desc  ";
+
         if ($limit){
-            $sql .= " order by activities.time desc limit $skip,$limit ";
+            $sql .= " limit $skip,$limit ";
         }
+
         $debugger->data = $this->assistant->crud->retriever("activities",$columns,$sql,$data,true);
 
         foreach ($debugger->data as $index => $item){

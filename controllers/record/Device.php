@@ -90,11 +90,22 @@ class Device
     public function get_device(){
         return $this->assistant->crud->object_vars_by_model(new Record\Device\Model\DeviceView(),$this);
     }
+    public function get_devices($user_id){
+        $columns = $this->assistant->crud->columns_by_model(new Record\Device\Model\DeviceView());
+        $sql = "where user_id=:user_id and active != :delete";
+        $data = array(
+            ":user_id" => $user_id,
+            ":delete" => 2,
+        );
+
+        return $this->assistant->crud->retriever("devices",$columns,$sql,$data,true);
+    }
 
     public function add(){
         return $this->assistant->crud->creator("devices",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
     }
+
 
     public function reset_devices($user_id){
         $sql = " where user_id = :user_id and active != :delete";

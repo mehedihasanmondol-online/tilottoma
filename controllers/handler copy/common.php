@@ -2106,6 +2106,7 @@
                             ":client_type" => $client_type ? $client_type : "",
                             ":client_name" => $client_name ? $client_name : "",
                         );
+
                         //check if exist
                         $check_sql = "where user_id=:user_id and ip=:ip and name = :name and brand_name = :brand_name and model_number = :model_number and 
                         type = :type and version = :version and platform = :platform and client_type = :client_type and client_name = :client_name and 
