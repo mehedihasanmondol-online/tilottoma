@@ -178,6 +178,10 @@ app.config(['$interpolateProvider','$routeProvider','$locationProvider','$httpPr
     $httpProvider.defaults.xsrfCookieName = 'csrftoken';
     $httpProvider.defaults.xsrfHeaderName = 'X-CSRFToken';
 
+    $httpProvider.defaults.headers.common['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+    $httpProvider.defaults.headers.common['Pragma'] = 'no-cache';
+    $httpProvider.defaults.headers.common['Expires'] = '0';
+
     app.register =
     {
         controller: $controllerProvider.register,
