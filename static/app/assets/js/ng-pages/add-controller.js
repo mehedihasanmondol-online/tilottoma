@@ -132,6 +132,20 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
 
                             },options);
 
+                            let tag_editable = false;
+                            if (Models.logged_user_type($rootScope) === "system_designer"){
+                                tag_editable = true;
+                            }
+                            options = {
+                                type:"tag",
+                                class_name:".admin-tag-chooser",
+                                editable:tag_editable
+                            };
+                            Models.tag_chooser($http,$scope,function (element) {
+
+                            },options);
+
+
                             // assign blood group selector
                             options = {
                                 type:"blood_group",
@@ -151,6 +165,7 @@ app.register.controller("add_controller",['$scope','$http','$rootScope','service
                             Models.tag_chooser($http,$scope,function (element) {
 
                             },options);
+                            altair_uikit.reinitialize_grid_margin();
 
                             let weekly_calender = null;
                             let weekly_calender_init = null;

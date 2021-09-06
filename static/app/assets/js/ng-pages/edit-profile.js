@@ -89,6 +89,7 @@ app.register.controller("edit-profile",['$scope','$http','$rootScope','service',
                             Models.tag_chooser($http,$scope,function (element) {
 
                             },options);
+                            altair_uikit.reinitialize_grid_margin();
 
                             // if (data.designation === "MPO"){
                             //     $scope.mpo_switch = 1;
