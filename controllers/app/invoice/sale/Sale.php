@@ -127,7 +127,7 @@ class Sale
             $sale_document_custom_property_view->coordinator_names = $coordinator_instance->get_coordinator_names($document_id,$coordinators);
             $sale_document_custom_property_view->coordinator_ids = $coordinator_instance->get_coordinator_ids($document_id,$coordinators);
             $sale_document_custom_property_view->items = $sale_item_instance->get_sale_items($document_id);
-            $sale_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($sale_document->net_payable_amount);
+
             $sale_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
             if ($sale_document_custom_property_view->support_images){
                 $sale_document_custom_property_view->support_image_available = 1;
@@ -154,6 +154,7 @@ class Sale
             if ($sale_document->total_paid_amount > 0){
                 $sale_document_custom_property_view->payment_available = 1;
             }
+            $sale_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($sale_document->net_payable_amount);
         }
 
 
