@@ -350,27 +350,38 @@ class Sale
         $merge_data = array();
         foreach ($_REQUEST['branch_item_id'] as $index => $branch_item_id){
             $quantity = $_REQUEST['quantity'][$index];
-            if (isset($merge_data[$branch_item_id])){
-                $merge_data[$branch_item_id]['quantity'] += $quantity;
-                $merge_data[$branch_item_id]['time_of_item'] += 1;
+            $unit_id = $_REQUEST['item_unit'][$index];
+            $key = $branch_item_id."_".$unit_id;
+            if (isset($merge_data[$key])){
+                $merge_data[$key]['quantity'] += $quantity;
+                $merge_data[$key]['time_of_item'] += 1;
             }
             else{
-                $merge_data[$branch_item_id] = array(
+                $merge_data[$key] = array(
                     "quantity" => $quantity,
-                    "time_of_item" => 1
+                    "time_of_item" => 1,
+                    "unit_id" => $unit_id,
+                    "branch_item_id" => $branch_item_id,
+                    "rate" => $_REQUEST['rate'][$index],
                 );
             }
         }
 
-        $_REQUEST['branch_item_id'] = array_unique($_REQUEST['branch_item_id']);
 
-        foreach ($merge_data as $branch_item_id => $item){
-            if ($item['time_of_item'] > 1){
-                $index_of_item = $array_instance->index_number_in_list($_REQUEST['branch_item_id'],$branch_item_id);
-                if (strlen($index_of_item)){
-                    $_REQUEST['quantity'][$index_of_item] = $item['quantity'];
-                }
-            }
+//        $_REQUEST['branch_item_id'] = array_unique($_REQUEST['branch_item_id']);
+        $_REQUEST['branch_item_id'] = array();
+        $_REQUEST['quantity'] = array();
+        $_REQUEST['item_unit'] = array();
+        $_REQUEST['rate'] = array();
+
+        $i = 0;
+        foreach ($merge_data as $key => $item){
+            $_REQUEST['branch_item_id'][$i] = $item['branch_item_id'];
+            $_REQUEST['quantity'][$i] = $item['quantity'];
+            $_REQUEST['item_unit'][$i] = $item['unit_id'];
+            $_REQUEST['rate'][$i] = $item['rate'];
+
+            $i++;
         }
 
         return true;
@@ -382,6 +393,7 @@ class Sale
         $unit_instance = new Unit($this->assistant->crud->connection);
         $promotion_rule_instance = new PromotionRule($this->assistant->crud->connection);
         $branch_item_instance = new BranchItem($this->assistant->crud->connection);
+
         $this->branch_item_ids = $_REQUEST['branch_item_id'] ?? array();
 
         $item_quantities = $_REQUEST['quantity'] ?? array();
