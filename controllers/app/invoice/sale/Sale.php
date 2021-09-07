@@ -864,8 +864,14 @@ class Sale
         $sale_instance->update_properties($this->document_id);
         $this->edit_sale_info = $sale_instance->get_sale();
         if ($this->document_id){
+
             $this->grand_total = $sale_instance->grand_total - ($sale_instance->total_labor_cost + $sale_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
             $this->net_payable_amount = $this->grand_total - $sale_instance->flat_discount;
+
+            $round_figure = $this->assistant->number->round($this->net_payable_amount);
+            $this->round_amount = $round_figure['round_amount'];
+            $this->net_payable_amount = $round_figure['amount'];
+
         }
         else{
             throw new Exception("Document information not found");
@@ -914,6 +920,7 @@ class Sale
             "updates" => array(
                 "grand_total" => $this->grand_total,
                 "net_payable_amount" => $this->net_payable_amount,
+                "round_amount" => $this->round_amount,
                 "total_labor_cost" => $this->total_labor_cost,
                 "total_transport_cost" => $this->total_transport_cost,
                 "note" => $this->note,
