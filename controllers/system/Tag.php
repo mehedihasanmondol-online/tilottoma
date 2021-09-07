@@ -149,6 +149,43 @@ class Tag
         return $this->assistant->crud->retriever("tags",$columns,$sql,$data,true);
     }
 
+    public function tags_delete(){
+        $debugger = new Debugger();
+        try{
+            $tags = $_REQUEST['tags'] ?? '';
+            if (gettype($tags) != 'array'){
+                $tags = explode(",",$tags);
+            }
+
+            new MysqlTransaction(function ($transaction) use($tags){
+                $this->assistant->crud->connection = $transaction->connection;
+                $join_tags = $this->assistant->crud->sql_in_maker($tags);
+                $this->assistant->crud->modifier("tags","where id in($join_tags)",array(
+                    "updates" => array(
+                        "active" => 2
+                    ),
+                    "condition_data" => array(
+                    )
+                ));
+
+                $transaction->status = 1;
+
+
+            },function ($transaction) use(&$debugger){
+                $debugger->add_error($transaction->error);
+            },$this->assistant->crud->connection);
+
+        }catch (Exception $exception){
+            $debugger->add_error($exception->getMessage());
+        }
+
+        if (!$debugger->issue_found()){
+            $debugger->status = 1;
+            $debugger->add_message("Delete successful");
+        }
+        return $debugger;
+    }
+
 
 
 }

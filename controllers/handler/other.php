@@ -1061,6 +1061,10 @@ class other{
         $return_object['redirect_url'] = $root_path;
         return $return_object;
     }
+    function tags_deleter(){
+        return (new Tag())->tags_delete()->conclusion();
+    }
+
     function deleter($table_name,$id){
 
         $result = array();

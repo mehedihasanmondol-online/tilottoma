@@ -83,6 +83,7 @@ class Sale
         $sale_document->net_payable_amount = $this->assistant->number->amount($sale_document->net_payable_amount);
 
 
+
         $sale_document->total_paid_amount = $this->assistant->number->amount($sale_document->total_paid_amount,2);
         $sale_document->grand_total = $this->assistant->number->amount($sale_document->grand_total,2);
         $sale_document->round_amount= $this->assistant->number->amount($sale_document->round_amount,2);
@@ -101,6 +102,8 @@ class Sale
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
         $sale_item_instance = new SaleItem($this->assistant->crud->connection);
         $support_image_instance = new SupportImage($this->assistant->crud->connection);
+        $setting_instance = new Setting($this->assistant->crud->connection);
+        $setting_instance->update_property();
         $filter = $array_instance->query_in_array($invoice_instance->options,array(
             "id" => 1 /// 1 = sale
         ));
@@ -129,6 +132,7 @@ class Sale
             $sale_document_custom_property_view->items = $sale_item_instance->get_sale_items($document_id);
 
             $sale_document_custom_property_view->support_images = $support_image_instance->get_images($document_id);
+
             if ($sale_document_custom_property_view->support_images){
                 $sale_document_custom_property_view->support_image_available = 1;
             }
@@ -155,7 +159,9 @@ class Sale
                 $sale_document_custom_property_view->payment_available = 1;
             }
             $sale_document_custom_property_view->amount_as_words = $number_instance->convertNumberToWordEn($sale_document->net_payable_amount);
+            $sale_document_custom_property_view->currency = $setting_instance->currency;
         }
+
 
 
         $document_action_instance = new \App\Document\Model\DocumentActionSwitch();

@@ -88,6 +88,10 @@
             return $debugger->conclusion();
         }
 
+        function password_checker(){
+            return (new DeletePermission())->password_check()->conclusion();
+        }
+
         function initiate(){
             $return_object = array(
                 "status" => 0,

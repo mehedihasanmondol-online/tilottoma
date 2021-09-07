@@ -371,7 +371,7 @@ class Branch
         $rules = [
             'name'                  => 'required',
             'address'           => 'required',
-            'incharge_person'           => 'required',
+//            'incharge_person'           => 'required',
         ];
         $rules = array_merge($rules,$update_rules);
 

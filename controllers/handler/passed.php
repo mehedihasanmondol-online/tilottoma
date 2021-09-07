@@ -40,6 +40,10 @@
 
         }
 
+        function add_delete_reason(){
+            return (new DeleteReason())->add()->conclusion();
+        }
+
         function accounts_head_map(){
             $document_type_id = $_REQUEST['document_type_id'] ?? 0;
             $account_id = $_REQUEST['account_id'] ?? 0;

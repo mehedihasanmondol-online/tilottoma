@@ -1126,7 +1126,7 @@ altair_documents  = {
         Models.controller_finder($http,$rootScope,{
             element:".sales-person-selectize",
             controller_type:'admin',
-            tag:'sale person',
+            tag:'sale reference',
         });
 
 
@@ -2017,7 +2017,7 @@ altair_documents  = {
                             Models.controller_finder($http,$rootScope,{
                                 element:".sales-person-selectize",
                                 controller_type:'admin',
-                                tag:'sale person',
+                                tag:'sale reference',
                             });
                         }
                         if ($scope.document_sub_type === 'delivery_challan'){

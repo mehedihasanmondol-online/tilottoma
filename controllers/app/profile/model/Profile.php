@@ -47,6 +47,7 @@ class ProfileView extends Profile {
         $this->name = "profiles.name";
         $this->image = "profiles.image";
         $this->mobile = "profiles.mobile";
+        $this->password = "profiles.password";
         $this->active = "profiles.active";
     }
 }

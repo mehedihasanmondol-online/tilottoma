@@ -1741,8 +1741,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
 
 
                                         let logged_user_type = Models.logged_user_type($rootScope);
-                                        // if (logged_user_type !== "system_designer"){
-                                        if (false){
+                                        if (logged_user_type !== "system_designer"){
+                                        // if (false){
                                             Models.delete_confirm(function () {
                                                 let form_content = $(".modal-with-delete-reason");
                                                 let password = form_content.find("[name='password']").val();
@@ -1760,7 +1760,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                 let delete_type = $scope.document_sub_type+"_delete";
 
                                                                 password_confirm_data.data.table_name = "documents";
-                                                                password_confirm_data.data.affected_id = data.document_row_id;
+                                                                password_confirm_data.data.affected_id = document_id;
                                                                 password_confirm_data.data.delete_type = delete_type;
                                                                 Models.request_sender($http, "post", "add_delete_reason", function (reason_response) {
                                                                     if (reason_response.status) {
@@ -1783,9 +1783,8 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                 else {
                                                                     Models.notify("Delete row item not found");
                                                                 }
-                                                                Models.document_delete_in_offline_by_response(Number(data.document_row_id), $rootScope);
                                                             }
-                                                        }, ["'" + document_id + "'", "'" + $scope.document_sub_type + "'"]);
+                                                        }, ["'" + document_id + "'", "'" + $scope.document_sub_type + "'","'" + $scope.doc_type + "'"]);
                                                     }
 
                                                 },[],password_confirm_data);
