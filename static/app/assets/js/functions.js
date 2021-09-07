@@ -4818,13 +4818,19 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
             }
         }
     };
+
     Object.assign(default_options,options);
     if (!default_options.key_name){
         default_options.key_name = default_options.controller_type;
         if (default_options.designation){
             default_options.key_name += default_options.designation;
         }
+        if (default_options.tag){
+            default_options.key_name += default_options.tag;
+        }
+
     }
+
     if ($rootScope[default_options.key_name] === undefined){
         $rootScope[default_options.key_name] = {
             items:[],

@@ -107,6 +107,8 @@ class AdminSelectView extends Admin {
     public function __construct()
     {
         $this->user_id = "profiles.user_id";
+        $this->designation = "designation_tag.tag as designation";
+        $this->tag = "admin_tag.tag as tag";
 
     }
 }

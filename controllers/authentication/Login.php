@@ -55,11 +55,11 @@ class Login
                         $profile_instance = new Profile($this->assistant->crud->connection);
 
                         $user_info = $profile_instance->user_info($user_id);
-                        $find['login_schedule_switch'] = $user_info['login_schedule_switch'] ?? 0;
+                        $schedule_switch = $user_info['login_schedule_switch'] ?? 0;
 
                         /// check login schedule
-                        if ($find['login_schedule_switch']){
-                            $schedules = json_decode($find['login_schedule'],true);
+                        if ($schedule_switch){
+                            $schedules = json_decode($user_info['login_schedule'],true);
                             $current_day = date("w");
                             $filter_keys = array(
                                 "day" => $current_day
