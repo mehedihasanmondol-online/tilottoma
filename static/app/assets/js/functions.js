@@ -4886,7 +4886,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                     that.addOption(item);
                 }
 
-                if (response.limit_action){
+                if (response.limit_action && keyword.length){
                     that.refreshOptions();
                 }
 
@@ -5073,7 +5073,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
                     item.value = item.user_id;
                     that.addOption(item);
                 }
-                if (response.limit_action){
+                if (response.limit_action && keyword.length){
                     that.refreshOptions();
                 }
                 call_back();
