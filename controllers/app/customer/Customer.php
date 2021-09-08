@@ -82,6 +82,7 @@ class Customer extends Profile
         return true;
     }
     public function estimate_customers($requirement=array(),$limit=0,$skip=0){
+        $limit = 2;
         $debugger = new Debugger();
         $array_instance = new ArrayAction();
         $search_keyword = $requirement['search_keyword'] ?? '';
@@ -97,8 +98,7 @@ class Customer extends Profile
         left join profiles as sale_person_info on sale_person_info.user_id = customers.sale_person   
          where profiles.active = :active and 
         (
-            customers.contact_person like :contact_person_keyword or 
-            sale_person_info.name like :name_keyword or 
+            profiles.name like :contact_person_keyword or 
             profiles.mobile like :mobile_keyword or 
             profiles.member_id like :member_keyword 
         ) 
@@ -108,7 +108,6 @@ class Customer extends Profile
         $sql_data = array(
             ":active" => 1,
             ":contact_person_keyword" => "%".$search_keyword."%",
-            ":name_keyword" => "%".$search_keyword."%",
             ":mobile_keyword" => "%".$search_keyword."%",
             ":member_keyword" => "%".$search_keyword."%",
         );

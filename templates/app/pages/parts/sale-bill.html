@@ -935,8 +935,8 @@
     <form action="" class="uk-form-stacked add-document">
         <div class="md-card-toolbar">
             <div class="md-card-toolbar-actions">
-                {{#ifCond document_type '==' '1'}}
-                <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Customer/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">keyboard</i></button>
+                {{#ifCond document_type '==' 'invoice'}}
+                <button data-uk-tooltip="" title="Press (Ctrl+space) for more (Customer/Item)" type="button" class="transparent-button"><i class="md-icon material-icons">help_outline</i></button>
                 {{/ifCond}}
 
                 {{#ifCond document_type '==' 'bill'}}

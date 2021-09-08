@@ -4886,6 +4886,10 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                     that.addOption(item);
                 }
 
+                if (response.limit_action){
+                    that.refreshOptions();
+                }
+
                 call_back(response.data);
 
             }
@@ -4952,7 +4956,7 @@ Models.controller_finder = function ($http,$rootScope,options = {}) {
                     return status;
                 });
 
-                if (default_item_available.length === default_values){
+                if (default_item_available.length === default_values.length){
                     default_options.setDefaultValue(that);
                 }
                 else{
@@ -4999,11 +5003,27 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
         element:".customer-finder",
         user_type:"customer",
         create:false,
+        set_first:false,
         onChange:function () {
 
         },
         onInitialize:function () {
 
+        },
+        setDefaultValue:function (instance) {
+            let default_value_string = $(instance.$input).attr("data-default-value") || '';
+            let default_values = default_value_string.split(',').filter(function (item) {
+                return item.length;
+            });
+
+            if (default_values.length > 1){
+                for(let df_value of default_values){
+                    instance.addItem(df_value);
+                }
+            }
+            else{
+                instance.setValue(default_value_string);
+            }
         }
     };
     Object.assign(default_options,options);
@@ -5030,6 +5050,7 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
             other.data.user_ids = default_user_id;
         }
 
+
         Models.request_sender($http,"get","estimate_customer_vendors",function (response) {
             if (response.data !== undefined){
                 let key_data = $rootScope[default_options.key_name];
@@ -5051,6 +5072,9 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
                     item.label = item.name;
                     item.value = item.user_id;
                     that.addOption(item);
+                }
+                if (response.limit_action){
+                    that.refreshOptions();
                 }
                 call_back();
 
@@ -5092,15 +5116,41 @@ Models.customer_vendor_finder = function ($http,$rootScope,options = {}) {
 
             }
             else{
+
+                let user_ids = [];
+                let default_values = (default_value || '').split(',').filter(function (item) {
+                    return item.length;
+                });
+
                 for (let item of items){
                     item.label = item.name;
                     item.value = item.user_id;
                     that.addOption(item);
-                    if (item.user_id === default_value){
-                        that.setValue(item.user_id);
-
-                    }
+                    user_ids.push(item.user_id);
                 }
+
+                let default_item_available = user_ids.filter(function (value) {
+                    let status = false;
+                    if (default_values.indexOf(value) !== -1){
+                        status = true;
+                    }
+                    return status;
+                });
+
+                if (default_item_available.length === default_values.length){
+                    default_options.setDefaultValue(that);
+                }
+                else{
+                    search(that,"",function () {
+                        default_options.setDefaultValue(that);
+                        default_options.onInitialize(that,default_options);
+                    },default_value);
+                }
+
+                if (default_options.set_first){
+                    that.setValue(items[0].user_id);
+                }
+
             }
 
             $(that.$wrapper).on("keyup","input",function (e) {
