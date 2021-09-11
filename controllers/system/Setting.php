@@ -49,7 +49,9 @@ class Setting
         );
         $this->invoice_delete_time = array(
             "day" => 0,
-            "hour" => 0
+            "hour" => 0,
+            "cron_day" => 0,
+            "cron_hour" => 0,
         );
 
     }
@@ -241,29 +243,29 @@ class Setting
                     if ($this->value){
 
                         $value_decode = json_decode($this->value,true);
-                        $value_decode['day'] = empty($value_decode['day']) ? 0 : $value_decode['day'];
-                        $value_decode['hour'] = empty($value_decode['hour']) ? 0 : $value_decode['hour'];
-                        if ($value_decode['day'] or $value_decode['hour']){
-                            if ($value_decode['day'] == 1 ){
-                                $value_decode['day'] = "*";
+                        $value_decode['cron_day'] = empty($value_decode['cron_day']) ? 0 : $value_decode['cron_day'];
+                        $value_decode['cron_hour'] = empty($value_decode['cron_hour']) ? 0 : $value_decode['cron_hour'];
+                        if ($value_decode['cron_day'] or $value_decode['cron_hour']){
+                            if ($value_decode['cron_day'] == 1 ){
+                                $value_decode['cron_day'] = "*";
                             }
-                            elseif ($value_decode['day'] > 1){
-                                $value_decode['day'] = "*/".$value_decode['day'];
+                            elseif ($value_decode['cron_day'] > 1){
+                                $value_decode['cron_day'] = "*/".$value_decode['cron_day'];
                             }
-                            elseif ($value_decode['day'] < 1){
-                                if ($value_decode['hour'] == 1){
-                                    $value_decode['day'] = "*";
-                                    $value_decode['hour'] = "*";
+                            elseif ($value_decode['cron_day'] < 1){
+                                if ($value_decode['cron_hour'] == 1){
+                                    $value_decode['cron_day'] = "*";
+                                    $value_decode['cron_hour'] = "*";
                                 }
-                                elseif ($value_decode['hour'] > 1){
-                                    $value_decode['day'] = "*";
-                                    $value_decode['hour'] = "*/".$value_decode['hour'];
+                                elseif ($value_decode['cron_hour'] > 1){
+                                    $value_decode['cron_day'] = "*";
+                                    $value_decode['cron_hour'] = "*/".$value_decode['cron_hour'];
                                 }
                             }
 
                             $cron_manager->cron_add($cron_command,array(
-                                "hour" => $value_decode['hour'],
-                                "day" => $value_decode['day'],
+                                "cron_hour" => $value_decode['cron_hour'],
+                                "cron_day" => $value_decode['cron_day'],
                                 "minute" => 0,
                             ));
                         }

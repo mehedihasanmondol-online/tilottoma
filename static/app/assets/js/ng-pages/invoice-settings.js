@@ -85,9 +85,15 @@ app.register.controller("invoice_settings",['$scope','$http','$rootScope','servi
                     other.form_name = this_form;
                     let day = this_form.find("select[name='day']").val();
                     let hour = this_form.find("select[name='hour']").val();
+
+                    let cron_day = this_form.find("select[name='cron_day']").val();
+                    let cron_hour = this_form.find("select[name='cron_hour']").val();
+
                     let obj = {
                         day,
-                        hour
+                        hour,
+                        cron_day,
+                        cron_hour
                     };
                     let value = JSON.stringify(obj);
                     let data = {

@@ -16,7 +16,8 @@
                     </div>
                     <div class="truncate-text">
                         <form class="software-title" data-type="invoice_delete_time">
-                            <div class="uk-grid" data-uk-grid-margin style="min-height: 200px">
+                            <h3 class="uk-text-muted heading_c">Invoice life time</h3>
+                            <div class="uk-grid" data-uk-grid-margin>
                                 <div class="uk-width-medium-5-10 parsley-row" data-uk-tooltip="" title="Day">
                                     <select class="day-selectize" name="day" data-default-value="((software.invoice_delete_time.day))">
                                         <option value="">Day</option>
@@ -27,10 +28,25 @@
                                         <option value="">Hour</option>
                                     </select>
                                 </div>
+                            </div>
+
+                            <h3 class="uk-text-muted heading_c">Process time</h3>
+                            <div class="uk-grid" data-uk-grid-margin style="min-height: 200px">
+                                <div class="uk-width-medium-5-10 parsley-row" data-uk-tooltip="" title="Day">
+                                    <select class="day-selectize" name="cron_day" data-default-value="((software.invoice_delete_time.cron_day))">
+                                        <option value="">Day</option>
+                                    </select>
+                                </div>
+                                <div class="uk-width-medium-5-10 parsley-row" data-uk-tooltip="" title="Hour" >
+                                    <select class="hour-selectize" name="cron_hour" data-default-value="((software.invoice_delete_time.cron_hour))">
+                                        <option value="">Hour</option>
+                                    </select>
+                                </div>
                                 <div class="uk-width-medium-10-10 parsley-row">
                                     <button data-ng-click="submit($event)" class="md-btn md-btn-flat-warning uk-margin-top" data-button-name="save" >Update</button>
                                 </div>
                             </div>
+
                         </form>
                     </div>
                 </div>
