@@ -34,7 +34,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
                                 {
                                     label:"default_unit_name",
-                                    name:"Size/Model"
+                                    name:"Size/Unit"
                                 },
 
                                 {
@@ -88,7 +88,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
                                 {
                                     label:"default_unit_name",
-                                    name:"Size/Model"
+                                    name:"Size/Unit"
                                 },
 
                                 {

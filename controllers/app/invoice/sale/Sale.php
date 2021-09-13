@@ -219,8 +219,7 @@ class Sale
         $sql = "left join documents on documents.document_id = invoice_sales.document_id 
         
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
-        left join user_sales_records on user_sales_records.document_id = invoice_sales.document_id 
-        left join profiles as sale_person_profile on sale_person_profile.user_id = user_sales_records.user_id  
+        left join profiles as sale_person_profile on sale_person_profile.user_id = documents.creator_id  
         where documents.active != :delete and documents.branch_id = :branch_id ";
         $data = array(
             ":delete" => 2,
@@ -316,7 +315,7 @@ class Sale
         $rules = [
             'issue_date' => 'required|date',
             'receiver_id' => 'required',
-            'sale_person' => 'required',
+//            'sale_person' => 'required',
             'type_option' => 'required',
             'document_type' => 'required',
             'due_day' => 'integer|positive_number',
@@ -337,7 +336,7 @@ class Sale
         ];
 
         $validation = $validation_instance->validate($rules,array(
-
+            "receiver_id" => "Customer required"
         ));
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;
@@ -645,7 +644,7 @@ class Sale
             $sale_record_instance->create();
         }
         else{
-            throw new Exception("Sale person undefined");
+//            throw new Exception("Sale person undefined");
         }
         return true;
     }

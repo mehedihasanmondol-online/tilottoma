@@ -44,7 +44,7 @@ class SaleDraftEdit
         $rules = [
             'issue_date' => 'required|date',
             'receiver_id' => 'required',
-            'sale_person' => 'required',
+//            'sale_person' => 'required',
             'document_id' => 'required',
             'type_option' => 'required',
             'document_type' => 'required',
@@ -66,7 +66,7 @@ class SaleDraftEdit
         ];
 
         $validation = $validation_instance->validate($rules,array(
-
+            "receiver_id" => "Customer required",
         ));
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;

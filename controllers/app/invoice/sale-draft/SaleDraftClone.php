@@ -214,7 +214,10 @@ class SaleDraftClone
                         $debugger_instance->merge_issues_from_other($delete);
                     }
                 }
-                $support_image_instance->change_support_id($this->document_id,$sale_save->document_id);
+                if (isset($sale_save->document_id)){
+                    $support_image_instance->change_support_id($this->document_id,$sale_save->document_id);
+                }
+
 
                 $debugger_instance->add_property("document_id",$this->document_id);
                 if (!$debugger_instance->issue_found()){

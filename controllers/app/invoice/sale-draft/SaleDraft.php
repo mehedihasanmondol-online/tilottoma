@@ -45,6 +45,7 @@ class SaleDraft extends Sale
         $sql = "left join documents on documents.document_id = invoice_draft_sales.document_id 
         
         left join profiles as customer_profile on customer_profile.user_id = documents.receiver_id 
+        left join profiles as sale_person_profile on sale_person_profile.user_id = documents.creator_id  
         where documents.active != :delete and documents.branch_id = :branch_id ";
         $data = array(
             ":delete" => 2,

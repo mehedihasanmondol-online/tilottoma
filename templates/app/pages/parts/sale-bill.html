@@ -149,9 +149,9 @@
                         <span class="uk-text-muted  uk-text-bold">Sales reference: </span> {{sale_person_name}}
 
                     </div>
-                    <div>
-                        <span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sale_person_mobile}}
-                    </div>
+                    <!--<div>-->
+                        <!--<span class="uk-text-muted  uk-text-bold">Mobile: </span> {{sale_person_mobile}}-->
+                    <!--</div>-->
                     {{/if}}
                 {{/ifCond}}
                 {{#ifCond coordinator_names '!==' ''}}
@@ -281,7 +281,7 @@
                         <tr class="uk-text-upper uk-text-bold">
                             <th>Sl</th>
                             <th>Product name</th>
-                            <th>Size/Model</th>
+                            <th>Size/Unit</th>
                             <th class="">Quantity</th>
                             <th class="">Rate</th>
 
@@ -488,9 +488,7 @@
                         <!--                <p>Due amount: {{due}} {{currency}}</p>-->
                         <!--                {{/ifCond}}-->
 
-                        <p>
-                            <span class="uk-display-block uk-text-bold amount-as-words">Net payable in words: {{amount_as_words}}</span>
-                        </p>
+
 
 
                         {{#if payment_switch}}
@@ -600,7 +598,12 @@
                         </p>
                         {{/ifCond}}
                     </div>
+
                     <div class="uk-width-medium-1-1 uk-margin-large-top ">
+                        <p>
+                            <span class="uk-display-block uk-text-bold amount-as-words">Net payable in words: {{amount_as_words}}</span>
+                        </p>
+
                         <div class="uk-grid signature-line">
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
                                 <!--                        <div class="signature">-->
@@ -608,15 +611,7 @@
                                 <!--                        </div>-->
                             </div>
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
-                                <div class="signature">
-                                    {{#ifCond document_type '==' '1'}}
-                                    <p class="uk-text-center uk-text-small">Customer's signature</p>
-                                    {{/ifCond}}
 
-                                    {{#ifCond document_type '==' 'bill'}}
-                                    <p class="uk-text-center uk-text-small">Vendor's signature</p>
-                                    {{/ifCond}}
-                                </div>
                             </div>
                             <div class="uk-width-medium-1-4 uk-margin-top signature-box">
                                 <div class="signature">
@@ -640,7 +635,7 @@
 
                                         <span class="uk-display-block">{{check_user_name}}</span>
                                     </div>
-                                    <p class="uk-text-center uk-text-small">Auditor</p>
+                                    <p class="uk-text-center uk-text-small">Checked + Confirmed by</p>
                                 </div>
                             </div>
                         </div>
@@ -1317,9 +1312,9 @@
 
                     </select>
                 </div>
-                <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Size/Model">
+                <div class="uk-width-medium-2-10" data-uk-tooltip="" title="Size/Unit">
                     <select type="text" class="document-service-unit" name="item_unit[]" >
-                        <option value="">Size/Model</option>
+                        <option value="">Size/Unit</option>
                     </select>
                 </div>
 

@@ -348,16 +348,22 @@ class SystemDesigner extends Profile
 
         $default_password = $this->password;
         $default_active = $this->active;
+        $default_login_schedule_switch = $this->login_schedule_switch;
+        $default_signature_switch = $this->signature_switch;
+
         $this->password = $_REQUEST['password'] ?? $this->password;
         $this->new_password = $_REQUEST['password'] ?? '';
         $this->active = 0;
+        $this->login_schedule_switch = 0;
+        $this->signature_switch = 0;
         if ($this->user_id){
             if ($this->user_id == $this->assistant->client->logged_user_id()){
                 $this->active = $default_active;
+                $this->login_schedule_switch = $default_login_schedule_switch;
             }
         }
+
         $this->active = $_REQUEST['active'] ?? $this->active;
-        $this->signature_switch = $_REQUEST['signature_switch'] ?? $this->active;
         $this->designation = $_REQUEST['designation'] ?? $this->designation;
         $this->name = $_REQUEST['name'] ?? $this->name;
         $this->mobile = $_REQUEST['mobile'] ?? $this->mobile;
