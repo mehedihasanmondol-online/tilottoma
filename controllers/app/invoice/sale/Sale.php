@@ -474,8 +474,9 @@ class Sale
         $this->bonus_total = $calculated_data['total_bonus_amount'];
         $this->flat_discount = $number_instance->percent_or_flat_amount($this->discount,$this->grand_total,$this->discount_type);
 
-        $this->net_payable_amount = $this->grand_total - $this->flat_discount;
-        $round_figure = $number_instance->round($this->net_payable_amount);
+        $this->grand_total -= $this->flat_discount;
+
+        $round_figure = $number_instance->round($this->grand_total);
         $this->round_amount = $round_figure['round_amount'];
         $this->net_payable_amount = $round_figure['amount'];
 
@@ -824,7 +825,7 @@ class Sale
         $validation_instance = new DataValidator();
         $rules = [
             'document_id' => 'required',
-            'sale_person' => 'required',
+//            'sale_person' => 'required',
             'labor_cost' => 'numeric|positive_number',
             'transport_cost' => 'numeric|positive_number',
         ];
@@ -865,9 +866,9 @@ class Sale
         if ($this->document_id){
 
             $this->grand_total = $sale_instance->grand_total - ($sale_instance->total_labor_cost + $sale_instance->total_transport_cost) + ($this->total_transport_cost + $this->total_labor_cost);
-            $this->net_payable_amount = $this->grand_total - $sale_instance->flat_discount;
+//            $this->grand_total -= $sale_instance->flat_discount;
 
-            $round_figure = $this->assistant->number->round($this->net_payable_amount);
+            $round_figure = $this->assistant->number->round($this->grand_total);
             $this->round_amount = $round_figure['round_amount'];
             $this->net_payable_amount = $round_figure['amount'];
 

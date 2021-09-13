@@ -556,16 +556,17 @@
                             </tr>
                             {{/ifCond}}
 
-                            <tr>
-                                <td>Grand total:</td>
-                                <td class="uk-text-right">{{grand_total}} {{currency}}</td>
-                            </tr>
+
                             {{#ifCond discount '>' 0}}
                             <tr>
                                 <td>Discount:</td>
                                 <td class="uk-text-right">{{flat_discount}} {{currency}}</td>
                             </tr>
                             {{/ifCond}}
+                            <tr>
+                                <td>Grand total:</td>
+                                <td class="uk-text-right">{{grand_total}} {{currency}}</td>
+                            </tr>
 
                             {{#ifCond round_amount '>' 0}}
                             <tr>
