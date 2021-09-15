@@ -39,7 +39,10 @@ class SaleDraftItemView extends SaleDraftItem {
         $this->grand_line_total = "invoice_draft_sale_items.grand_line_total";
     }
 }
+
 class SaleDraftCopyItemView extends SaleDraftItem {
+    public $additional_tag = "items.additional_tag";
+    public $model_number = "items.model_number";
     public function __construct()
     {
         $this->branch_item_id = "invoice_draft_sale_items.branch_item_id";
@@ -57,6 +60,8 @@ class SaleItemDocumentView extends SaleDraftItem {
     public $default_unit_name = "default_unit_info.unit_name as default_unit_name";
     public $name = "items.name";
     public $bangla_item_name = "items.bangla_item_name";
+    public $additional_tag = "items.additional_tag";
+    public $model_number = "items.model_number";
     public $default_unit_id = "items.default_unit_id";
     public $item_id = "items.item_id";
     public $document_member_id = "documents.member_id as document_member_id";

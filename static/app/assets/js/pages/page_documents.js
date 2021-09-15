@@ -1295,6 +1295,7 @@ altair_documents  = {
                         let this_service = $(instance.$input).closest(".service-item");
                         let this_unit_selecter = Models.get_selectize_instance(this_service.find(".document-service-unit"));
                         let list = Models.get_list_from_selectize(instance);
+
                         // filter this item info
                         let item_info = Models.custom_filter(list,"branch_item_id",value);
 

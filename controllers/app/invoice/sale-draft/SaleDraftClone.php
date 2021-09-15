@@ -208,6 +208,7 @@ class SaleDraftClone
                     $debugger_instance->merge_issues_from_other($sale_save);
                 }
                 else{
+                    $debugger_instance->add_property('item_updates',$sale_save->item_updates ?? array());
                     $sale_draft_instance = new SaleDraft($this->assistant->crud->connection);
                     $delete = $sale_draft_instance->delete($this->document_id);
                     if (!$delete->status){

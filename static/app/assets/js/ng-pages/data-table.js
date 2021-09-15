@@ -33,8 +33,18 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Product name"
                                 },
                                 {
+                                    label:"additional_tag",
+                                    name:"Size/Color"
+                                },
+                                {
+                                    label:"model_number",
+                                    name:"Model number"
+                                },
+
+
+                                {
                                     label:"default_unit_name",
-                                    name:"Size/Unit"
+                                    name:"Unit"
                                 },
 
                                 {
@@ -67,7 +77,7 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                 },
 
                                 {
-                                    targets:2,
+                                    targets:4,
                                     render:function (data,type,row) {
                                         if (row.branch_item_id){
                                             return "Added";
@@ -87,8 +97,16 @@ app.register.controller("data_table",['$scope','$http','$rootScope','service','$
                                     name:"Item name"
                                 },
                                 {
+                                    label:"additional_tag",
+                                    name:"Size/Color"
+                                },
+                                {
+                                    label:"model_number",
+                                    name:"Model number"
+                                },
+                                {
                                     label:"default_unit_name",
-                                    name:"Size/Unit"
+                                    name:"Unit"
                                 },
 
                                 {

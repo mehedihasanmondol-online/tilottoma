@@ -43,6 +43,7 @@ trait ItemTrait
     public $promotion_category = "";
     public $member_id = "";
     public $sale_unit_id = "";
+    public $additional_tag = "";
 
 }
 
@@ -74,6 +75,7 @@ class ItemView {
     {
         $this->item_id = "items.item_id";
         $this->account_id = "items.account_id";
+        $this->additional_tag = "items.additional_tag";
         $this->name = "items.name";
         $this->bangla_item_name = "items.bangla_item_name";
         $this->code = "items.code";
@@ -110,6 +112,7 @@ class ItemDataTableView {
     {
         $this->item_id = "items.item_id";
         $this->name = "items.name";
+        $this->additional_tag = "items.additional_tag";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
 
@@ -125,6 +128,7 @@ class EnrollItemDataTableView {
         $this->item_id = "items.item_id";
         $this->default_unit_id = "items.default_unit_id";
         $this->name = "items.name";
+        $this->additional_tag = "items.additional_tag";
         $this->time = "items.time";
         $this->model_number = "items.model_number";
 

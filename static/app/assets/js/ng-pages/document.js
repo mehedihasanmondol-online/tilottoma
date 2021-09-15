@@ -916,6 +916,7 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                     /// update stock by last stock updates from response data
                                                                     Models.update_stocks($rootScope,data.stock_updates);
                                                                 }
+
                                                                 if ($scope.document_sub_type === "sale"){
                                                                     /// update price by last price updates from response data
                                                                     Models.update_item($rootScope,data.item_updates);
@@ -1386,6 +1387,9 @@ app.register.controller("document",['$scope','$http','$rootScope','service','$lo
                                                                 // else {
                                                                 //     Models.notify("Delete row item not found");
                                                                 // }
+
+                                                                /// update price by last price updates from response data
+                                                                Models.update_item($rootScope,data.item_updates || []);
                                                             }
 
                                                         }

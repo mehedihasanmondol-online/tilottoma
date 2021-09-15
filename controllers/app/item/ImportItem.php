@@ -60,8 +60,10 @@ class ImportItem
                 $this->items[] = array(
                     "name" => $row[$columns['name']],
                     "selling_price" => $row[$columns['selling_price']],
-                    "size" => $row[$columns['size']],
+                    "unit" => $row[$columns['unit']],
                     "active" => $row[$columns['active']],
+                    "model_number" => $row[$columns['model_number']],
+                    "size_color_type" => $row[$columns['size_color_type']],
                 );
 
             }
@@ -76,8 +78,10 @@ class ImportItem
         foreach ($this->items as $index => $item){
             $_REQUEST['item_name'] = $item['name'];
             $_REQUEST['active'] = $item['active'];
-            $_REQUEST['item_unit'] = $item['size'];
+            $_REQUEST['item_unit'] = $item['unit'];
             $_REQUEST['selling_price'] = $item['selling_price'];
+            $_REQUEST['model_number'] = $item['model_number'];
+            $_REQUEST['additional_tag'] = $item['size_color_type'];
             $save_item = $item_instance->add();
             if (!$save_item->status){
                 $debugger->merge_issues_from_other($save_item);
@@ -88,6 +92,7 @@ class ImportItem
         }
         return $debugger;
     }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
@@ -103,6 +108,7 @@ class ImportItem
             if ($debugger_instance->issue_found()){
                 return $debugger_instance;
             }
+
             $this->file_parse();
 
             new MysqlTransaction(function ($transaction) use(&$debugger_instance){

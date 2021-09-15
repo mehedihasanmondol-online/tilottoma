@@ -442,22 +442,20 @@ class Item
         $validation_instance = new DataValidator();
         $rules = [
             'item_name' => 'required',
-//            'bangla_item_name' => 'required',
-//            'vat_amount' => 'required|numeric|positive_number',
-//            'vat_type' => 'required',
             'selling_price' => 'required|numeric|min:1|positive_number',
             'item_unit' => 'required',
-//            'notification_amount' => 'numeric|positive_number',
-//            'purchase_price' => 'numeric|positive_number',
-//            'offer_price' => 'numeric|positive_number',
-//            'group_id' => 'required',
-//            'brand' => 'required',
-//            'model_number' => 'required',
+            'additional_tag' => 'required',
+            'model_number' => 'required',
         ];
+        if (isset($_REQUEST['from_document'])){
+            unset($rules['additional_tag']);
+            unset($rules['model_number']);
+        }
+
         $rules = array_merge($rules,$update_rules);
 
         $validation = $validation_instance->validate($rules,array(
-
+            "additional_tag" => "Size/Color required"
         ));
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;
@@ -573,6 +571,7 @@ class Item
         $this->unit_name = $_REQUEST['item_unit'] ?? $this->unit_name;
         $this->code = $_REQUEST['code'] ?? $this->code;
         $this->barcode = $_REQUEST['barcode'] ?? $this->barcode;
+        $this->additional_tag = $_REQUEST['additional_tag'] ?? $this->additional_tag;
         $this->notification_switch = 0;
         $this->notification_switch = $_REQUEST['notification_switch'] ?? $this->notification_switch;
         $this->notification_amount = $_REQUEST['notification_amount'] ?? $this->notification_amount;
@@ -667,5 +666,28 @@ class Item
         ));
 
     }
+
+    public function item_update_from_document($item_id,$sale_unit_id,$selling_price,$model_number,$additional_tag){
+        $this->model_number = $model_number;
+        $this->item_id = $item_id;
+        if ($this->is_model_number_exist()){
+            throw new Exception("(".$model_number.") Model number already exist");
+        }
+
+        return $this->assistant->crud->modifier("items","where item_id = :item_id",array(
+            "updates" => array(
+                "sale_unit_id" => $sale_unit_id,
+                "selling_price" => $selling_price,
+                "model_number" => $model_number,
+                "additional_tag" => $additional_tag
+            ),
+            "condition_data" => array(
+                ":item_id" => $item_id,
+            )
+
+        ));
+
+    }
+
 
 }

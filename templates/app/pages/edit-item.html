@@ -15,14 +15,22 @@
                                     <label>Product name</label>
                                     <input class="md-input item-name-field" type="text" name="item_name" required  value="((item.name))">
                                 </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Model number</label>
+                                    <input class="md-input " type="text" name="model_number" required  value="((item.model_number))">
+                                </div>
+                                <div class="uk-width-large-1-1 parsley-row">
+                                    <label>Size/Color</label>
+                                    <input class="md-input" type="text" name="additional_tag" required  value="((item.additional_tag))">
+                                </div>
 
 
                                 <div class="uk-width-large-1-1 parsley-row">
                                     <div class="uk-input-group">
-                                        <label>Size/Unit</label>
+                                        <label>Unit</label>
                                         <input class="md-input" type="text" name="item_unit" required value="((item.default_unit_name))">
                                         <span class="uk-input-group-addon">
-                                            <i class="material-icons md-icon " data-uk-tooltip="" title="Manage Size/Unit" item-unit-manager >more_vert</i>
+                                            <i class="material-icons md-icon " data-uk-tooltip="" title="Manage Unit" item-unit-manager >more_vert</i>
                                         </span>
                                     </div>
                                 </div>
@@ -144,12 +152,12 @@
 <script type="unit-template" class="unit-manager-template">
     <div class="unit-manager uk-margin-top">
         <div class="heading uk-margin-medium-bottom">
-            <h3>Manage Size/Unit <!--<i class="material-icons md-icon container-close uk-float-right">close</i>--> </h3>
+            <h3>Manage Unit <!--<i class="material-icons md-icon container-close uk-float-right">close</i>--> </h3>
         </div>
         <div class="uk-grid" data-uk-grid-margin="">
             <div class="uk-width-medium-7-10">
                 <select class="units">
-                    <option value="">Size/Unit</option>
+                    <option value="">Unit</option>
                 </select>
             </div>
             <div class="uk-width-medium-3-10 uk-text-right">
@@ -179,7 +187,7 @@
             </div>
 
             <div class="uk-width-medium-7-10">
-                <label>Size/Unit</label>
+                <label>Unit</label>
                 <input class="md-input" type="text" name="unit_name">
 
             </div>
@@ -196,7 +204,7 @@
                 <button type="button" class="transparent-button close-button uk-margin-top"><i class="material-icons md-icon">cancel</i></button>
             </div>
             <div class="uk-width-medium-7-10">
-                <label>Size/Unit</label>
+                <label>Unit</label>
                 <input class="md-input" type="text" name="unit_name">
 
             </div>

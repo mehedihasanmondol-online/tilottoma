@@ -25,7 +25,8 @@ class SaleDraftItem
 
     public function get_draft_sale_items($document_id){
         $columns = $this->assistant->crud->columns_by_model(new App\SaleDraftItem\Model\SaleDraftCopyItemView());
-        $sql = " 
+        $sql = " left join branch_items on branch_items.branch_item_id = invoice_draft_sale_items.branch_item_id 
+        left join items on items.item_id = branch_items.item_id 
         where invoice_draft_sale_items.document_id = :document_id";
         $data = array(
             ":document_id" => $document_id,

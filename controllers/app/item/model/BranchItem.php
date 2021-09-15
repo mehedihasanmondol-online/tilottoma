@@ -90,6 +90,7 @@ class BranchItemSelectizeView {
     public $default_unit_id = "items.default_unit_id";
     public $sale_unit_id = "items.sale_unit_id";
     public $model_number = "items.model_number";
+    public $additional_tag = "items.additional_tag";
     public $brand = "brand_tag.tag as brand";
     public function __construct()
     {

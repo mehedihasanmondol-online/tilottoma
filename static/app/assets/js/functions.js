@@ -4649,6 +4649,8 @@ Models.update_item = function($rootScope,item_updates){
                     if (item_index !== -1){
                         items[item_index].selling_price = item.selling_price;
                         items[item_index].sale_unit_id = item.sale_unit_id;
+                        items[item_index].model_number = item.model_number;
+                        items[item_index].additional_tag = item.additional_tag;
                     }
                     else{
                         // Models.notify("Item  not found of ");

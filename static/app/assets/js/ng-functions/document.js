@@ -391,9 +391,12 @@ Models.put_data_in_service = function ($scope,data,service,call_back=function ()
         commission = Models.number_conversion(commission);
         vat = Models.number_conversion(vat);
     }
+
     let rate_input = $(service).find("[name='rate[]']");
     let quantity_input = $(service).find("[name='quantity[]']");
     let commission_input = $(service).find("[name='commission[]']");
+    let model_number_input = $(service).find("[name='model_number[]']");
+    let additional_tag_input = $(service).find("[name='additional_tag[]']");
     let vat_input = $(service).find("[name='vat[]']");
 
     let selected_user_id = $(".user-selector").val();
@@ -471,6 +474,8 @@ Models.put_data_in_service = function ($scope,data,service,call_back=function ()
     // }
 
     rate_input.val(rate);
+    model_number_input.val(data.model_number);
+    additional_tag_input.val(data.additional_tag);
     commission_input.val(commission);
     vat_input.val(vat);
     if (!Models.fast_sale_mode()){

@@ -405,6 +405,8 @@ class Sale
         $item_quantities = $_REQUEST['quantity'] ?? array();
         $item_units = $_REQUEST['item_unit'] ?? array();
         $item_rates = $_REQUEST['rate'] ?? array();
+        $model_numbers = $_REQUEST['model_number'] ?? array();
+        $additional_tags = $_REQUEST['additional_tag'] ?? array();
 
         $this->branch_items = $branch_item_instance->get_stocks($this->branch_item_ids,true);
 
@@ -422,6 +424,8 @@ class Sale
                 "quantity" => $item_quantities[$index],
                 "rate" => $item_rates[$index],
                 "unit_id" => $item_units[$index],
+                "additional_tag" => $additional_tags[$index],
+                "model_number" => $model_numbers[$index],
                 "default_unit_id" => $filter['default_unit_id'],
                 "name" => $filter['name'],
                 "promotion_status" => $filter['promotion_status'],
@@ -696,21 +700,16 @@ class Sale
         }
         return true;
     }
-    public function update_items_selling_price(){
+    public function update_items_basic_info(){
         $item_instance = new Item($this->assistant->crud->connection);
+
         foreach ($this->items as $item){
-            $item_instance->item_selling_price_update($item['rate'],$item['item_id']);
+            $item_instance->item_update_from_document($item['item_id'],$item['unit_id'],$item['rate'],$item['model_number'],$item['additional_tag']);
         }
+
         return true;
     }
 
-    public function update_items_sale_unit(){
-        $item_instance = new Item($this->assistant->crud->connection);
-        foreach ($this->items as $item){
-            $item_instance->item_sale_unit_update($item['unit_id'],$item['item_id']);
-        }
-        return true;
-    }
 
     public function save_coordinators(){
         $coordinator_instance = new Coordinator($this->assistant->crud->connection);
@@ -754,11 +753,9 @@ class Sale
                 //save invoice items information
                 $this->save_sale_items();
 
-                //update selling price
-                $this->update_items_selling_price();
+                //update item
+                $this->update_items_basic_info();
 
-                //update selling unit
-                $this->update_items_sale_unit();
 
                 /// sale person  record
                 $this->sale_person_record();
@@ -806,6 +803,8 @@ class Sale
                 $item_updates[] = array(
                     "selling_price" => $item['rate'],
                     "sale_unit_id" => $item['unit_id'],
+                    "model_number" => $item['model_number'],
+                    "additional_tag" => $item['additional_tag'],
                     "branch_item_id" => $item['branch_item_id']
                 );
             }
