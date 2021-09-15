@@ -275,21 +275,21 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
                 option: function(data, escape) {
                     let model_number_string = "";
                     if (data.model_number !== ""){
-                        // model_number_string = " - ("+escape(data.model_number)+")";
+                        model_number_string = " ("+escape(data.model_number)+") - ";
                     }
                     return  '<div class="option">' +
                         '' + escape(data.name) +
-                        // '<span class="uk-display-block item-brand-name">(' + escape(data.brand) + ')'+model_number_string+'</span>' +
+                        '<span class="uk-display-block item-brand-name">'+model_number_string+'(' + escape(data.additional_tag) + ')'+'</span>' +
                         '</div>';
                 },
                 item: function(data, escape) {
                     let model_number_string = "";
                     if (data.model_number !== ""){
-                        // model_number_string = " - ("+escape(data.model_number)+")";
+                        model_number_string = " - ("+escape(data.model_number)+")";
                     }
                     return '<div class="item">' +
                         '' + escape(data.name) +
-                        // '<span class="uk-display-block item-brand-name">(' + escape(data.brand) + ')'+model_number_string+'</span>' +
+                        '<span class="uk-display-block item-brand-name">'+model_number_string+'(' + escape(data.additional_tag) + ')'+'</span>' +
                         '</div>';
                 }
             },
