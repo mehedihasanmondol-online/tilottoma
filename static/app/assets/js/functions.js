@@ -786,6 +786,7 @@ Models.drug_drop_upload = function(params,call_back,options={}) {
             loadstart: function() {
                 bar.css("width", "0%").text("0%");
                 progressbar.removeClass("uk-hidden");
+                Models.loading_on();
 
             },
             progress: function(percent) {
@@ -811,6 +812,7 @@ Models.drug_drop_upload = function(params,call_back,options={}) {
                 }catch (e) {
                     Models.server_response(response);
                 }
+                Models.loading_off();
 
 
             }
@@ -2833,6 +2835,14 @@ Models.unique_array = function (a) {
             if(a[i] === a[j])
                 a.splice(j--, 1);
         }
+    }
+
+    if (typeof a === 'object'){
+        let na = [];
+        for (let [key,value] of Object.entries(a)){
+            na.push(value);
+        }
+        a = na;
     }
     return a;
 };

@@ -233,9 +233,9 @@ class Item
                 $debugger_instance->add_message($this->barcode." Barcode exist");
             }
 
-            if ($this->is_name_exist()){
-                $debugger_instance->add_message($this->name." Name exist");
-            }
+//            if ($this->is_name_exist()){
+//                $debugger_instance->add_message($this->name." Name exist");
+//            }
 
             if ($this->is_code_exist()){
                 $debugger_instance->add_message($this->code." Code exist");
@@ -442,7 +442,7 @@ class Item
         $validation_instance = new DataValidator();
         $rules = [
             'item_name' => 'required',
-            'selling_price' => 'required|numeric|min:1|positive_number',
+            'selling_price' => 'required|numeric|min:0|positive_number',
             'item_unit' => 'required',
             'additional_tag' => 'required',
             'model_number' => 'required',

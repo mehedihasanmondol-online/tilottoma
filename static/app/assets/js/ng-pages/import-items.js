@@ -8,6 +8,7 @@ app.register.controller("import_items",['$scope','$http','$rootScope','service',
         request_name: "import_items()",
     };
     Models.drug_drop_upload(params,function (response) {
+        console.log(response);
         if (response.status){
             Models.notify("Import done");
         }
