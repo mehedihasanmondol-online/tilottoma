@@ -11,8 +11,8 @@ Models.branch_item_finder = function ($http,$rootScope,options = {},$scope=null)
         initial_load:true,
         dropDownAnimation:false,
         shortcut_tooltip:true,
-        searchField: ['label','alternate_name','item_code','brand_name','group_name','bangla_item_name','category_name'],
-        defaultSearchField:['label','alternate_name','group_name','category_name'],
+        searchField: ['label','model_number','additional_tag'],
+        defaultSearchField:['label','model_number','additional_tag'],
         onChange:function () {
 
         },
