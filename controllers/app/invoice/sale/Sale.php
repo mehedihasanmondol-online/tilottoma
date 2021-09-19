@@ -333,10 +333,18 @@ class Sale
 
             "item_unit" => "array",
             "item_unit.*" => "required",
+            "model_number" => "array",
+            "model_number.*" => "required",
+            "additional_tag" => "array",
+            "additional_tag.*" => "required",
+
+
         ];
 
         $validation = $validation_instance->validate($rules,array(
-            "receiver_id" => "Customer required"
+            "receiver_id" => "Customer required",
+            "additional_tag.*" => "Size/Color required",
+            "model_number.*" => "Model required",
         ));
         if (!$validation->status){
             $debugger_instance->messages = $validation->messages;
