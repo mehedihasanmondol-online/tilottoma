@@ -172,6 +172,7 @@ class SaleDraft extends Sale
         $this->assistant->crud->creator("invoice_draft_sales",$this->assistant->crud->prepare_insert_data($this->model,$this));
 
     }
+
     public function add(){
         $debugger_instance = new Debugger();
         try{
