@@ -14,7 +14,7 @@ class AppRenderRequirement
 
     public $is_main_domain = 1;
     public $main_domain = "royal-group-localhost.com";
-    public $site_protocol = "80";
+    public $site_protocol = "https";
     public $sub_domain = null;
     public $company_balance = 1;
     public $accounts_map = 0;
