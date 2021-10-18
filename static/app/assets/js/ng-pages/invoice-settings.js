@@ -124,6 +124,27 @@ app.register.controller("invoice_settings",['$scope','$http','$rootScope','servi
                 }
             },[],other);
         };
+
+        $scope.main_database_backup = function () {
+            Models.request_sender($http,'other','main_database_backup',function (data,status) {
+                if (data.status){
+                    Models.add_action(data,$location);
+
+                    let main_domain = Models.main_domain($rootScope);
+                    let site_protocol = Models.site_protocol($rootScope);
+                    let link = site_protocol + "://" + main_domain + "/initializer/tilottoma-production.sql";
+
+                    Models.file_downloader($http,{
+                        file_path:link,
+                        file_name:"Database file "
+                    },function () {
+
+                    },true);
+
+                }
+
+            });
+        };
     });
 
 
